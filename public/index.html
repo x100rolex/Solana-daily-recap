@@ -4,68 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solana Daily Recap</title>
-<meta name="description" content="The Solana day in 60 seconds: prices, on-chain pools, hollow volume and launch survival from CoinGecko API, turned into a vertical video and an X thread.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Solana's daily receipt: prices, on-chain pools, hollow volume and launch survival from CoinGecko API, printed as a receipt, a vertical video and an X thread.">
+<link rel="preload" href="fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <span class="logo" aria-hidden="true"></span>
-    <div><b>Solana Daily Recap</b><small>The Solana day in under a minute, from CoinGecko data</small></div>
-  </div>
-  <div class="meta">
-    <span id="status" class="status">Loading…</span>
-    <label class="handle">Your X handle <input id="handle" type="text" placeholder="@yourhandle" autocomplete="off" spellcheck="false"></label>
-    <button id="refresh" class="btn">Refresh data</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<div class="sky" aria-hidden="true"><div class="weather"></div><div class="grain"></div></div>
+
+<header class="bar">
+  <div class="wordmark">solana daily recap <span id="dayno"></span></div>
+  <div class="controls">
+    <span id="status" class="chip">Loading…</span>
+    <label class="chip field"><span>Your X</span><input id="handle" type="text" placeholder="@handle" autocomplete="off" spellcheck="false"></label>
+    <button id="refresh" class="chip btn">Reprint</button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="lead">
-      <p class="date" id="date">–</p>
-      <h1 id="headline">Reading today's Solana data…</h1>
-      <p class="dek" id="dek"></p>
-      <div class="stats" id="stats"></div>
+<main class="stage">
+  <aside class="mood" id="mood" aria-live="polite">
+    <p class="mood-label">Market weather</p>
+    <h1 class="mood-word" id="moodWord">…</h1>
+    <p class="mood-sub" id="moodSub"></p>
+    <dl class="readings" id="readings"></dl>
+    <div class="legend">
+      <p class="legend-title">Reading the receipt</p>
+      <p><span class="void-mini">VOID</span> Hollow volume: a top pool with under $1K of liquidity, volume over 1,000× its liquidity, or fewer than 150 wallets trading over $500K.</p>
+      <p><span class="x-mini">✕</span> A launch already down 50%+ since it opened, or under $100 of liquidity.</p>
+      <p>Movers leave out stablecoins, wrapped, staked and tokenized assets. Every line links to its CoinGecko page.</p>
     </div>
-    <div class="studio card">
-      <div class="studio-head"><h2>Recap video</h2><span class="muted" id="vdur"></span></div>
+  </aside>
+
+  <section class="paper-wrap">
+    <article class="receipt" id="receipt">
+      <p class="r-center r-big">Printing…</p>
+    </article>
+  </section>
+
+  <aside class="tools">
+    <section class="glass">
+      <div class="glass-head"><h2>Print the video</h2><span id="vdur"></span></div>
       <div class="screen"><canvas id="canvas" aria-label="Video preview"></canvas></div>
       <div class="row">
-        <button id="play" class="btn">Play preview</button>
-        <button id="record" class="btn primary">Record video</button>
-        <button id="cover" class="btn">Cover PNG</button>
+        <button id="play" class="pill">Preview</button>
+        <button id="record" class="pill solid">Record MP4</button>
+        <button id="cover" class="pill">Cover</button>
       </div>
       <div class="progress" id="progress" hidden><div></div></div>
-      <p class="muted small" id="vnote">Recording runs in real time with a generated soundtrack. Keep this tab in front while it records.</p>
+      <p class="hint" id="vnote">Records in real time with its own soundtrack. Keep this tab in front.</p>
       <div id="vout" class="vout"></div>
-    </div>
-  </section>
-
-  <section class="grid">
-    <article class="card span2" id="volume"></article>
-    <article class="card" id="launch"></article>
-    <article class="card" id="movers"></article>
-    <article class="card" id="trending"></article>
-    <article class="card" id="stocks"></article>
-  </section>
-
-  <section class="card thread">
-    <div class="thread-head">
-      <h2>X thread</h2>
-      <div class="row"><button id="copyAll" class="btn">Copy all</button><a id="openX" class="btn primary" target="_blank" rel="noopener">Post 1 on X</a></div>
-    </div>
-    <ol id="tweets" class="tweets"></ol>
-  </section>
+    </section>
+    <section class="glass">
+      <div class="glass-head"><h2>X thread</h2><button id="copyAll" class="pill small">Copy all</button></div>
+      <ol id="tweets" class="stubs"></ol>
+      <a id="openX" class="pill solid wide" target="_blank" rel="noopener">Post 1 on X</a>
+    </section>
+  </aside>
 </main>
 
-<footer class="foot">
-  <span>Data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>: prices, market data and Solana on-chain pools via CoinGecko API.</span>
-  <span>Not financial advice.</span>
-</footer>
+<footer class="foot">Data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> · Not financial advice</footer>
 
 <script type="module" src="js/app.js"></script>
 </body>

@@ -1,6 +1,6 @@
 # Solana Daily Recap
 
-**The Solana day in under a minute.** One click turns CoinGecko market and on-chain data into a dashboard, a vertical video ready for X, TikTok or Reels, and an X thread, every number traceable to CoinGecko.
+**The Solana day, printed as a receipt.** One click turns CoinGecko market and on-chain data into a receipt you can read in a minute, a vertical video of a printer printing it, and an X thread. Hollow volume gets stamped VOID; every line links back to CoinGecko.
 
 Built for the Long Tail hackathon (CoinGecko API × Superteam), track **Analytics, Data & Media**.
 
@@ -43,11 +43,16 @@ CoinGecko data is the whole product: six endpoints, about ten calls per refresh,
 
 The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, unique buyers and sellers, and pool creation times on the Solana network, read through CoinGecko's on-chain API. The two main insights, hollow volume and launch survival, only exist because that data is on chain.
 
+## The receipt
+
+- Each number is a line item. Hollow pools are struck through and stamped VOID, and the volume section totals up as GROSS VOLUME, VOID and REAL VOLUME.
+- The sky behind it is the market's weather: it follows the Fear & Greed index from storm to heatwave.
+
 ## The video
 
-- 1080×1920, about 55 seconds, nine scenes drawn on a canvas from the live recap.
+- 1080×1920, about 40 seconds: a hook line, then a thermal printer prints the day's receipt line by line, stamps VOID on hollow volume and tears the receipt off.
 - Recorded in the browser with `MediaRecorder`: MP4 (H.264 + AAC) in Chrome and Edge, WebM elsewhere. No server, no upload, no extra libraries.
-- The soundtrack is generated with the Web Audio API, so there is nothing to license.
+- The soundtrack (printer, stamps, tear and a soft beat) is generated with the Web Audio API, so there is nothing to license.
 - Your X handle goes on the outro and in the last post of the thread.
 
 ## Run it
@@ -86,10 +91,11 @@ The key only exists on Cloudflare: `functions/api/cg/[[path]].js` adds it server
 
 ```
 public/
-  index.html, styles.css
+  index.html, styles.css, fonts/ (Geist, OFL)
   js/api.js       data layer (live via /api/cg, or the demo snapshot)
   js/recap.js     analysis: hollow volume, launch survival, movers, formatting
-  js/video.js     canvas scenes, soundtrack, MediaRecorder export
+  js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
+  js/mood.js      market weather palette and the mainnet day count
   js/thread.js    X thread writer with X's character counting
   js/app.js       dashboard
   fixtures/       real CoinGecko snapshot for demo mode

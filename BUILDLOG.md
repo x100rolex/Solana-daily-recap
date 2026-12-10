@@ -2,6 +2,20 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 10 Dec 2026 (afternoon): redesign
+
+**Added**
+
+- The recap is now a **receipt**. Each number is a line item, hollow volume is struck through and stamped VOID, and the totals read GROSS VOLUME, VOID and REAL VOLUME. The receipt number is the day count since Solana mainnet beta (16 Mar 2020).
+- **Market weather**: the sky behind the receipt follows the Fear & Greed index, from a rainy storm (extreme fear) to a heatwave (extreme greed).
+- The video became a **thermal printer**: a hook line, then the receipt prints line by line, VOID stamps land with a thud, and the receipt is torn off at the end. About 40 seconds.
+- Self-hosted Geist and Geist Mono fonts, so the page and the video look the same everywhere and need no third-party font requests.
+
+**Dropped**
+
+- The first design (dark dashboard cards, green and violet accents, slide-style video): clean but interchangeable with every other crypto dashboard.
+- Story-style progress bars in the video: the paper coming out of the printer already shows progress.
+
 ## 10 Dec 2026
 
 **Added**
