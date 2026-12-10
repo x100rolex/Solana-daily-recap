@@ -2,6 +2,22 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 10 Dec 2026 (late): wallet mode
+
+**Added**
+
+- **Customer copy**: a second slip under the receipt that prints your own wallet against the day. Paste an address or connect Phantom; nothing to sign.
+- **Exit cost** per holding: how much of its value a token would lose to price impact if you sold it today, from its total pool liquidity. The totals end on CASH-OUT VALUE, the same idea as REAL VOLUME on the main receipt.
+- Holdings that sit in today's hollow pools or dead launches are stamped HOLLOW or DEAD.
+- `functions/api/rpc.js`: a read-only Solana RPC proxy that forwards only `getBalance` and `getTokenAccountsByOwner` (SPL Token and Token-2022).
+- One `CG_API_KEY` variable: the proxy finds out on its own whether the key is Demo or Analyst.
+
+**Dropped**
+
+- Signing in with the wallet: a read-only address is all the feature needs, so there is nothing to approve.
+- Token logos in the slip: the receipt is text-only on purpose.
+- Pricing every dust token: tokens under $1 are folded into one line, and names and liquidity are only fetched for holdings that matter, to keep API calls low.
+
 ## 10 Dec 2026 (afternoon): redesign
 
 **Added**

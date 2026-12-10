@@ -23,6 +23,7 @@ Solana Daily Recap leads with what the numbers mean, then packages it for the pl
 | Ecosystem movers | Top 3 gainers and losers in the Solana ecosystem, filtered | `coins/markets?category=solana-ecosystem` |
 | Trending on-chain | Top 5 trending Solana pools | `onchain/networks/solana/trending_pools` |
 | Wall Street on Solana | Tokenized stocks (xStocks) traded on Solana | `coins/markets?category=solana-ecosystem` |
+| Customer copy (your wallet) | Your bag priced live: value, 24h P/L, exit cost per token, cash-out value, and flags for tokens in today's hollow pools or dead launches | Solana RPC + `onchain/simple/networks/solana/token_price`, `onchain/networks/solana/tokens/multi` |
 
 Every pool and coin links to its CoinGecko or GeckoTerminal page.
 
@@ -30,23 +31,28 @@ Every pool and coin links to its CoinGecko or GeckoTerminal page.
 
 - **Hollow volume**: a pool is flagged when its liquidity (`reserve_in_usd`) is under $1,000, when its 24h volume is over 1,000× its liquidity, or when fewer than 150 wallets traded more than $500K. The reason is shown next to each flagged pool.
 - **Dead launch**: a new pool is counted as dead when it is down 50% or more since it opened (`price_change_percentage.h24`, which covers the pool's whole life when it is under a day old) or holds under $100 of liquidity.
+- **Exit cost** (wallet): selling a position worth V into pools holding R of liquidity (about R/2 on the other side of a constant-product pool) loses roughly V / (R/2 + V). It uses the token's total liquidity across pools and ignores fees, so the real cost can only be higher. A holding is flagged THIN at 5% or more.
 - **Movers**: Solana-ecosystem coins with over $25M market cap and $1M 24h volume. Stablecoins, wrapped, staked and bridged assets and tokenized stocks are left out, because their moves are not the market's.
 
 ## How it uses CoinGecko API
 
-CoinGecko data is the whole product: six endpoints, about ten calls per refresh, cached for 60 seconds at the edge.
+CoinGecko data is the whole product: eight endpoints, about ten calls per refresh plus up to four per wallet check, cached for 60 seconds at the edge.
 
 - Core market data: `simple/price`, `global` (including the Fear & Greed index), `coins/markets` with the `solana-ecosystem` category.
 - On-chain data for the Solana network: `trending_pools`, `pools` sorted by 24h volume, and five pages of `new_pools`, all with `include=base_token,dex`.
+- Wallet mode: on-chain `token_price` (price and 24h change, 30 tokens per call) for every token in the wallet, then `tokens/multi` (name, symbol, total liquidity) only for the holdings worth $1 or more.
 
 ## How it uses Solana
 
 The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, unique buyers and sellers, and pool creation times on the Solana network, read through CoinGecko's on-chain API. The two main insights, hollow volume and launch survival, only exist because that data is on chain.
 
+**Wallet mode** reads a Solana wallet directly: paste any address or connect Phantom (read-only, nothing to sign). The app calls Solana JSON-RPC `getBalance` and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs, merges balances by mint, and prices them with CoinGecko's on-chain API. The calls go through `functions/api/rpc.js`, which forwards only those two read-only methods (to `SOLANA_RPC_URL`, or the public mainnet endpoint).
+
 ## The receipt
 
 - Each number is a line item. Hollow pools are struck through and stamped VOID, and the volume section totals up as GROSS VOLUME, VOID and REAL VOLUME.
 - The sky behind it is the market's weather: it follows the Fear & Greed index from storm to heatwave.
+- Below it, a torn-off **customer copy** prints your own wallet against the day: each holding with its 24h change and liquidity, stamped HOLLOW, DEAD or THIN when it applies, and totals for BAG VALUE, 24H P/L, EXIT COST and CASH-OUT VALUE. In demo mode a sample bag (made-up balances, real snapshot prices) shows how it works.
 
 ## The video
 
@@ -96,9 +102,11 @@ public/
   js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
   js/mood.js      market weather palette and the mainnet day count
   js/thread.js    X thread writer with X's character counting
-  js/app.js       dashboard
+  js/wallet.js    wallet mode: holdings, exit cost, flags, sample bag
+  js/app.js       page: receipt, customer copy, video and thread controls
   fixtures/       real CoinGecko snapshot for demo mode
 functions/api/cg/[[path]].js   Cloudflare Pages Function: key, allowlist, cache
+functions/api/rpc.js           read-only Solana RPC proxy for wallet mode
 BUILDLOG.md                    what was added and dropped, and why
 ```
 

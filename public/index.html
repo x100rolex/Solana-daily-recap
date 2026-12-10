@@ -39,6 +39,18 @@
     <article class="receipt" id="receipt">
       <p class="r-center r-big">Printing…</p>
     </article>
+    <article class="receipt slip" id="slip" aria-live="polite">
+      <p class="tear" aria-hidden="true">✂</p>
+      <p class="r-sec">CUSTOMER COPY<span id="bagWho">YOUR WALLET</span></p>
+      <p class="r-dim slip-intro">Check your own bag against today's receipt: what it's worth, what it did today, and what it would cost to sell.</p>
+      <form id="bagForm" class="bag-form" autocomplete="off">
+        <input id="wallet" placeholder="Paste a Solana address" spellcheck="false" aria-label="Solana wallet address">
+        <button class="r-btn" id="printBag">Print</button>
+      </form>
+      <div class="bag-alt"><button type="button" class="r-link" id="phantom" hidden>Use my Phantom wallet</button><button type="button" class="r-link" id="sample" hidden>Print a sample bag</button></div>
+      <p class="r-dim tiny">Read-only. Public balances only, nothing to sign.</p>
+      <div id="bagOut"></div>
+    </article>
   </section>
 
   <aside class="tools">

@@ -11,6 +11,7 @@ const ALLOWED = [
   /^coins\/markets$/,
   /^onchain\/networks\/solana\/(trending_pools|pools|new_pools)$/,
   /^onchain\/simple\/networks\/solana\/token_price\/[1-9A-HJ-NP-Za-km-z,]{32,1500}$/,
+  /^onchain\/networks\/solana\/tokens\/multi\/[1-9A-HJ-NP-Za-km-z,]{32,1500}$/,
 ];
 const TTL = 60;
 let detected = null; // remembered per isolate once a key's plan is known

@@ -3,6 +3,7 @@ import { buildRecap, fmtUsd, fmtPct, fmtAge } from './recap.js';
 import { buildThread } from './thread.js';
 import { RecapVideo } from './video.js';
 import { moodFor, dayNo } from './mood.js';
+import { loadBag, sampleBag, isAddress } from './wallet.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -110,6 +111,76 @@ function renderReceipt(r) {
     <p class="thanks">THANK YOU FOR TRADING ON SOLANA</p>
     <p class="r-center r-dim">Not financial advice · Data: CoinGecko API</p>`;
 }
+
+// --- customer copy (wallet mode) ------------------------------------------------
+const money = v => `${v < 0 ? '−' : '+'}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const usd2 = v => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+function fmtAmt(a) {
+  if (a >= 1e9) return (a / 1e9).toFixed(2) + 'B';
+  if (a >= 1e6) return (a / 1e6).toFixed(2) + 'M';
+  if (a >= 1e4) return (a / 1e3).toFixed(1) + 'K';
+  if (a >= 1) return a.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return a.toPrecision(3);
+}
+const FLAG_NOTE = { HOLLOW: "in today's hollow-volume pools", DEAD: 'launch already down 50%+' };
+
+function renderBag(b) {
+  $('bagWho').textContent = b.sample ? 'SAMPLE BAG' : b.ownerShort;
+  if (!b.items.length && !b.dust.count) {
+    $('bagOut').innerHTML = `${rule()}<p class="r-center r-dim">${b.unpriced ? `${b.unpriced} tokens, none with a market on CoinGecko.` : 'Empty wallet. Nothing to print.'}</p>`;
+    return;
+  }
+  const rows = b.items.map((x, i) => {
+    const liq = x.liquidity === Infinity ? '' : ` · ${fmtUsd(x.liquidity)} liquidity`;
+    const exit = x.flags.includes('THIN') ? ` · ≈ −${Math.round(x.impact * 100)}% to sell` : '';
+    const note = x.flags.filter(f => FLAG_NOTE[f]).map(f => ' · ' + FLAG_NOTE[f]).join('');
+    return `<div class="item${x.flags.length ? ' flag' : ''}">
+      ${line(`${x.symbol} ${fmtAmt(x.amount)}`, usd2(x.value), x.url)}
+      <p class="sub">${x.change == null ? 'no 24h change' : fmtPct(x.change) + ' today'}${liq}${exit}${note}</p>
+      ${x.flags.length ? `<span class="stamp" style="right:${96 + (i * 19) % 30}px">${x.flags[0]}</span>` : ''}
+    </div>`;
+  }).join('');
+  const pct = b.total ? Math.round((b.exitCost / b.total) * 100) : 0;
+  const note = b.flagged
+    ? `${b.flagged} of ${b.items.length} holdings flagged. Selling it all today would lose about ${usd2(b.exitCost)} (${pct}%) to price impact, before fees.`
+    : `Nothing flagged: every holding has enough liquidity behind it to sell at about its price.`;
+  $('bagOut').innerHTML = `${rule()}${rows}
+    ${b.dust.count ? line(`+ ${b.dust.count} dust tokens`, usd2(b.dust.value)) : ''}
+    ${b.unpriced ? `<p class="sub">+ ${b.unpriced} tokens with no market on CoinGecko (often spam airdrops)</p>` : ''}
+    ${rule(true)}
+    ${tot('BAG VALUE', usd2(b.total))}
+    ${tot('24H P/L', `${money(b.pnl24)} (${fmtPct(b.pnlPct)})`)}
+    ${tot('EXIT COST', b.exitCost >= 0.005 ? '−' + usd2(b.exitCost) : '$0.00', b.exitCost >= 0.005 ? 'red' : '')}
+    ${rule(true)}
+    ${tot('CASH-OUT VALUE', usd2(b.cashOut), 'big')}
+    <p class="bag-note">${esc(note)}</p>
+    ${b.sample ? '<p class="r-dim tiny">Sample bag: made-up balances, priced with the snapshot\'s real pools.</p>' : ''}`;
+}
+
+async function printBag(owner) {
+  if (!recap) return;
+  const btn = $('printBag');
+  if (!isAddress(owner)) { $('bagOut').innerHTML = '<p class="bag-err">That is not a Solana address.</p>'; return; }
+  btn.disabled = true;
+  try {
+    $('bagOut').innerHTML = '<p class="r-dim">Printing…</p>';
+    renderBag(await loadBag(owner, recap, step => (btn.textContent = step + '…')));
+    store.set('sdr-wallet', owner);
+  } catch (e) {
+    $('bagOut').innerHTML = `<p class="bag-err">PAPER JAM: ${esc(e.message)}</p>`;
+  } finally { btn.disabled = false; btn.textContent = 'Print'; }
+}
+
+const phantom = () => window.phantom?.solana || (window.solana?.isPhantom ? window.solana : null);
+$('bagForm').onsubmit = e => { e.preventDefault(); printBag($('wallet').value.trim()); };
+$('wallet').value = store.get('sdr-wallet', '');
+if (phantom()) $('phantom').hidden = false;
+$('phantom').onclick = async () => {
+  try { const { publicKey } = await phantom().connect(); $('wallet').value = publicKey.toString(); printBag($('wallet').value); }
+  catch (_) { $('bagOut').innerHTML = '<p class="bag-err">Phantom did not connect.</p>'; }
+};
+if (isDemo()) $('sample').hidden = false;
+$('sample').onclick = () => recap && renderBag(sampleBag(recap));
 
 // --- thread -----------------------------------------------------------------
 function renderThread(r) {

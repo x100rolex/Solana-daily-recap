@@ -17,7 +17,7 @@ const FIXTURES = {
 
 export const isDemo = () => DEMO;
 
-async function cg(path, params = {}) {
+export async function cg(path, params = {}) {
   if (DEMO) {
     const key = FIXTURES[path];
     if (!key) return null;
@@ -69,16 +69,61 @@ export async function loadAll(onStep = () => {}) {
   return { price, global, markets, trending, topVolume, newPools: mergePages(newPages), fetchedAt, demo: DEMO };
 }
 
-// Optional: live prices for the tokens in a connected wallet (CoinGecko onchain token price).
+// --- wallet mode ------------------------------------------------------------
+export const WSOL = 'So11111111111111111111111111111111111111112';
+const TOKEN_PROGRAMS = ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
+const PUBLIC_RPC = 'https://api.mainnet-beta.solana.com';
+
+async function rpc(calls) {
+  const body = JSON.stringify(calls.map((c, i) => ({ jsonrpc: '2.0', id: i, ...c })));
+  const opts = { method: 'POST', headers: { 'content-type': 'application/json' }, body };
+  let r = await fetch('/api/rpc', opts).catch(() => null);
+  if (!r || !r.ok) r = await fetch(PUBLIC_RPC, opts); // local static server, or the proxy is down
+  if (!r.ok) throw new Error(`Solana RPC failed (${r.status})`);
+  const out = await r.json();
+  return [].concat(out).sort((a, b) => a.id - b.id).map(x => { if (x.error) throw new Error(x.error.message || 'Solana RPC error'); return x.result; });
+}
+
+// SOL balance and every SPL / Token-2022 balance of a wallet, merged by mint. Public data only.
+export async function walletHoldings(owner) {
+  const [bal, ...lists] = await rpc([
+    { method: 'getBalance', params: [owner] },
+    ...TOKEN_PROGRAMS.map(programId => ({ method: 'getTokenAccountsByOwner', params: [owner, { programId }, { encoding: 'jsonParsed' }] })),
+  ]);
+  const byMint = new Map();
+  for (const list of lists) for (const acc of list?.value || []) {
+    const info = acc.account?.data?.parsed?.info;
+    const amt = Number(info?.tokenAmount?.uiAmountString ?? info?.tokenAmount?.uiAmount ?? 0);
+    if (info?.mint && amt > 0) byMint.set(info.mint, (byMint.get(info.mint) || 0) + amt);
+  }
+  return { sol: (bal?.value || 0) / 1e9, tokens: [...byMint].map(([mint, amount]) => ({ mint, amount })) };
+}
+
+const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+
+// Price and 24h change for up to 30 Solana tokens per call (CoinGecko onchain).
 export async function tokenPrices(addresses) {
   const out = {};
-  for (let i = 0; i < addresses.length; i += 30) {
-    const chunk = addresses.slice(i, i + 30);
-    const j = await cg(`onchain/simple/networks/solana/token_price/${chunk.join(',')}`, { include_24hr_price_change: 'true', include_market_cap: 'true' });
-    const a = j && j.data && j.data.attributes;
+  for (const chunk of chunks(addresses, 30)) {
+    const j = await cg(`onchain/simple/networks/solana/token_price/${chunk.join(',')}`, { include_24hr_price_change: 'true' });
+    const a = j?.data?.attributes;
     if (!a) continue;
     for (const [addr, p] of Object.entries(a.token_prices || {})) {
-      out[addr] = { price: p == null ? null : Number(p), change24h: a.h24_price_change_percentage ? Number(a.h24_price_change_percentage[addr]) : null };
+      const ch = a.h24_price_change_percentage?.[addr];
+      out[addr] = { price: p == null ? null : Number(p), change: ch == null ? null : Number(ch) };
+    }
+  }
+  return out;
+}
+
+// Name, symbol and total pool liquidity for up to 30 Solana tokens per call (CoinGecko onchain).
+export async function tokenInfo(addresses) {
+  const out = {};
+  for (const chunk of chunks(addresses, 30)) {
+    const j = await cg(`onchain/networks/solana/tokens/multi/${chunk.join(',')}`);
+    for (const t of j?.data || []) {
+      const a = t.attributes || {};
+      out[a.address] = { symbol: a.symbol, name: a.name, liquidity: a.total_reserve_in_usd == null ? null : Number(a.total_reserve_in_usd), coinId: a.coingecko_coin_id || null };
     }
   }
   return out;

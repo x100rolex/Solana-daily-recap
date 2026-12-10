@@ -1,3 +1,5 @@
 # Copy to .dev.vars and set your key. Never commit .dev.vars.
 # The plan (Pro/Analyst or Demo) is detected automatically.
 # CG_API_KEY=your-coingecko-key
+# Optional: your own Solana RPC for wallet mode (defaults to the public mainnet endpoint)
+# SOLANA_RPC_URL=https://...

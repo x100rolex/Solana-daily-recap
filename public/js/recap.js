@@ -136,7 +136,7 @@ export function buildRecap(raw) {
   const dead = launches.filter(p => (p.ch.h24 != null && p.ch.h24 <= -50) || p.liquidity < 100);
   const best = [...launches].sort((a, b) => (b.ch.h24 ?? -1e9) - (a.ch.h24 ?? -1e9))[0] || null;
   const launch = {
-    pools: launches, count: launches.length, dead: dead.length,
+    pools: launches, count: launches.length, dead: dead.length, deadTokens: dead.map(p => p.tokenAddress),
     deadShare: launches.length ? dead.length / launches.length : 0,
     medianAgeMs: median(launches.map(p => p.ageMs)),
     medianChange: median(launches.map(p => p.ch.h24)),
