@@ -74,16 +74,15 @@ cp .dev.vars.example .dev.vars    # then put your key in .dev.vars
 npm run dev                       # http://localhost:8788
 ```
 
-`.dev.vars` takes one of:
+`.dev.vars` takes your CoinGecko key. Pro/Analyst or Demo, the proxy detects which host it belongs to:
 
 ```
-CG_PRO_API_KEY=...    # Analyst / Pro plan (pro-api.coingecko.com)
-CG_DEMO_API_KEY=...   # free Demo plan (api.coingecko.com)
+CG_API_KEY=...
 ```
 
 ### 3. Deploy
 
-Cloudflare Pages: connect the repo, set the build output directory to `public` (no build command), and add `CG_PRO_API_KEY` as an encrypted environment variable. Or run `npm run deploy`.
+Cloudflare Pages: connect the repo, set the build output directory to `public` (no build command), and add `CG_API_KEY` as an encrypted environment variable (Secret). Or run `npm run deploy`.
 
 The key only exists on Cloudflare: `functions/api/cg/[[path]].js` adds it server-side, forwards only the endpoints listed above and caches responses for 60 seconds.
 
