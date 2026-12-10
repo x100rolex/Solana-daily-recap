@@ -88,7 +88,10 @@ CG_API_KEY=...
 
 ### 3. Deploy
 
-Cloudflare Pages: connect the repo, set the build output directory to `public` (no build command), and add `CG_API_KEY` as an encrypted environment variable (Secret). Or run `npm run deploy`.
+Cloudflare Workers (recommended): import the repo in Workers & Pages, keep the deploy command `npx wrangler deploy` (it reads `wrangler.jsonc`: static files from `public/`, API routes from `worker.js`), then add `CG_API_KEY` as a Secret under Settings → Variables and Secrets.
+
+
+Cloudflare Pages also works: connect the repo, set the build output directory to `public` (no build command), and add `CG_API_KEY` as an encrypted environment variable (Secret). Or run `npm run deploy`.
 
 The key only exists on Cloudflare: `functions/api/cg/[[path]].js` adds it server-side, forwards only the endpoints listed above and caches responses for 60 seconds.
 
@@ -107,6 +110,7 @@ public/
   fixtures/       real CoinGecko snapshot for demo mode
 functions/api/cg/[[path]].js   Cloudflare Pages Function: key, allowlist, cache
 functions/api/rpc.js           read-only Solana RPC proxy for wallet mode
+worker.js, wrangler.jsonc      Workers entry: static assets plus the same two API handlers
 BUILDLOG.md                    what was added and dropped, and why
 ```
 
