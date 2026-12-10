@@ -51,7 +51,9 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 ## The receipt
 
 - Each number is a line item. Hollow pools are struck through and stamped VOID, and the volume section totals up as GROSS VOLUME, VOID and REAL VOLUME.
-- The sky behind it is the market's weather: it follows the Fear & Greed index from storm to heatwave.
+- The receipt prints out of a printer on the page, block by block. A speed slider (0.5× to 4×), pause and **Skip** (straight to the finished receipt) sit on the printer.
+- The room around it follows the market's mood: the Fear & Greed index sets the background tint and one accent colour, and a soft light follows the pointer.
+- Hover the legend to see what it explains highlighted on the receipt; every launch dot links to its pool.
 - Below it, a torn-off **customer copy** prints your own wallet against the day: each holding with its 24h change and liquidity, stamped HOLLOW, DEAD or THIN when it applies, and totals for BAG VALUE, 24H P/L, EXIT COST and CASH-OUT VALUE. In demo mode a sample bag (made-up balances, real snapshot prices) shows how it works.
 
 ## The video
@@ -60,6 +62,7 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 - Recorded in the browser with `MediaRecorder`: MP4 (H.264 + AAC) in Chrome and Edge, WebM elsewhere. No server, no upload, no extra libraries.
 - The soundtrack (printer, stamps, tear and a soft beat) is generated with the Web Audio API, so there is nothing to license.
 - Your X handle goes on the outro and in the last post of the thread.
+- The preview has a timeline you can scrub, a speed slider and **Skip to result**. Recording always runs at 1×.
 
 ## Run it
 
@@ -99,11 +102,12 @@ The key only exists on Cloudflare: `functions/api/cg/[[path]].js` adds it server
 
 ```
 public/
-  index.html, styles.css, fonts/ (Geist, OFL)
+  index.html, styles.css, fonts/ (IBM Plex Mono and Sans, Newsreader; OFL)
   js/api.js       data layer (live via /api/cg, or the demo snapshot)
   js/recap.js     analysis: hollow volume, launch survival, movers, formatting
   js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
-  js/mood.js      market weather palette and the mainnet day count
+  js/mood.js      market mood palette and the mainnet day count
+  js/printer.js   prints the receipt on the page: speed, pause, skip
   js/thread.js    X thread writer with X's character counting
   js/wallet.js    wallet mode: holdings, exit cost, flags, sample bag
   js/app.js       page: receipt, customer copy, video and thread controls
@@ -123,6 +127,8 @@ All code was written from 10 Dec 2026, inside the hackathon window (from 1 Dec).
 ## Attribution
 
 Data provided by [CoinGecko](https://www.coingecko.com/en/api). Not financial advice.
+
+Fonts: IBM Plex Mono, IBM Plex Sans and Newsreader, self-hosted under the SIL Open Font License (see `public/fonts/`).
 
 ## License
 

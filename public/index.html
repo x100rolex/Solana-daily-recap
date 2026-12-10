@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solana Daily Recap</title>
 <meta name="description" content="Solana's daily receipt: prices, on-chain pools, hollow volume and launch survival from CoinGecko API, printed as a receipt, a vertical video and an X thread.">
-<link rel="preload" href="fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
-<div class="sky" aria-hidden="true"><div class="weather"></div><div class="grain"></div></div>
+<div class="sky" aria-hidden="true"><div class="light"></div><div class="grain"></div></div>
 
 <header class="bar">
-  <div class="wordmark">solana daily recap <span id="dayno"></span></div>
+  <div class="wordmark">Solana Daily Recap <span id="dayno"></span></div>
   <div class="controls">
     <span id="status" class="chip">Loading…</span>
     <label class="chip field"><span>Your X</span><input id="handle" type="text" placeholder="@handle" autocomplete="off" spellcheck="false"></label>
@@ -23,20 +24,29 @@
 
 <main class="stage">
   <aside class="mood" id="mood" aria-live="polite">
-    <p class="mood-label">Market weather</p>
+    <p class="mood-label">Market mood</p>
     <h1 class="mood-word" id="moodWord">…</h1>
     <p class="mood-sub" id="moodSub"></p>
     <dl class="readings" id="readings"></dl>
     <div class="legend">
       <p class="legend-title">Reading the receipt</p>
-      <p><span class="void-mini">VOID</span> Hollow volume: a top pool with under $1K of liquidity, volume over 1,000× its liquidity, or fewer than 150 wallets trading over $500K.</p>
-      <p><span class="x-mini">✕</span> A launch already down 50%+ since it opened, or under $100 of liquidity.</p>
+      <p data-hl="void"><span class="void-mini">VOID</span> Hollow volume: a top pool with under $1K of liquidity, volume over 1,000× its liquidity, or fewer than 150 wallets trading over $500K.</p>
+      <p data-hl="dead"><span class="x-mini">✕</span> A launch already down 50%+ since it opened, or under $100 of liquidity.</p>
       <p>Movers leave out stablecoins, wrapped, staked and tokenized assets. Every line links to its CoinGecko page.</p>
     </div>
   </aside>
 
-  <section class="paper-wrap">
-    <div class="slot" aria-hidden="true"><span></span></div>
+  <section class="paper-wrap" id="paper">
+    <div class="slot">
+      <div class="slot-bar">
+        <span id="pled" class="led"></span>
+        <span id="pstat" class="pstat">Ready</span>
+        <button id="ppause" class="ibtn" aria-label="Pause"></button>
+        <label class="speed" title="Printing speed"><span>Speed</span><input type="range" id="pspeed" min="0.5" max="4" step="0.25" value="1"><output id="pspeedv">1×</output></label>
+        <button id="pskip" class="skip">Skip<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l7-5.5zM11 2.5h2.2v11H11z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="mouth" aria-hidden="true"><span id="pbar"></span></div>
+    </div>
     <div class="paper-stack">
     <article class="receipt" id="receipt">
       <p class="r-center r-big">Printing…</p>
@@ -65,13 +75,21 @@
       </div>
       <div class="pane" data-pane="video">
         <div class="screen"><canvas id="canvas" aria-label="Video preview"></canvas></div>
+        <div class="transport">
+          <button id="play" class="ibtn big" aria-label="Play"></button>
+          <input type="range" id="scrub" class="scrub" min="0" max="41" step="0.01" value="0" aria-label="Seek">
+          <span id="vtime" class="vtime">0:00 / 0:00</span>
+        </div>
+        <div class="row ctl">
+          <label class="speed glassy" title="Preview speed"><span>Speed</span><input type="range" id="vspeed" min="0.5" max="4" step="0.25" value="1"><output id="vspeedv">1×</output></label>
+          <button id="vskip" class="pill small">Skip to result</button>
+        </div>
         <div class="row">
-          <button id="play" class="pill">Preview</button>
           <button id="record" class="pill solid">Record MP4</button>
           <button id="cover" class="pill">Cover</button>
         </div>
         <div class="progress" id="progress" hidden><div></div></div>
-        <p class="hint" id="vnote">Records in real time with its own soundtrack. Keep this tab in front.</p>
+        <p class="hint" id="vnote">Recording always runs at 1× with its own soundtrack. Keep this tab in front.</p>
         <div id="vout" class="vout"></div>
       </div>
       <div class="pane" data-pane="thread" hidden>

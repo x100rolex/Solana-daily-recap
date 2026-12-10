@@ -5,13 +5,14 @@ import { fmtUsd, fmtPct, fmtAge } from './recap.js';
 import { moodFor, dayNo } from './mood.js';
 
 export const W = 1080, H = 1920;
-const MONO = '"Geist Mono", "DejaVu Sans Mono", ui-monospace, monospace';
-const SANS = '"Geist", "Segoe UI", system-ui, sans-serif';
-const INK = '#1A1A1E', DIM = '#77757C', RED = '#E0352B', PAPER = '#FBFAF6';
+const MONO = '"IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace';
+const SERIF = '"Newsreader", Georgia, "Times New Roman", serif';
+const INK = '#1B1B1F', DIM = '#76747A', RED = '#B8322A', PAPER = '#FAF8F3', LIGHT = '#F3F0E8';
 const PX0 = 76, PX1 = 1004, IN0 = 126, IN1 = 954;    // paper and text column
 const SLOT = 1580;                                    // paper comes out of the printer here
 const INTRO = 2.8, LINE_FEED = 0.42;                  // seconds before printing; seconds per normal line
 
+const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3);
 const easeIn = x => Math.pow(clamp(x), 2.4);
@@ -48,22 +49,22 @@ function buildBlocks(r, handle) {
     ctx.save(); ctx.strokeStyle = solid ? INK : '#BDB9AE'; ctx.lineWidth = solid ? 4 : 3; if (!solid) ctx.setLineDash([10, 9]);
     ctx.beginPath(); ctx.moveTo(IN0, y - 14); ctx.lineTo(IN1, y - 14); ctx.stroke(); ctx.restore();
   }, { feed: 0.18 });
-  const center = (s, o = {}) => add(o.h || 50, (ctx, y) => txt(ctx, s, (IN0 + IN1) / 2, y, { size: o.size || 31, weight: o.weight || 500, color: o.color || DIM, align: 'center', tall: o.tall || 1 }), o);
-  const sec = (a, b) => add(66, (ctx, y) => { txt(ctx, a, IN0, y, { size: 36, weight: 800 }); txt(ctx, b, IN1, y, { size: 28, color: DIM, align: 'right' }); });
+  const center = (s, o = {}) => add(o.h || 50, (ctx, y) => txt(ctx, s, (IN0 + IN1) / 2, y, { size: o.size || 31, weight: o.weight || 500, color: o.color || DIM, align: 'center', tall: o.tall || 1, fam: o.fam || MONO }), o);
+  const sec = (a, b) => add(66, (ctx, y) => { txt(ctx, a, IN0, y, { size: 36, weight: 700 }); txt(ctx, b, IN1, y, { size: 28, color: DIM, align: 'right' }); });
   const row = (l, v, o = {}) => add(o.h || 58, rowDraw(l, v, o), o);
   const sub = (s, color = DIM) => add(44, (ctx, y) => txt(ctx, s, IN0 + 26, y - 4, { size: 28, color, max: IN1 - IN0 - 26 }), { feed: 0.22 });
 
   const v = r.volume, L = r.launch, day = dayNo(r.date);
   gap(40);
-  center('SOLANA DAILY RECAP', { size: 50, weight: 800, color: INK, tall: 1.5, h: 100 });
+  center('Solana Daily Recap', { size: 70, weight: 600, color: INK, fam: SERIF, h: 104 });
   center(`RECEIPT #${day} · DAY ${day.toLocaleString('en-US')} OF MAINNET`);
   center(`${r.dateLabel.toUpperCase()} · ${r.timeLabel}`);
   center('CASHIER: COINGECKO API');
   rule();
   center("TODAY'S LEAD", { h: 52 });
-  const lead = v.count ? [`${v.count} OF ${v.total} TOP POOLS`, 'ARE HOLLOW'] : [`ALL ${v.total} TOP POOLS`, 'ARE REAL'];
-  add(104, (ctx, y) => txt(ctx, lead[0], (IN0 + IN1) / 2, y, { size: 64, weight: 800, align: 'center', tall: 1.35 }), { feed: 0.5 });
-  add(118, (ctx, y) => txt(ctx, lead[1], (IN0 + IN1) / 2, y, { size: 64, weight: 800, align: 'center', tall: 1.35, color: v.count ? RED : INK }), { feed: 0.5, hold: 1.6 });
+  const lead = v.count ? [`${v.count} of ${v.total} top pools`, 'are hollow.'] : [`All ${v.total} top pools`, 'are real.'];
+  add(104, (ctx, y) => txt(ctx, lead[0], (IN0 + IN1) / 2, y, { size: 84, weight: 600, align: 'center', fam: SERIF }), { feed: 0.5 });
+  add(118, (ctx, y) => txt(ctx, lead[1], (IN0 + IN1) / 2, y, { size: 84, weight: 600, align: 'center', fam: SERIF, color: v.count ? RED : INK }), { feed: 0.5, hold: 1.6 });
   rule();
   sec('MARKET', '24H');
   row('SOL', `${fmtUsd(r.sol.price, { compact: false })} ${fmtPct(r.sol.change)}`);
@@ -84,7 +85,7 @@ function buildBlocks(r, handle) {
   row('GROSS VOLUME', fmtUsd(v.topVolumeSum), { weight: 700 });
   row('VOID', `−${fmtUsd(v.hollowVolume)}`, { weight: 700, color: RED });
   rule(true);
-  row('REAL VOLUME', fmtUsd(v.topVolumeSum - v.hollowVolume), { size: 48, weight: 800, h: 76, hold: 1.4 });
+  row('REAL VOLUME', fmtUsd(v.topVolumeSum - v.hollowVolume), { size: 48, weight: 700, h: 76, hold: 1.4 });
   rule();
   if (L.count) {
     sec('LAUNCH SURVIVAL', `LAST ${L.count} POOLS`);
@@ -94,7 +95,7 @@ function buildBlocks(r, handle) {
       const part = L.pools.slice(k * perRow, (k + 1) * perRow);
       add(48, (ctx, y) => part.forEach((p, j) => {
         const x = IN0 + 20 + j * 41;
-        if (dead(p)) txt(ctx, '✕', x, y, { size: 32, weight: 800, color: RED, align: 'center' });
+        if (dead(p)) txt(ctx, '✕', x, y, { size: 32, weight: 700, color: RED, align: 'center' });
         else { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y - 11, 10, 0, Math.PI * 2); ctx.fill(); }
       }), { feed: 0.3 });
     }
@@ -125,7 +126,7 @@ function buildBlocks(r, handle) {
     ctx.fillStyle = INK; let x = IN0;
     while (x < IN1) { const w = 2 + Math.floor(rnd() * 7); if (rnd() > 0.42) ctx.fillRect(x, y - 100, w, 96); x += w + 2 + Math.floor(rnd() * 3); }
   }, { feed: 0.5 });
-  center('THANK YOU FOR TRADING ON SOLANA', { size: 33, weight: 800, color: INK, h: 60 });
+  center('THANK YOU FOR TRADING ON SOLANA', { size: 33, weight: 700, color: INK, h: 60 });
   center(handle ? `${handle} · DATA: COINGECKO API` : 'DATA: COINGECKO API');
   center('NOT FINANCIAL ADVICE', { hold: 1 });
   gap(60);
@@ -188,7 +189,7 @@ function seeded(seed) { let s = seed || 1; return () => (s = s * 16807 % 2147483
 export class RecapVideo {
   constructor(canvas, recap, handle = '') {
     this.canvas = canvas; this.ctx = canvas.getContext('2d');
-    canvas.width = W; canvas.height = H; this.playing = false;
+    canvas.width = W; canvas.height = H; this.playing = false; this.t = 0; this.rate = 1;
     this.setRecap(recap, handle);
   }
   setRecap(recap, handle = this.handle) {
@@ -197,9 +198,7 @@ export class RecapVideo {
     this.plan = buildBlocks(recap, handle);
     this.tearAt = this.plan.printEnd + 0.1;
     this.duration = this.tearAt + 1 + 4.2;
-    const rnd = seeded(11);
-    this.drops = Array.from({ length: this.mood.rain ? this.mood.rain + 20 : 0 }, () => ({ x: rnd() * W * 1.3, y: rnd() * H, v: 900 + rnd() * 700, l: 40 + rnd() * 50 }));
-    this.draw(this.coverTime());
+    this.t = this.coverTime(); this.started = false; this.draw(this.t);
   }
   coverTime() { const b = this.plan.blocks.find(x => x.hold >= 1.5); return b ? b.t1 + 0.6 : 6; }
 
@@ -214,17 +213,14 @@ export class RecapVideo {
   }
 
   sky(ctx, t) {
-    const [a, b] = this.mood.sky;
-    const g = ctx.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, a); g.addColorStop(1, b);
+    const [a, b] = this.mood.bg;
+    const g = ctx.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, a); g.addColorStop(1, b);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const r = ctx.createRadialGradient(W * 0.8, H * 0.08, 0, W * 0.8, H * 0.08, W * 0.9);
-    r.addColorStop(0, this.mood.sun ? 'rgba(255,240,190,.75)' : 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    // one soft light in the mood's accent, drifting slowly
+    const x = W * (0.72 + 0.06 * Math.sin(t * 0.25)), y = H * (0.12 + 0.03 * Math.cos(t * 0.2));
+    const r = ctx.createRadialGradient(x, y, 0, x, y, W * 1.05);
+    r.addColorStop(0, hexA(this.mood.accent, 0.28)); r.addColorStop(1, hexA(this.mood.accent, 0));
     ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2;
-    for (const d of this.drops) {
-      const y = (d.y + t * d.v) % (H + 200) - 100, x = (d.x - t * d.v * 0.18) % (W * 1.3);
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - d.l * 0.18, y + d.l); ctx.stroke();
-    }
   }
 
   printer(ctx, t) {
@@ -282,7 +278,7 @@ export class RecapVideo {
     ctx.globalAlpha = 0.9 * a;
     ctx.fillStyle = PAPER; ctx.strokeStyle = RED; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.roundRect(-78, -30, 156, 58, 8); ctx.fill(); ctx.stroke();
-    txt(ctx, 'VOID', 0, 16, { size: 40, weight: 800, color: RED, align: 'center' });
+    txt(ctx, 'VOID', 0, 16, { size: 40, weight: 700, color: RED, align: 'center' });
     ctx.restore();
   }
 
@@ -290,25 +286,25 @@ export class RecapVideo {
     const a = ease(t / 0.5) * (1 - ease((t - INTRO + 0.4) / 0.5)), r = this.recap, v = r.volume;
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
-    const dark = this.mood.light ? '#1B1408' : '#FFFFFF';
-    txt(ctx, `${r.dateLabel} · Solana`, 90, 360, { size: 40, weight: 500, color: dark, fam: SANS });
+    const dark = LIGHT;
+    txt(ctx, `${r.dateLabel.toUpperCase()} · SOLANA`, 90, 360, { size: 34, weight: 500, color: dark, fam: MONO });
     const lines = v.count ? [`${v.count} of the ${v.total}`, 'biggest Solana', 'pools are hollow.'] : ['Every big Solana', 'pool is real', 'today.'];
-    lines.forEach((l, i) => txt(ctx, l, 90, 520 + i * 128, { size: 116, weight: 700, color: dark, fam: SANS }));
-    txt(ctx, "Here's the receipt.", 90, 520 + 3 * 128 + 30, { size: 56, weight: 500, color: dark, fam: SANS });
+    lines.forEach((l, i) => txt(ctx, l, 90, 520 + i * 128, { size: 124, weight: 600, color: dark, fam: SERIF }));
+    txt(ctx, "Here's the receipt.", 90, 520 + 3 * 128 + 40, { size: 64, weight: 'italic 400', color: dark, fam: SERIF });
     ctx.restore();
   }
 
   outro(ctx, lt) {
-    const a = ease((lt - 0.3) / 0.6), r = this.recap, dark = this.mood.light ? '#1B1408' : '#FFFFFF';
+    const a = ease((lt - 0.3) / 0.6), r = this.recap, dark = LIGHT;
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
-    txt(ctx, "That's the", 90, 640, { size: 120, weight: 700, color: dark, fam: SANS });
-    txt(ctx, 'Solana day.', 90, 770, { size: 120, weight: 700, color: dark, fam: SANS });
+    txt(ctx, "That's the", 90, 640, { size: 128, weight: 600, color: dark, fam: SERIF });
+    txt(ctx, 'Solana day.', 90, 770, { size: 128, weight: 600, color: dark, fam: SERIF });
     if (this.handle) {
-      txt(ctx, "Tomorrow's receipt:", 90, 920, { size: 48, weight: 500, color: dark, fam: SANS });
-      txt(ctx, this.handle, 90, 1010, { size: 76, weight: 700, color: dark, fam: SANS });
+      txt(ctx, "Tomorrow's receipt:", 90, 920, { size: 48, weight: 500, color: dark, fam: SERIF });
+      txt(ctx, this.handle, 90, 1010, { size: 76, weight: 600, color: dark, fam: MONO });
     }
-    txt(ctx, `Data: CoinGecko API · ${r.timeLabel} · Not financial advice`, 90, 1130, { size: 32, weight: 500, color: dark, fam: SANS });
+    txt(ctx, `Data: CoinGecko API · ${r.timeLabel} · Not financial advice`, 90, 1130, { size: 30, weight: 500, color: dark, fam: MONO });
     ctx.restore();
   }
 
@@ -325,16 +321,26 @@ export class RecapVideo {
     this.printer(ctx, t);
   }
 
+  // Playback for the on-page preview: a clock that can run at any speed, pause, seek and skip.
+  get resultTime() { return this.tearAt - 0.05; } // the whole receipt printed, just before the tear
   stop() { this.playing = false; }
-  preview(onTime = () => {}) {
-    this.playing = true; const start = performance.now();
-    const tick = () => {
+  play(onTime = () => {}) {
+    if (this.playing) return;
+    this.playing = true; this.onTime = onTime;
+    if (!this.started || this.t >= this.duration - 0.01) this.t = 0;
+    this.started = true;
+    let last = performance.now();
+    const tick = now => {
       if (!this.playing) return;
-      const t = ((performance.now() - start) / 1000) % this.duration;
-      this.draw(t); onTime(t, this.duration); requestAnimationFrame(tick);
+      this.t += ((now - last) / 1000) * this.rate; last = now;
+      if (this.t >= this.duration) { this.t = this.duration; this.playing = false; }
+      this.draw(Math.min(this.t, this.duration - 0.001)); onTime(this.t, this.duration, this.playing);
+      if (this.playing) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
+  seek(t) { this.started = true; this.t = clamp(t, 0, this.duration); this.draw(Math.min(this.t, this.duration - 0.001)); this.onTime?.(this.t, this.duration, this.playing); }
+  preview(onTime) { this.play(onTime); }
   async record(onProgress = () => {}) {
     this.stop();
     const mime = pickMime();

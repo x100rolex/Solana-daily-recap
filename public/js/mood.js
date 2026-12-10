@@ -1,10 +1,11 @@
-// Market weather: the Fear & Greed index decides the sky behind the receipt and the video.
+// Market mood: the Fear & Greed index sets the tone of the page and the video.
+// Dark, quiet backgrounds; the accent is the only thing that changes colour with the market.
 export const MOODS = [
-  { max: 25, word: 'Extreme fear', sky: ['#121A55', '#4E63CF'], rain: 46, line: 'Storm over the market.' },
-  { max: 45, word: 'Fear', sky: ['#1F3A78', '#7895D6'], rain: 20, line: 'Grey skies, light rain.' },
-  { max: 56, word: 'Neutral', sky: ['#3A4658', '#97A3B4'], rain: 0, line: 'Overcast, no clear direction.' },
-  { max: 76, word: 'Greed', sky: ['#E9853A', '#FFD893'], sun: true, light: true, line: 'Sunny, and getting warm.' },
-  { max: 101, word: 'Extreme greed', sky: ['#EC4E2A', '#FFC468'], sun: true, light: true, line: 'Heatwave. Stay hydrated.' },
+  { max: 25, word: ['Extreme', 'fear'], bg: ['#0A0F1C', '#17223A'], accent: '#8EA8FF', line: 'The market is in capitulation mode.' },
+  { max: 45, word: ['', 'Fear'], bg: ['#0C111C', '#1A2436'], accent: '#9DB6E6', line: 'Cautious money, thin conviction.' },
+  { max: 56, word: ['', 'Neutral'], bg: ['#0F1114', '#22262D'], accent: '#C9CED6', line: 'No clear direction today.' },
+  { max: 76, word: ['', 'Greed'], bg: ['#120E09', '#2A2114'], accent: '#E7B866', line: 'Risk is back on the menu.' },
+  { max: 101, word: ['Extreme', 'greed'], bg: ['#140C09', '#33190F'], accent: '#F08A5D', line: 'Euphoria. Mind the exits.' },
 ];
 export const moodFor = v => MOODS.find(m => (v ?? 50) < m.max) || MOODS[2];
 

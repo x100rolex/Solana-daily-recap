@@ -2,6 +2,22 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 10 Dec 2026 (night): a quieter, more interactive look
+
+**Added**
+
+- New type: Newsreader (serif) for the voice, IBM Plex Mono for every number, IBM Plex Sans for the interface.
+- A dark, quiet room whose tint and single accent colour follow Fear & Greed, with a soft light that follows the pointer.
+- The receipt now **prints on the page** out of a printer: speed slider (0.5×–4×), pause, **Skip** to the finished receipt, print again. Your wallet's slip prints the same way.
+- The video preview got a scrubbable timeline, a speed slider and **Skip to result**.
+- Readings count up on load, the legend highlights what it explains on the receipt, and every launch dot links to its pool.
+
+**Dropped**
+
+- The rain, the sun and the bright skies: they fought with the data for attention.
+- Geist and the stretched mono headlines: they read as a tech demo rather than a daily paper.
+- The paper's tilt: the receipt now hangs straight from the printer.
+
 ## 10 Dec 2026 (evening): desktop fit and logos
 
 **Added**

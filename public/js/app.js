@@ -4,6 +4,7 @@ import { buildThread } from './thread.js';
 import { RecapVideo } from './video.js';
 import { moodFor, dayNo } from './mood.js';
 import { loadBag, sampleBag, isAddress } from './wallet.js';
+import { PagePrinter } from './printer.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,22 +18,26 @@ let recap = null, video = null;
 // --- market weather -----------------------------------------------------------
 function applyMood(r) {
   const v = r.mood.fng?.value ?? 50;
-  const m = moodFor(v);
-  document.documentElement.style.setProperty('--sky1', m.sky[0]);
-  document.documentElement.style.setProperty('--sky2', m.sky[1]);
-  document.body.classList.toggle('light', !!m.light);
-  const w = document.querySelector('.weather');
-  w.innerHTML = m.sun ? '<b></b>' : Array.from({ length: m.rain }, (_, i) => `<i style="left:${(i * 137.5) % 112 - 6}%;animation-delay:${-(i * 0.37) % 1.3}s;animation-duration:${1 + (i % 5) * 0.12}s"></i>`).join('');
-  $('moodWord').textContent = m.word;
+  const m = moodFor(v), root = document.documentElement.style;
+  root.setProperty('--bg1', m.bg[0]); root.setProperty('--bg2', m.bg[1]); root.setProperty('--accent', m.accent);
+  $('moodWord').innerHTML = `${m.word[0] ? esc(m.word[0]) + ' ' : ''}<em>${esc(m.word[1])}</em>`;
   const dir = r.mood.mcapChange >= 0 ? 'up' : 'down';
   $('moodSub').textContent = `${m.line} The crypto market is ${dir} ${fmtPct(Math.abs(r.mood.mcapChange)).replace('+', '')} in 24 hours${r.mood.fng ? ` and Fear & Greed reads ${r.mood.fng.value}` : ''}.`;
   const rd = [
-    ['SOL', fmtUsd(r.sol.price, { compact: false }), fmtPct(r.sol.change)],
-    ['Crypto market cap', fmtUsd(r.mood.mcap), fmtPct(r.mood.mcapChange)],
-    r.mood.fng ? ['Fear & Greed', `${r.mood.fng.value}/100`, r.mood.fng.label] : null,
-    ['Solana coins up · down', `${r.breadth.up} · ${r.breadth.down}`, `of ${r.breadth.total}`],
+    ['SOL', r.sol.price, v => fmtUsd(v, { compact: false }), fmtPct(r.sol.change)],
+    ['Crypto market cap', r.mood.mcap, v => fmtUsd(v), fmtPct(r.mood.mcapChange)],
+    r.mood.fng ? ['Fear & Greed', r.mood.fng.value, v => `${Math.round(v)}/100`, r.mood.fng.label] : null,
+    ['Solana coins up · down', null, () => `${r.breadth.up} · ${r.breadth.down}`, `of ${r.breadth.total}`],
   ].filter(Boolean);
-  $('readings').innerHTML = rd.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div>`).join('');
+  $('readings').innerHTML = rd.map(([k, , f, sub], i) => `<div><dt>${esc(k)}</dt><dd><span data-i="${i}">${esc(f(0))}</span><small>${esc(sub)}</small></dd></div>`).join('');
+  // count the readings up once, like a display warming up
+  const t0 = performance.now(), D = 900;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+    rd.forEach(([, val, f], i) => { const el = $('readings').querySelector(`[data-i="${i}"]`); if (el) el.textContent = val == null ? f() : f(val * e); });
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 // --- receipt ----------------------------------------------------------------
@@ -66,16 +71,16 @@ function renderReceipt(r) {
       ${p.hollow ? `<span class="stamp" ${stampAt(i)}>VOID</span>` : ''}
     </div>`).join('');
   const isDead = p => (p.ch.h24 != null && p.ch.h24 <= -50) || p.liquidity < 100;
-  const dots = L.pools.map(p => isDead(p) ? '<span class="d">✕</span>' : '●').join('');
+  const dots = L.pools.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="${isDead(p) ? 'd' : 'a'}" title="$${esc(p.symbol)} · ${fmtPct(p.ch.h24)} · ${fmtAge(p.ageMs)} old · ${fmtUsd(p.liquidity)} liquidity">${isDead(p) ? '✕' : '●'}</a>`).join('');
 
   $('receipt').innerHTML = `
-    <p class="r-center r-big">SOLANA DAILY RECAP</p>
-    <p class="r-center r-dim">RECEIPT #${day} · DAY ${day.toLocaleString('en-US')} OF MAINNET</p>
+    <p class="r-center r-big">Solana Daily Recap</p>
+    <p class="r-center r-dim">RECEIPT NO. ${day} · DAY ${day.toLocaleString('en-US')} OF MAINNET</p>
     <p class="r-center r-dim">${esc(r.dateLabel.toUpperCase())} · ${esc(r.timeLabel)}${r.demo ? ' · SNAPSHOT' : ''}</p>
     <p class="r-center r-dim">CASHIER: COINGECKO API</p>
     ${rule()}
     <p class="r-center r-dim">TODAY'S LEAD</p>
-    <p class="r-huge">${v.count ? `${v.count} OF ${v.total} TOP POOLS ARE HOLLOW` : `ALL ${v.total} TOP POOLS ARE REAL`}</p>
+    <p class="r-huge">${v.count ? `${v.count} of ${v.total} top pools are <em>hollow</em>` : `All ${v.total} top pools are real`}</p>
     <p class="r-center r-dim">${esc(r.dek)}</p>
     ${rule()}
     ${sec('MARKET', '24H')}
@@ -159,6 +164,7 @@ function renderBag(b) {
     ${tot('CASH-OUT VALUE', usd2(b.cashOut), 'big')}
     <p class="bag-note">${esc(note)}</p>
     ${b.sample ? '<p class="r-dim tiny">Sample bag: made-up balances, priced with the snapshot\'s real pools.</p>' : ''}`;
+  printer.print($('bagOut'));
 }
 
 async function printBag(owner) {
@@ -203,9 +209,13 @@ function setStatus(text, kind = '') { const s = $('status'); s.textContent = tex
 
 function renderAll() {
   applyMood(recap); renderReceipt(recap); renderThread(recap);
+  $('slip').classList.add('waiting');
+  $('paper').scrollTop = 0;
+  printer.print($('receipt'), { done: () => $('slip').classList.remove('waiting') });
   $('dayno').textContent = `#${dayNo(recap.date)}`;
-  if (!video) video = new RecapVideo($('canvas'), recap, handle()); else video.setRecap(recap, handle());
+  if (!video) { video = new RecapVideo($('canvas'), recap, handle()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
   $('vdur').textContent = `${Math.round(video.duration)} s · 1080×1920`;
+  $('scrub').max = video.duration.toFixed(2); showTime(video.t, video.duration);
   window.__video = video;
 }
 
@@ -236,22 +246,59 @@ document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-pane]').forEach(p => (p.hidden = p.dataset.pane !== b.dataset.tab));
 });
 
-// --- video controls ---------------------------------------------------------
+// --- printer controls (the receipt on the page) ------------------------------
+const ICON = {
+  play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>',
+  again: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const speedLabel = v => `${Number(v).toFixed(v % 1 ? 2 : 0).replace(/0$/, '')}×`;
+const printer = new PagePrinter({
+  scroller: $('paper'),
+  onState: st => {
+    $('pled').className = 'led' + (st.printing && !st.paused ? ' on' : '');
+    $('pstat').textContent = st.printing ? (st.paused ? `Paused · ${Math.round(st.progress * 100)}%` : `Printing · ${Math.round(st.progress * 100)}%`) : 'Printed';
+    $('ppause').innerHTML = st.printing ? (st.paused ? ICON.play : ICON.pause) : ICON.again;
+    $('ppause').setAttribute('aria-label', st.printing ? (st.paused ? 'Resume' : 'Pause') : 'Print again');
+    $('pskip').disabled = !st.printing;
+    $('pbar').style.transform = `scaleX(${st.progress})`;
+  },
+});
+$('ppause').onclick = () => printer.toggle();
+$('pskip').onclick = () => printer.skip();
+$('pspeed').value = store.get('sdr-pspeed', '1');
+const setPSpeed = () => { printer.setRate(+$('pspeed').value); $('pspeedv').textContent = speedLabel($('pspeed').value); store.set('sdr-pspeed', $('pspeed').value); };
+$('pspeed').oninput = setPSpeed; setPSpeed();
+
+// --- video controls -------------------------------------------------------------
+const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function showTime(t, d) {
+  $('vtime').textContent = `${clock(t)} / ${clock(d)}`;
+  if (document.activeElement !== $('scrub')) $('scrub').value = t.toFixed(2);
+  $('scrub').style.setProperty('--p', `${(t / d) * 100}%`);
+}
+function setPlayIcon() { $('play').innerHTML = video?.playing ? ICON.pause : ICON.play; $('play').setAttribute('aria-label', video?.playing ? 'Pause' : 'Play'); }
 $('play').onclick = () => {
   if (!video) return;
-  if (video.playing) { video.stop(); $('play').textContent = 'Preview'; video.draw(2.5); }
-  else { video.preview(); $('play').textContent = 'Stop'; }
+  if (video.playing) video.stop(); else video.play((t, d) => { showTime(t, d); if (!video.playing) setPlayIcon(); });
+  setPlayIcon();
 };
+$('scrub').oninput = () => { if (!video) return; video.seek(+$('scrub').value); showTime(video.t, video.duration); };
+$('vskip').onclick = () => { if (!video) return; video.stop(); video.seek(video.resultTime); showTime(video.t, video.duration); setPlayIcon(); };
+$('vspeed').value = store.get('sdr-vspeed', '1');
+const setVSpeed = () => { if (video) video.rate = +$('vspeed').value; $('vspeedv').textContent = speedLabel($('vspeed').value); store.set('sdr-vspeed', $('vspeed').value); };
+$('vspeed').oninput = setVSpeed;
+
 $('record').onclick = async () => {
   if (!video) return;
   const btn = $('record'), bar = $('progress');
-  btn.disabled = $('play').disabled = true; $('play').textContent = 'Preview'; bar.hidden = false; btn.textContent = 'Recording…';
+  video.stop(); setPlayIcon(); btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = true; bar.hidden = false; btn.textContent = 'Recording…';
   try {
     const { blob, ext } = await video.record(p => (bar.firstElementChild.style.width = `${Math.min(100, p * 100).toFixed(1)}%`));
     const url = URL.createObjectURL(blob), name = `solana-daily-recap-${recap.date.toISOString().slice(0, 10)}.${ext}`;
     $('vout').innerHTML = `<video src="${url}" controls playsinline></video><div class="row"><a class="pill solid" href="${url}" download="${name}">Download ${ext.toUpperCase()}</a><span class="hint">${(blob.size / 1e6).toFixed(1)} MB</span></div>${ext === 'webm' ? '<p class="hint">This browser can only save WebM, which X does not take. Record in Chrome or Edge for MP4.</p>' : ''}`;
   } catch (e) { $('vout').innerHTML = `<p class="err-box">${esc(e.message)}</p>`; }
-  finally { btn.disabled = $('play').disabled = false; btn.textContent = 'Record MP4'; bar.hidden = true; }
+  finally { btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = false; btn.textContent = 'Record MP4'; bar.hidden = true; video.seek(video.t); }
 };
 $('cover').onclick = async () => {
   if (!video) return;
@@ -262,4 +309,15 @@ $('cover').onclick = async () => {
 $('handle').value = store.get('sdr-handle', '');
 $('handle').addEventListener('input', () => { store.set('sdr-handle', $('handle').value.trim()); if (recap) { renderThread(recap); video.setRecap(recap, handle()); } });
 $('refresh').onclick = load;
-Promise.all(['800 40px "Geist Mono"', '500 40px "Geist Mono"', '700 40px "Geist"', '500 40px "Geist"'].map(x => document.fonts.load(x))).catch(() => {}).then(load);
+
+// a soft light that follows the pointer
+addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
+  document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
+}, { passive: true });
+// hovering the legend points at what it explains on the receipt
+document.querySelectorAll('[data-hl]').forEach(el => {
+  el.onmouseenter = () => document.body.classList.add('hl-' + el.dataset.hl);
+  el.onmouseleave = () => document.body.classList.remove('hl-' + el.dataset.hl);
+});
+Promise.all(['500 40px "IBM Plex Mono"', '700 40px "IBM Plex Mono"', '600 40px "Newsreader"', 'italic 400 40px "Newsreader"', '500 40px "IBM Plex Sans"'].map(x => document.fonts.load(x))).catch(() => {}).then(load);
