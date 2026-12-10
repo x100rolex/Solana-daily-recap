@@ -1,0 +1,438 @@
+{
+"data": [
+{
+"id": "solana_Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+"type": "pool",
+"attributes": {
+"name": "SOL / USDC",
+"address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+"base_token_price_usd": "60.1178",
+"fdv_usd": "836040000",
+"market_cap_usd": "836131000",
+"price_change_percentage": {
+"m5": "-0.529",
+"h1": "-1.29",
+"h6": "-1.907",
+"h24": "-0.635"
+},
+"transactions": {
+"h24": {
+"buys": 35265,
+"sells": 40384,
+"buyers": 4108,
+"sellers": 4764
+}
+},
+"volume_usd": {
+"h24": "85848300"
+},
+"reserve_in_usd": "14342000",
+"pool_created_at": "2026-05-01T00:00:06Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_So11111111111111111111111111111111111111112",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "orca",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_2rL51cFwMgqjdxGnkRkkznu3W6McDu1Vmr6dDhCGqmZ9",
+"type": "pool",
+"attributes": {
+"name": "STRN / SOL",
+"address": "2rL51cFwMgqjdxGnkRkkznu3W6McDu1Vmr6dDhCGqmZ9",
+"base_token_price_usd": "0.206335",
+"fdv_usd": "206335000",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "0",
+"h1": "0",
+"h6": "0",
+"h24": "1535000"
+},
+"transactions": {
+"h24": {
+"buys": 60169,
+"sells": 52831,
+"buyers": 1958,
+"sellers": 41
+}
+},
+"volume_usd": {
+"h24": "47564500"
+},
+"reserve_in_usd": "0.024",
+"pool_created_at": "2026-12-09T18:57:29Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_BbDNAy6X1B9XpSaSt6NG5HiUvbaKjkWEZLPRn5ZdcgXG",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_DkRGxzA6FpbvYNi4dJhBtCvbMZmC3qNX8xAhdiibhgYN",
+"type": "pool",
+"attributes": {
+"name": "ACR / SOL",
+"address": "DkRGxzA6FpbvYNi4dJhBtCvbMZmC3qNX8xAhdiibhgYN",
+"base_token_price_usd": "1.22622",
+"fdv_usd": "31344700",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "0",
+"h1": "0",
+"h6": "0",
+"h24": "72560"
+},
+"transactions": {
+"h24": {
+"buys": 60098,
+"sells": 26708,
+"buyers": 2029,
+"sellers": 18
+}
+},
+"volume_usd": {
+"h24": "38034500"
+},
+"reserve_in_usd": "0.006",
+"pool_created_at": "2026-12-09T14:00:29Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_78P8rzCF4zJmEXVzLn6HT3Ph831CM7qmhsFFpf8c93aJ",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_BWMoGuPgHTjqojkyHrJoiY2yH7sVGm2H6JisUHvxGxuf",
+"type": "pool",
+"attributes": {
+"name": "GTA 7 VII / SOL",
+"address": "BWMoGuPgHTjqojkyHrJoiY2yH7sVGm2H6JisUHvxGxuf",
+"base_token_price_usd": "0.00116947",
+"fdv_usd": "1170910",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "2.312",
+"h1": "67.01",
+"h6": "712.7",
+"h24": "2628"
+},
+"transactions": {
+"h24": {
+"buys": 28137,
+"sells": 28053,
+"buyers": 40,
+"sellers": 35
+}
+},
+"volume_usd": {
+"h24": "32598900"
+},
+"reserve_in_usd": "178596",
+"pool_created_at": "2026-12-10T01:42:58Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_Aqdp7kBfi9aUmB5Eiu5ZFtM7TVFMnaUjuYTet1hhKAtj",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_56qoem23TVXKNZx4v6xXFWMi9JUu2spEzCi3zzwEed6t",
+"type": "pool",
+"attributes": {
+"name": "UKFLMS / SOL",
+"address": "56qoem23TVXKNZx4v6xXFWMi9JUu2spEzCi3zzwEed6t",
+"base_token_price_usd": "0.000148386",
+"fdv_usd": "148386",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "0",
+"h1": "0",
+"h6": "139.6",
+"h24": "165.1"
+},
+"transactions": {
+"h24": {
+"buys": 43348,
+"sells": 19579,
+"buyers": 2026,
+"sellers": 17
+}
+},
+"volume_usd": {
+"h24": "27333500"
+},
+"reserve_in_usd": "0.0482",
+"pool_created_at": "2026-12-10T02:20:06Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_A5RibsKRabNKXRNDi7GULusJ8TSDLRT3AjfZo2EhTwhZ",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_57haiUrj2fL77rH3vVu5BYtA3G4yHR54iqRx4jErdR6i",
+"type": "pool",
+"attributes": {
+"name": "QRL / SOL",
+"address": "57haiUrj2fL77rH3vVu5BYtA3G4yHR54iqRx4jErdR6i",
+"base_token_price_usd": "0.000136316",
+"fdv_usd": "136021",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "0",
+"h1": "0",
+"h6": "0",
+"h24": "145.6"
+},
+"transactions": {
+"h24": {
+"buys": 37979,
+"sells": 17511,
+"buyers": 2024,
+"sellers": 14
+}
+},
+"volume_usd": {
+"h24": "24430200"
+},
+"reserve_in_usd": "0.0421",
+"pool_created_at": "2026-12-09T09:13:20Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_7M4j4mexwEoXVsVxbLa36rixybJh7uBf2fVesv6Fw1m3",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_GTw9WGDbpftAsMxWJ431a5PRo1Ms2WVN8pdd2a1rW9vZ",
+"type": "pool",
+"attributes": {
+"name": "GTA 7 VII / SOL",
+"address": "GTw9WGDbpftAsMxWJ431a5PRo1Ms2WVN8pdd2a1rW9vZ",
+"base_token_price_usd": "3.35588e-9",
+"fdv_usd": "34.5246",
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "0",
+"h1": "0",
+"h6": "0",
+"h24": "-99.92"
+},
+"transactions": {
+"h24": {
+"buys": 20654,
+"sells": 20577,
+"buyers": 39,
+"sellers": 33
+}
+},
+"volume_usd": {
+"h24": "24397800"
+},
+"reserve_in_usd": "72769.7",
+"pool_created_at": "2026-12-09T12:07:06Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_139k2CSrQEmgDK9kgx2Hx3drXcZtVj8qvKqV8jiCNzVT",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+"type": "pool",
+"attributes": {
+"name": "USDT / USDC",
+"address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+"base_token_price_usd": "1.00474",
+"fdv_usd": "3844520000",
+"market_cap_usd": "172100000000",
+"price_change_percentage": {
+"m5": "0.381",
+"h1": "0.282",
+"h6": "-0.121",
+"h24": "0.008"
+},
+"transactions": {
+"h24": {
+"buys": 39379,
+"sells": 42987,
+"buyers": 6933,
+"sellers": 6801
+}
+},
+"volume_usd": {
+"h24": "22890400"
+},
+"reserve_in_usd": "1087050",
+"pool_created_at": "2026-05-01T00:02:19Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "byreal",
+"type": "dex"
+}
+}
+}
+}
+],
+"included": [
+{
+"id": "solana_So11111111111111111111111111111111111111112",
+"type": "token",
+"attributes": {
+"symbol": "SOL",
+"name": "Wrapped SOL",
+"address": "So11111111111111111111111111111111111111112",
+"image_url": null
+}
+},
+{
+"id": "solana_BbDNAy6X1B9XpSaSt6NG5HiUvbaKjkWEZLPRn5ZdcgXG",
+"type": "token",
+"attributes": {
+"symbol": "STRN",
+"name": "Saturn",
+"address": "BbDNAy6X1B9XpSaSt6NG5HiUvbaKjkWEZLPRn5ZdcgXG",
+"image_url": null
+}
+},
+{
+"id": "solana_78P8rzCF4zJmEXVzLn6HT3Ph831CM7qmhsFFpf8c93aJ",
+"type": "token",
+"attributes": {
+"symbol": "ACR",
+"name": "American Crypto Reserve",
+"address": "78P8rzCF4zJmEXVzLn6HT3Ph831CM7qmhsFFpf8c93aJ",
+"image_url": null
+}
+},
+{
+"id": "solana_Aqdp7kBfi9aUmB5Eiu5ZFtM7TVFMnaUjuYTet1hhKAtj",
+"type": "token",
+"attributes": {
+"symbol": "GTA 7 VII",
+"name": "GTA 7 VII",
+"address": "Aqdp7kBfi9aUmB5Eiu5ZFtM7TVFMnaUjuYTet1hhKAtj",
+"image_url": null
+}
+},
+{
+"id": "solana_A5RibsKRabNKXRNDi7GULusJ8TSDLRT3AjfZo2EhTwhZ",
+"type": "token",
+"attributes": {
+"symbol": "UKFLMS",
+"name": "UK FINANCIAL MOONSHOT TOKEN",
+"address": "A5RibsKRabNKXRNDi7GULusJ8TSDLRT3AjfZo2EhTwhZ",
+"image_url": null
+}
+},
+{
+"id": "solana_7M4j4mexwEoXVsVxbLa36rixybJh7uBf2fVesv6Fw1m3",
+"type": "token",
+"attributes": {
+"symbol": "QRL",
+"name": "Quantum Resistant Ledger",
+"address": "7M4j4mexwEoXVsVxbLa36rixybJh7uBf2fVesv6Fw1m3",
+"image_url": null
+}
+},
+{
+"id": "solana_139k2CSrQEmgDK9kgx2Hx3drXcZtVj8qvKqV8jiCNzVT",
+"type": "token",
+"attributes": {
+"symbol": "GTA 7 VII",
+"name": "GTA 7 VII",
+"address": "139k2CSrQEmgDK9kgx2Hx3drXcZtVj8qvKqV8jiCNzVT",
+"image_url": null
+}
+},
+{
+"id": "solana_Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+"type": "token",
+"attributes": {
+"symbol": "USDT",
+"name": "USDT",
+"address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+"image_url": null
+}
+}
+]
+}

@@ -1,0 +1,438 @@
+{
+"data": [
+{
+"id": "solana_2ucBXi4LcYLzRBdUR9DEBkhNLzYiYbgq9sZ36aX8DTgD",
+"type": "pool",
+"attributes": {
+"name": "Starknet / SOL",
+"address": "2ucBXi4LcYLzRBdUR9DEBkhNLzYiYbgq9sZ36aX8DTgD",
+"base_token_price_usd": "0.00000514742",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "1.042",
+"h1": "1.042",
+"h6": "1.042",
+"h24": "1.042"
+},
+"transactions": {
+"h24": {
+"buys": 16,
+"sells": 1,
+"buyers": 9,
+"sellers": 1
+}
+},
+"volume_usd": {
+"h24": "1264.99"
+},
+"reserve_in_usd": "2237.42",
+"pool_created_at": "2026-12-10T08:41:32Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_C4hUKPDQaZYLo1WwTERv46gf523MwZaMAvzpv9qCpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_2GJh2DL61fdG2rLyMdDyAZhjiyWH2zLtbu6yvu14rKSg",
+"type": "pool",
+"attributes": {
+"name": "50x / SOL",
+"address": "2GJh2DL61fdG2rLyMdDyAZhjiyWH2zLtbu6yvu14rKSg",
+"base_token_price_usd": "4.41317e-7",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-73.94",
+"h1": "-73.94",
+"h6": "-73.94",
+"h24": "-73.94"
+},
+"transactions": {
+"h24": {
+"buys": 10,
+"sells": 9,
+"buyers": 4,
+"sellers": 3
+}
+},
+"volume_usd": {
+"h24": "61.4728"
+},
+"reserve_in_usd": "992.447",
+"pool_created_at": "2026-12-10T08:41:20Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_BrhPghytZXVh9RZydKbuSFSEXwaRYJqQkD5MqJPppump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_3hYNjMdrdhY75Y8bhJFDM2Mbzi1HxsY63jK8AUtFh7DQ",
+"type": "pool",
+"attributes": {
+"name": "AU79 / SOL",
+"address": "3hYNjMdrdhY75Y8bhJFDM2Mbzi1HxsY63jK8AUtFh7DQ",
+"base_token_price_usd": "1.24645e-8",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-90.31",
+"h1": "-90.31",
+"h6": "-90.31",
+"h24": "-90.31"
+},
+"transactions": {
+"h24": {
+"buys": 11,
+"sells": 1,
+"buyers": 9,
+"sellers": 1
+}
+},
+"volume_usd": {
+"h24": "15.8308"
+},
+"reserve_in_usd": "14.3153",
+"pool_created_at": "2026-12-10T08:41:12Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_89HEQaYqHivxWiBydFQDtxs5tRqRW9AadQ5PNNdVrkrd",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "raydium",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_6mzZo86qaVmpBFGGtxXfkqFxiLXrQDrXJ4hr9oBXDJ83",
+"type": "pool",
+"attributes": {
+"name": "NB / SOL",
+"address": "6mzZo86qaVmpBFGGtxXfkqFxiLXrQDrXJ4hr9oBXDJ83",
+"base_token_price_usd": "2.11305e-8",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-98.95",
+"h1": "-98.95",
+"h6": "-98.95",
+"h24": "-98.95"
+},
+"transactions": {
+"h24": {
+"buys": 23,
+"sells": 34,
+"buyers": 4,
+"sellers": 4
+}
+},
+"volume_usd": {
+"h24": "73.4001"
+},
+"reserve_in_usd": "71.5365",
+"pool_created_at": "2026-12-10T08:40:57Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_5wko9KheaPFAufCRg8zkfdXfr1uhWv1v72cZ2cJ3pump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_FFiBnYZBoeH6L6KmA7Yaf4Qr6e97kiMVUgzydDG5ENJr",
+"type": "pool",
+"attributes": {
+"name": "MOIN / SOL",
+"address": "FFiBnYZBoeH6L6KmA7Yaf4Qr6e97kiMVUgzydDG5ENJr",
+"base_token_price_usd": "8.6996e-7",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-65.88",
+"h1": "-65.88",
+"h6": "-65.88",
+"h24": "-65.88"
+},
+"transactions": {
+"h24": {
+"buys": 15,
+"sells": 14,
+"buyers": 2,
+"sellers": 1
+}
+},
+"volume_usd": {
+"h24": "39.2004"
+},
+"reserve_in_usd": "5.8715",
+"pool_created_at": "2026-12-10T08:40:54Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_6pkGhX7VyTeb2V6Qp5hTNnbWgRL41BHXoeEYDDippump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_2k7U4RHyWhystkzCYvGgWzvoBjQxjgesCqhq6hJMrMKP",
+"type": "pool",
+"attributes": {
+"name": "DEBTDOG / SOL",
+"address": "2k7U4RHyWhystkzCYvGgWzvoBjQxjgesCqhq6hJMrMKP",
+"base_token_price_usd": "0.00000176681",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-25.82",
+"h1": "-25.82",
+"h6": "-25.82",
+"h24": "-25.82"
+},
+"transactions": {
+"h24": {
+"buys": 33,
+"sells": 44,
+"buyers": 28,
+"sellers": 28
+}
+},
+"volume_usd": {
+"h24": "2887.77"
+},
+"reserve_in_usd": "1431.34",
+"pool_created_at": "2026-12-10T08:40:45Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_8GzZDwVRkJpWnQQMyaRJWZ1Cysxdd73Xzu2kbGipump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_HnaMKYrrswaYUCVx6AYAv3JqD8L5RbkZ3ekBCfA7oqHi",
+"type": "pool",
+"attributes": {
+"name": "PORKI / SOL",
+"address": "HnaMKYrrswaYUCVx6AYAv3JqD8L5RbkZ3ekBCfA7oqHi",
+"base_token_price_usd": "2.01721e-8",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-98.64",
+"h1": "-98.64",
+"h6": "-98.64",
+"h24": "-98.64"
+},
+"transactions": {
+"h24": {
+"buys": 32,
+"sells": 33,
+"buyers": 5,
+"sellers": 3
+}
+},
+"volume_usd": {
+"h24": "172.391"
+},
+"reserve_in_usd": "123.768",
+"pool_created_at": "2026-12-10T08:40:42Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_BgVtDv97VJkjsEfdXrbdYwMKqKS3kBiiyQHkdv9Hpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pump-fun",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_8gFLsUnuATgiu3a9JCXQ8k3hyzciYVQbebXHXfZwkQ7F",
+"type": "pool",
+"attributes": {
+"name": "HeLn / SOL",
+"address": "8gFLsUnuATgiu3a9JCXQ8k3hyzciYVQbebXHXfZwkQ7F",
+"base_token_price_usd": "1.89691e-9",
+"fdv_usd": null,
+"market_cap_usd": null,
+"price_change_percentage": {
+"m5": "-98.7",
+"h1": "-98.7",
+"h6": "-98.7",
+"h24": "-98.7"
+},
+"transactions": {
+"h24": {
+"buys": 113,
+"sells": 87,
+"buyers": 42,
+"sellers": 24
+}
+},
+"volume_usd": {
+"h24": "256.95"
+},
+"reserve_in_usd": "38.6334",
+"pool_created_at": "2026-12-10T08:40:37Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_7ocdJSU5zd6b61BhoNSqrgmh8H7DYiNRCznmkpoWpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+}
+],
+"included": [
+{
+"id": "solana_C4hUKPDQaZYLo1WwTERv46gf523MwZaMAvzpv9qCpump",
+"type": "token",
+"attributes": {
+"symbol": "Starknet",
+"name": "Starknet",
+"address": "C4hUKPDQaZYLo1WwTERv46gf523MwZaMAvzpv9qCpump",
+"image_url": null
+}
+},
+{
+"id": "solana_BrhPghytZXVh9RZydKbuSFSEXwaRYJqQkD5MqJPppump",
+"type": "token",
+"attributes": {
+"symbol": "50x",
+"name": "50x",
+"address": "BrhPghytZXVh9RZydKbuSFSEXwaRYJqQkD5MqJPppump",
+"image_url": null
+}
+},
+{
+"id": "solana_89HEQaYqHivxWiBydFQDtxs5tRqRW9AadQ5PNNdVrkrd",
+"type": "token",
+"attributes": {
+"symbol": "AU79",
+"name": "UNITED GOLD RESERVE",
+"address": "89HEQaYqHivxWiBydFQDtxs5tRqRW9AadQ5PNNdVrkrd",
+"image_url": null
+}
+},
+{
+"id": "solana_5wko9KheaPFAufCRg8zkfdXfr1uhWv1v72cZ2cJ3pump",
+"type": "token",
+"attributes": {
+"symbol": "NB",
+"name": "NB",
+"address": "5wko9KheaPFAufCRg8zkfdXfr1uhWv1v72cZ2cJ3pump",
+"image_url": null
+}
+},
+{
+"id": "solana_6pkGhX7VyTeb2V6Qp5hTNnbWgRL41BHXoeEYDDippump",
+"type": "token",
+"attributes": {
+"symbol": "MOIN",
+"name": "MOIN",
+"address": "6pkGhX7VyTeb2V6Qp5hTNnbWgRL41BHXoeEYDDippump",
+"image_url": null
+}
+},
+{
+"id": "solana_8GzZDwVRkJpWnQQMyaRJWZ1Cysxdd73Xzu2kbGipump",
+"type": "token",
+"attributes": {
+"symbol": "DEBTDOG",
+"name": "Debtdog",
+"address": "8GzZDwVRkJpWnQQMyaRJWZ1Cysxdd73Xzu2kbGipump",
+"image_url": null
+}
+},
+{
+"id": "solana_BgVtDv97VJkjsEfdXrbdYwMKqKS3kBiiyQHkdv9Hpump",
+"type": "token",
+"attributes": {
+"symbol": "PORKI",
+"name": "PORKI",
+"address": "BgVtDv97VJkjsEfdXrbdYwMKqKS3kBiiyQHkdv9Hpump",
+"image_url": null
+}
+},
+{
+"id": "solana_7ocdJSU5zd6b61BhoNSqrgmh8H7DYiNRCznmkpoWpump",
+"type": "token",
+"attributes": {
+"symbol": "HeLn",
+"name": "Pump to million daddy",
+"address": "7ocdJSU5zd6b61BhoNSqrgmh8H7DYiNRCznmkpoWpump",
+"image_url": null
+}
+}
+]
+}

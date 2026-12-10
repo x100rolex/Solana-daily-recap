@@ -1,0 +1,3 @@
+# Copy to .dev.vars and set ONE of these. Never commit .dev.vars.
+# CG_PRO_API_KEY=your-analyst-or-pro-key
+# CG_DEMO_API_KEY=your-free-demo-key

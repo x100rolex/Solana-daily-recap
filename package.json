@@ -1,0 +1,13 @@
+{
+  "name": "solana-daily-recap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Solana day in under a minute: CoinGecko market and on-chain data turned into a dashboard, a vertical video and an X thread.",
+  "scripts": {
+    "dev": "wrangler pages dev public --port 8788",
+    "deploy": "wrangler pages deploy public --project-name solana-daily-recap"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

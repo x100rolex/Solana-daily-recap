@@ -1,0 +1,438 @@
+{
+"data": [
+{
+"id": "solana_HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+"type": "pool",
+"attributes": {
+"name": "TWO / SOL",
+"address": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+"base_token_price_usd": "0.00109888",
+"fdv_usd": "1052750",
+"market_cap_usd": "1052750",
+"price_change_percentage": {
+"m5": "-2.907",
+"h1": "-0.882",
+"h6": "85.75",
+"h24": "3969"
+},
+"transactions": {
+"h24": {
+"buys": 42966,
+"sells": 34797,
+"buyers": 10281,
+"sellers": 8904
+}
+},
+"volume_usd": {
+"h24": "3498730"
+},
+"reserve_in_usd": "81852.6",
+"pool_created_at": "2026-12-09T12:10:13Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+"type": "pool",
+"attributes": {
+"name": "CLAUDIA / SOL",
+"address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+"base_token_price_usd": "0.0124573",
+"fdv_usd": "11998200",
+"market_cap_usd": "11998200",
+"price_change_percentage": {
+"m5": "-0.561",
+"h1": "-1.473",
+"h6": "-3.505",
+"h24": "-16.16"
+},
+"transactions": {
+"h24": {
+"buys": 5134,
+"sells": 4874,
+"buyers": 1628,
+"sellers": 1886
+}
+},
+"volume_usd": {
+"h24": "1111230"
+},
+"reserve_in_usd": "525310",
+"pool_created_at": "2026-10-07T01:44:30Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ",
+"type": "pool",
+"attributes": {
+"name": "LDR / SOL",
+"address": "BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ",
+"base_token_price_usd": "0.000111221",
+"fdv_usd": "105272",
+"market_cap_usd": "105272",
+"price_change_percentage": {
+"m5": "3.816",
+"h1": "4.091",
+"h6": "-2.533",
+"h24": "-1.195"
+},
+"transactions": {
+"h24": {
+"buys": 7845,
+"sells": 6839,
+"buyers": 2449,
+"sellers": 2220
+}
+},
+"volume_usd": {
+"h24": "676738"
+},
+"reserve_in_usd": "22341.6",
+"pool_created_at": "2026-12-09T05:45:26Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+"type": "pool",
+"attributes": {
+"name": "TripleT / SOL",
+"address": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+"base_token_price_usd": "0.00239692",
+"fdv_usd": "2396600",
+"market_cap_usd": "2396600",
+"price_change_percentage": {
+"m5": "-0.079",
+"h1": "-0.439",
+"h6": "-15.74",
+"h24": "42.81"
+},
+"transactions": {
+"h24": {
+"buys": 4735,
+"sells": 3770,
+"buyers": 1810,
+"sellers": 1522
+}
+},
+"volume_usd": {
+"h24": "708797"
+},
+"reserve_in_usd": "281602",
+"pool_created_at": "2026-02-24T08:43:46Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+"type": "pool",
+"attributes": {
+"name": "SI / NVDAx",
+"address": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+"base_token_price_usd": "0.0161356",
+"fdv_usd": "16035000",
+"market_cap_usd": "16035000",
+"price_change_percentage": {
+"m5": "0",
+"h1": "-3.373",
+"h6": "-1.645",
+"h24": "2.359"
+},
+"transactions": {
+"h24": {
+"buys": 726,
+"sells": 664,
+"buyers": 303,
+"sellers": 256
+}
+},
+"volume_usd": {
+"h24": "343139"
+},
+"reserve_in_usd": "485675",
+"pool_created_at": "2026-09-21T15:45:01Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "raydium",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+"type": "pool",
+"attributes": {
+"name": "STONK / SOL",
+"address": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+"base_token_price_usd": "0.0625477",
+"fdv_usd": "47436700",
+"market_cap_usd": "47437300",
+"price_change_percentage": {
+"m5": "0",
+"h1": "-0.645",
+"h6": "-2.811",
+"h24": "4.592"
+},
+"transactions": {
+"h24": {
+"buys": 2113,
+"sells": 2827,
+"buyers": 891,
+"sellers": 1074
+}
+},
+"volume_usd": {
+"h24": "1530440"
+},
+"reserve_in_usd": "1005890",
+"pool_created_at": "2026-08-05T03:58:13Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "orca",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+"type": "pool",
+"attributes": {
+"name": "mihao / SOL",
+"address": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+"base_token_price_usd": "0.0025972",
+"fdv_usd": "2443430",
+"market_cap_usd": "2443430",
+"price_change_percentage": {
+"m5": "-0.864",
+"h1": "-1.188",
+"h6": "-0.438",
+"h24": "-11.71"
+},
+"transactions": {
+"h24": {
+"buys": 3194,
+"sells": 1996,
+"buyers": 978,
+"sellers": 939
+}
+},
+"volume_usd": {
+"h24": "382957"
+},
+"reserve_in_usd": "195417",
+"pool_created_at": "2026-10-25T16:43:15Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+},
+{
+"id": "solana_A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+"type": "pool",
+"attributes": {
+"name": "Punch / SOL",
+"address": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+"base_token_price_usd": "0.000403307",
+"fdv_usd": "403187",
+"market_cap_usd": "403187",
+"price_change_percentage": {
+"m5": "0",
+"h1": "-2.262",
+"h6": "41.62",
+"h24": "52.53"
+},
+"transactions": {
+"h24": {
+"buys": 2869,
+"sells": 2591,
+"buyers": 1185,
+"sellers": 1111
+}
+},
+"volume_usd": {
+"h24": "406588"
+},
+"reserve_in_usd": "129422",
+"pool_created_at": "2026-02-05T09:01:05Z"
+},
+"relationships": {
+"base_token": {
+"data": {
+"id": "solana_NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+"type": "token"
+}
+},
+"dex": {
+"data": {
+"id": "pumpswap",
+"type": "dex"
+}
+}
+}
+}
+],
+"included": [
+{
+"id": "solana_7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+"type": "token",
+"attributes": {
+"symbol": "TWO",
+"name": "TwoStrangers",
+"address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+"image_url": null
+}
+},
+{
+"id": "solana_2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+"type": "token",
+"attributes": {
+"symbol": "CLAUDIA",
+"name": "Claudia",
+"address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+"image_url": null
+}
+},
+{
+"id": "solana_63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
+"type": "token",
+"attributes": {
+"symbol": "LDR",
+"name": "Lean Directory",
+"address": "63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
+"image_url": null
+}
+},
+{
+"id": "solana_J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+"type": "token",
+"attributes": {
+"symbol": "TripleT",
+"name": "Tung Tung Tung Sahur",
+"address": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+"image_url": null
+}
+},
+{
+"id": "solana_DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+"type": "token",
+"attributes": {
+"symbol": "SI",
+"name": "Super Inu",
+"address": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+"image_url": null
+}
+},
+{
+"id": "solana_6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+"type": "token",
+"attributes": {
+"symbol": "STONK",
+"name": "STONK",
+"address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+"image_url": null
+}
+},
+{
+"id": "solana_4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+"type": "token",
+"attributes": {
+"symbol": "mihao",
+"name": "ni hao cat",
+"address": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+"image_url": null
+}
+},
+{
+"id": "solana_NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+"type": "token",
+"attributes": {
+"symbol": "Punch",
+"name": "Punch",
+"address": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+"image_url": null
+}
+}
+]
+}

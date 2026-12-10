@@ -1,0 +1,112 @@
+# Solana Daily Recap
+
+**The Solana day in under a minute.** One click turns CoinGecko market and on-chain data into a dashboard, a vertical video ready for X, TikTok or Reels, and an X thread, every number traceable to CoinGecko.
+
+Built for the Long Tail hackathon (CoinGecko API × Superteam), track **Analytics, Data & Media**.
+
+## Why
+
+Daily crypto recaps repeat the price of SOL and the top gainers. The interesting part of Solana is the long tail: thousands of pools, most of them launched today. Looking at that data raw, two things stand out and nobody summarises them:
+
+1. **Hollow volume.** Many of the biggest Solana pools by 24h volume have almost nothing behind the volume. On 10 Dec 2026, 6 of the 8 biggest pools by volume held under $1 of liquidity or were traded by fewer than 80 wallets: $194M of "volume", 64% of the total. A recap that ranks them by volume repeats that noise.
+2. **Launch survival.** Of the newest pools on Solana, most are down more than 50% within minutes.
+
+Solana Daily Recap leads with what the numbers mean, then packages it for the places people actually read: a 9:16 video and a thread.
+
+## What it shows
+
+| Section | What it says | Source |
+| --- | --- | --- |
+| Market mood | SOL price, total crypto market cap, Fear & Greed | `simple/price`, `global` |
+| Volume reality check | Which of the top 20 Solana pools by 24h volume look hollow, and how much volume that is | `onchain/networks/solana/pools?sort=h24_volume_usd_desc` |
+| Launch survival | Share of the latest ~100 Solana pools already down 50%+ or drained, median performance | `onchain/networks/solana/new_pools` (5 pages) |
+| Ecosystem movers | Top 3 gainers and losers in the Solana ecosystem, filtered | `coins/markets?category=solana-ecosystem` |
+| Trending on-chain | Top 5 trending Solana pools | `onchain/networks/solana/trending_pools` |
+| Wall Street on Solana | Tokenized stocks (xStocks) traded on Solana | `coins/markets?category=solana-ecosystem` |
+
+Every pool and coin links to its CoinGecko or GeckoTerminal page.
+
+### Methodology
+
+- **Hollow volume**: a pool is flagged when its liquidity (`reserve_in_usd`) is under $1,000, when its 24h volume is over 1,000× its liquidity, or when fewer than 150 wallets traded more than $500K. The reason is shown next to each flagged pool.
+- **Dead launch**: a new pool is counted as dead when it is down 50% or more since it opened (`price_change_percentage.h24`, which covers the pool's whole life when it is under a day old) or holds under $100 of liquidity.
+- **Movers**: Solana-ecosystem coins with over $25M market cap and $1M 24h volume. Stablecoins, wrapped, staked and bridged assets and tokenized stocks are left out, because their moves are not the market's.
+
+## How it uses CoinGecko API
+
+CoinGecko data is the whole product: six endpoints, about ten calls per refresh, cached for 60 seconds at the edge.
+
+- Core market data: `simple/price`, `global` (including the Fear & Greed index), `coins/markets` with the `solana-ecosystem` category.
+- On-chain data for the Solana network: `trending_pools`, `pools` sorted by 24h volume, and five pages of `new_pools`, all with `include=base_token,dex`.
+
+## How it uses Solana
+
+The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, unique buyers and sellers, and pool creation times on the Solana network, read through CoinGecko's on-chain API. The two main insights, hollow volume and launch survival, only exist because that data is on chain.
+
+## The video
+
+- 1080×1920, about 55 seconds, nine scenes drawn on a canvas from the live recap.
+- Recorded in the browser with `MediaRecorder`: MP4 (H.264 + AAC) in Chrome and Edge, WebM elsewhere. No server, no upload, no extra libraries.
+- The soundtrack is generated with the Web Audio API, so there is nothing to license.
+- Your X handle goes on the outro and in the last post of the thread.
+
+## Run it
+
+### 1. Demo mode, no API key
+
+Any static server works. Demo mode loads a saved snapshot of real CoinGecko data from 10 Dec 2026, 08:45 UTC (`public/fixtures/`).
+
+```bash
+npx serve public        # or: python3 -m http.server -d public 8000
+# open http://localhost:3000/?demo=1
+```
+
+### 2. Live data
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars    # then put your key in .dev.vars
+npm run dev                       # http://localhost:8788
+```
+
+`.dev.vars` takes one of:
+
+```
+CG_PRO_API_KEY=...    # Analyst / Pro plan (pro-api.coingecko.com)
+CG_DEMO_API_KEY=...   # free Demo plan (api.coingecko.com)
+```
+
+### 3. Deploy
+
+Cloudflare Pages: connect the repo, set the build output directory to `public` (no build command), and add `CG_PRO_API_KEY` as an encrypted environment variable. Or run `npm run deploy`.
+
+The key only exists on Cloudflare: `functions/api/cg/[[path]].js` adds it server-side, forwards only the endpoints listed above and caches responses for 60 seconds.
+
+## Project structure
+
+```
+public/
+  index.html, styles.css
+  js/api.js       data layer (live via /api/cg, or the demo snapshot)
+  js/recap.js     analysis: hollow volume, launch survival, movers, formatting
+  js/video.js     canvas scenes, soundtrack, MediaRecorder export
+  js/thread.js    X thread writer with X's character counting
+  js/app.js       dashboard
+  fixtures/       real CoinGecko snapshot for demo mode
+functions/api/cg/[[path]].js   Cloudflare Pages Function: key, allowlist, cache
+BUILDLOG.md                    what was added and dropped, and why
+```
+
+Plain ES modules, no build step, no runtime dependencies.
+
+## Built during the hackathon
+
+All code was written from 10 Dec 2026, inside the hackathon window (from 1 Dec). See [BUILDLOG.md](BUILDLOG.md).
+
+## Attribution
+
+Data provided by [CoinGecko](https://www.coingecko.com/en/api). Not financial advice.
+
+## License
+
+MIT

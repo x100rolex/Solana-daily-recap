@@ -1,0 +1,472 @@
+[
+{
+"id": "tether",
+"symbol": "usdt",
+"name": "Tether",
+"image": null,
+"current_price": 0.99973,
+"market_cap": 171847100000,
+"total_volume": 58353500000,
+"price_change_percentage_24h": 0.01
+},
+{
+"id": "usd-coin",
+"symbol": "usdc",
+"name": "USDC",
+"image": null,
+"current_price": 0.99986,
+"market_cap": 69886900000,
+"total_volume": 17390100000,
+"price_change_percentage_24h": 0.01
+},
+{
+"id": "solana",
+"symbol": "sol",
+"name": "Solana",
+"image": null,
+"current_price": 59.98,
+"market_cap": 35637900000,
+"total_volume": 3988200000,
+"price_change_percentage_24h": -0.64
+},
+{
+"id": "chainlink",
+"symbol": "link",
+"name": "Chainlink",
+"image": null,
+"current_price": 7.41,
+"market_cap": 5680300000,
+"total_volume": 214800000,
+"price_change_percentage_24h": 1.75
+},
+{
+"id": "wrapped-bitcoin",
+"symbol": "wbtc",
+"name": "Wrapped Bitcoin",
+"image": null,
+"current_price": 48168.0,
+"market_cap": 5660000000,
+"total_volume": 216100000,
+"price_change_percentage_24h": -0.28
+},
+{
+"id": "ethena-usde",
+"symbol": "usde",
+"name": "Ethena USDe",
+"image": null,
+"current_price": 0.99965,
+"market_cap": 4579400000,
+"total_volume": 85000000,
+"price_change_percentage_24h": -0.01
+},
+{
+"id": "paypal-usd",
+"symbol": "pyusd",
+"name": "PayPal USD",
+"image": null,
+"current_price": 1.0,
+"market_cap": 2484800000,
+"total_volume": 115100000,
+"price_change_percentage_24h": 0.01
+},
+{
+"id": "pax-gold",
+"symbol": "paxg",
+"name": "PAX Gold",
+"image": null,
+"current_price": 3750.3,
+"market_cap": 1655000000,
+"total_volume": 151800000,
+"price_change_percentage_24h": 0.02
+},
+{
+"id": "aave",
+"symbol": "aave",
+"name": "Aave",
+"image": null,
+"current_price": 92.69,
+"market_cap": 1432100000,
+"total_volume": 191100000,
+"price_change_percentage_24h": 4.63
+},
+{
+"id": "ethena",
+"symbol": "ena",
+"name": "Ethena",
+"image": null,
+"current_price": 0.099914,
+"market_cap": 1358300000,
+"total_volume": 411800000,
+"price_change_percentage_24h": -3.67
+},
+{
+"id": "pump-fun",
+"symbol": "pump",
+"name": "Pump.fun",
+"image": null,
+"current_price": 0.0024994,
+"market_cap": 875000000,
+"total_volume": 67900000,
+"price_change_percentage_24h": 5.48
+},
+{
+"id": "wrapped-solana",
+"symbol": "wsol",
+"name": "Wrapped SOL",
+"image": null,
+"current_price": 59.98,
+"market_cap": 836800000,
+"total_volume": 298300000,
+"price_change_percentage_24h": -0.58
+},
+{
+"id": "jupiter-exchange-solana",
+"symbol": "jup",
+"name": "Jupiter",
+"image": null,
+"current_price": 0.2052,
+"market_cap": 681300000,
+"total_volume": 42700000,
+"price_change_percentage_24h": 3.31
+},
+{
+"id": "render-token",
+"symbol": "render",
+"name": "Render",
+"image": null,
+"current_price": 1.14,
+"market_cap": 632900000,
+"total_volume": 37600000,
+"price_change_percentage_24h": 6.52
+},
+{
+"id": "jito-staked-sol",
+"symbol": "jitosol",
+"name": "Jito Staked SOL",
+"image": null,
+"current_price": 78.87,
+"market_cap": 601600000,
+"total_volume": 15700000,
+"price_change_percentage_24h": -0.51
+},
+{
+"id": "injective-protocol",
+"symbol": "inj",
+"name": "Injective",
+"image": null,
+"current_price": 5.31,
+"market_cap": 531200000,
+"total_volume": 85800000,
+"price_change_percentage_24h": 2.88
+},
+{
+"id": "euro-coin",
+"symbol": "eurc",
+"name": "EURC",
+"image": null,
+"current_price": 1.085,
+"market_cap": 513000000,
+"total_volume": 58200000,
+"price_change_percentage_24h": -0.13
+},
+{
+"id": "pyth-network",
+"symbol": "pyth",
+"name": "Pyth Network",
+"image": null,
+"current_price": 0.042606,
+"market_cap": 335500000,
+"total_volume": 13100000,
+"price_change_percentage_24h": 4.13
+},
+{
+"id": "starknet",
+"symbol": "strk",
+"name": "Starknet",
+"image": null,
+"current_price": 0.040996,
+"market_cap": 324000000,
+"total_volume": 183200000,
+"price_change_percentage_24h": -8.17
+},
+{
+"id": "raydium",
+"symbol": "ray",
+"name": "Raydium",
+"image": null,
+"current_price": 1.2,
+"market_cap": 322900000,
+"total_volume": 14900000,
+"price_change_percentage_24h": 1.12
+},
+{
+"id": "spx6900",
+"symbol": "spx",
+"name": "SPX6900",
+"image": null,
+"current_price": 0.25494,
+"market_cap": 237600000,
+"total_volume": 3600000,
+"price_change_percentage_24h": 1.11
+},
+{
+"id": "official-trump",
+"symbol": "trump",
+"name": "Official Trump",
+"image": null,
+"current_price": 0.77278,
+"market_cap": 235100000,
+"total_volume": 81600000,
+"price_change_percentage_24h": 5.49
+},
+{
+"id": "pudgy-penguins",
+"symbol": "pengu",
+"name": "Pudgy Penguins",
+"image": null,
+"current_price": 0.0034095,
+"market_cap": 214800000,
+"total_volume": 53200000,
+"price_change_percentage_24h": 2.09
+},
+{
+"id": "grass",
+"symbol": "grass",
+"name": "Grass",
+"image": null,
+"current_price": 0.28125,
+"market_cap": 206600000,
+"total_volume": 16200000,
+"price_change_percentage_24h": 0.5
+},
+{
+"id": "world-liberty-financial",
+"symbol": "wlfi",
+"name": "World Liberty Financial",
+"image": null,
+"current_price": 0.0072923,
+"market_cap": 194900000,
+"total_volume": 34900000,
+"price_change_percentage_24h": -1.34
+},
+{
+"id": "virtual-protocol",
+"symbol": "virtual",
+"name": "Virtuals Protocol",
+"image": null,
+"current_price": 0.27253,
+"market_cap": 179600000,
+"total_volume": 15400000,
+"price_change_percentage_24h": 4.35
+},
+{
+"id": "bonk",
+"symbol": "bonk",
+"name": "Bonk",
+"image": null,
+"current_price": 1.9e-06,
+"market_cap": 167300000,
+"total_volume": 18900000,
+"price_change_percentage_24h": 0.8
+},
+{
+"id": "backpack",
+"symbol": "bp",
+"name": "Backpack",
+"image": null,
+"current_price": 0.64177,
+"market_cap": 160400000,
+"total_volume": 3100000,
+"price_change_percentage_24h": 3.57
+},
+{
+"id": "soon-2",
+"symbol": "soon",
+"name": "SOON",
+"image": null,
+"current_price": 0.22388,
+"market_cap": 145700000,
+"total_volume": 5600000,
+"price_change_percentage_24h": -2.15
+},
+{
+"id": "geodnet",
+"symbol": "geod",
+"name": "Geodnet",
+"image": null,
+"current_price": 0.18204,
+"market_cap": 137200000,
+"total_volume": 400000,
+"price_change_percentage_24h": 2.55
+},
+{
+"id": "zebec-network",
+"symbol": "zbcn",
+"name": "Zebec Network",
+"image": null,
+"current_price": 0.0013484,
+"market_cap": 134800000,
+"total_volume": 7800000,
+"price_change_percentage_24h": 1.08
+},
+{
+"id": "msol",
+"symbol": "msol",
+"name": "Marinade Staked SOL",
+"image": null,
+"current_price": 85.37,
+"market_cap": 131700000,
+"total_volume": 1200000,
+"price_change_percentage_24h": -0.45
+},
+{
+"id": "nvidia-xstock",
+"symbol": "nvdax",
+"name": "NVIDIA xStock",
+"image": null,
+"current_price": 132.56,
+"market_cap": 127000000,
+"total_volume": 22700000,
+"price_change_percentage_24h": 2.58
+},
+{
+"id": "collector-crypt",
+"symbol": "cards",
+"name": "Collector Crypt",
+"image": null,
+"current_price": 0.13513,
+"market_cap": 121200000,
+"total_volume": 3500000,
+"price_change_percentage_24h": 3.19
+},
+{
+"id": "dogwifcoin",
+"symbol": "wif",
+"name": "dogwifhat",
+"image": null,
+"current_price": 0.1201,
+"market_cap": 120000000,
+"total_volume": 44700000,
+"price_change_percentage_24h": 2.87
+},
+{
+"id": "kamino",
+"symbol": "kmno",
+"name": "Kamino",
+"image": null,
+"current_price": 0.019175,
+"market_cap": 118400000,
+"total_volume": 3800000,
+"price_change_percentage_24h": 1.37
+},
+{
+"id": "circle-xstock",
+"symbol": "crclx",
+"name": "Circle xStock",
+"image": null,
+"current_price": 47.28,
+"market_cap": 104100000,
+"total_volume": 7900000,
+"price_change_percentage_24h": 0.94
+},
+{
+"id": "zama",
+"symbol": "zama",
+"name": "Zama",
+"image": null,
+"current_price": 0.041608,
+"market_cap": 102100000,
+"total_volume": 7500000,
+"price_change_percentage_24h": -2.84
+},
+{
+"id": "meteora",
+"symbol": "met",
+"name": "Meteora",
+"image": null,
+"current_price": 0.172,
+"market_cap": 98500000,
+"total_volume": 7600000,
+"price_change_percentage_24h": 4.96
+},
+{
+"id": "strategy-pp-variable-xstock",
+"symbol": "strcx",
+"name": "Strategy PP Variable xStock",
+"image": null,
+"current_price": 93.23,
+"market_cap": 98400000,
+"total_volume": 200000,
+"price_change_percentage_24h": 3.12
+},
+{
+"id": "instadapp",
+"symbol": "fluid",
+"name": "Fluid",
+"image": null,
+"current_price": 1.046,
+"market_cap": 87600000,
+"total_volume": 900000,
+"price_change_percentage_24h": -3.2
+},
+{
+"id": "jito-governance-token",
+"symbol": "jto",
+"name": "Jito",
+"image": null,
+"current_price": 0.15767,
+"market_cap": 87100000,
+"total_volume": 11700000,
+"price_change_percentage_24h": 2.11
+},
+{
+"id": "yzy",
+"symbol": "yzy",
+"name": "YZY",
+"image": null,
+"current_price": 0.28818,
+"market_cap": 86200000,
+"total_volume": 0,
+"price_change_percentage_24h": -1.97
+},
+{
+"id": "debridge",
+"symbol": "dbr",
+"name": "deBridge",
+"image": null,
+"current_price": 0.013139,
+"market_cap": 85800000,
+"total_volume": 1000000,
+"price_change_percentage_24h": 3.17
+},
+{
+"id": "microstrategy-xstock",
+"symbol": "mstrx",
+"name": "MicroStrategy xStock",
+"image": null,
+"current_price": 66.37,
+"market_cap": 84000000,
+"total_volume": 4000000,
+"price_change_percentage_24h": 1.45
+},
+{
+"id": "omnibridge-bridged-zcash-solana",
+"symbol": "zec",
+"name": "OmniBridge Bridged Zcash (Solana)",
+"image": null,
+"current_price": 792.79,
+"market_cap": 83300000,
+"total_volume": 24000000,
+"price_change_percentage_24h": 3.37
+},
+{
+"id": "useless-3",
+"symbol": "useless",
+"name": "Useless Coin",
+"image": null,
+"current_price": 0.082793,
+"market_cap": 82800000,
+"total_volume": 9900000,
+"price_change_percentage_24h": -7.48
+}
+]
