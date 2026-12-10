@@ -4,7 +4,7 @@ import { fmtUsd, fmtPct, fmtAge } from './recap.js';
 export function xLength(text) {
   const t = text.replace(/https?:\/\/\S+/g, 'x'.repeat(23));
   let n = 0;
-  for (const ch of t) n += ch.codePointAt(0) >= 0x1F000 ? 2 : 1;
+  for (const ch of t) n += /\p{Extended_Pictographic}/u.test(ch) ? 2 : 1;
   return n;
 }
 
