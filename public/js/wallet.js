@@ -36,7 +36,7 @@ export function buildBag({ owner, holdings, prices, info, recap, sample = false 
     if (impact >= THIN) flags.push('THIN');
     const symbol = isSol ? 'SOL' : (i.symbol || shortAddr(h.mint));
     items.push({
-      mint: h.mint, symbol, name: isSol ? 'Solana' : i.name || '', amount: h.amount, price: p.price, value, change, pnl,
+      mint: h.mint, symbol, name: isSol ? 'Solana' : i.name || '', image: isSol ? recap.sol.image : i.image || null, amount: h.amount, price: p.price, value, change, pnl,
       liquidity, impact, exitCost: value * impact, flags,
       url: isSol ? 'https://www.coingecko.com/en/coins/solana' : i.coinId ? `https://www.coingecko.com/en/coins/${i.coinId}` : `https://www.geckoterminal.com/solana/tokens/${h.mint}`,
     });
@@ -77,7 +77,7 @@ export function sampleBag(recap) {
     if (!p || !p.price || !p.tokenAddress || prices[p.tokenAddress]) return;
     holdings.push({ mint: p.tokenAddress, amount: usd / p.price });
     prices[p.tokenAddress] = { price: p.price, change: p.ch.h24 };
-    info[p.tokenAddress] = { symbol: p.symbol, name: p.tokenName, liquidity: p.liquidity };
+    info[p.tokenAddress] = { symbol: p.symbol, name: p.tokenName, liquidity: p.liquidity, image: p.image };
   };
   add(recap.trending[0], 180);
   add(recap.volume.hollow[0], 120);

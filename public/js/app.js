@@ -1,4 +1,4 @@
-import { loadAll, isDemo } from './api.js';
+import { loadAll, isDemo, useSnapshot } from './api.js';
 import { buildRecap, fmtUsd, fmtPct, fmtAge } from './recap.js';
 import { buildThread } from './thread.js';
 import { RecapVideo } from './video.js';
@@ -36,9 +36,13 @@ function applyMood(r) {
 }
 
 // --- receipt ----------------------------------------------------------------
-const line = (label, value, href, extra = '') => href
-  ? `<a class="line" href="${esc(href)}" target="_blank" rel="noopener"${extra}><span class="l">${esc(label)}</span><span class="lead"></span><span class="v">${esc(value)}</span></a>`
-  : `<div class="line"${extra}><span class="l">${esc(label)}</span><span class="lead"></span><span class="v">${esc(value)}</span></div>`;
+// pre: trusted HTML put before the label (a sign, a rank, a token logo).
+const line = (label, value, href, extra = '', pre = '') => href
+  ? `<a class="line" href="${esc(href)}" target="_blank" rel="noopener"${extra}><span class="l">${pre}${esc(label)}</span><span class="lead"></span><span class="v">${esc(value)}</span></a>`
+  : `<div class="line"${extra}><span class="l">${pre}${esc(label)}</span><span class="lead"></span><span class="v">${esc(value)}</span></div>`;
+// Token logo: the image when there is one, otherwise (or if it fails to load) the first letter.
+const logo = (src, sym) => `<span class="logo" data-l="${esc(String(sym || '?').replace(/^\$/, '').charAt(0).toUpperCase())}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.parentElement?.classList.contains('logo')) e.target.remove(); }, true);
 const rule = (solid = false) => `<hr class="r-rule${solid ? ' solid' : ''}">`;
 const sec = (title, note = '') => `<p class="r-sec">${esc(title)}<span>${esc(note)}</span></p>`;
 const tot = (k, v, cls = '') => `<p class="tot ${cls}"><span>${esc(k)}</span><span>${esc(v)}</span></p>`;
@@ -57,7 +61,7 @@ function renderReceipt(r) {
   const v = r.volume, L = r.launch, day = dayNo(r.date);
   const stampAt = i => `style="right:${90 + (i * 23) % 40}px;transform:rotate(${-9 + (i * 5) % 8}deg)"`;
   const vol = v.pools.map((p, i) => `<div class="item${p.hollow ? ' void' : ''}">
-      ${line(p.name, fmtUsd(p.volume), p.url)}
+      ${line(p.name, fmtUsd(p.volume), p.url, '', logo(p.image, p.symbol))}
       <p class="sub">${p.hollow ? esc(p.reasons[0]) : `liquidity ${fmtUsd(p.liquidity)} · ${(p.buyers + p.sellers).toLocaleString('en-US')} wallets`} · ${esc(p.dex)}</p>
       ${p.hollow ? `<span class="stamp" ${stampAt(i)}>VOID</span>` : ''}
     </div>`).join('');
@@ -75,7 +79,7 @@ function renderReceipt(r) {
     <p class="r-center r-dim">${esc(r.dek)}</p>
     ${rule()}
     ${sec('MARKET', '24H')}
-    ${line('SOL', `${fmtUsd(r.sol.price, { compact: false })}  ${fmtPct(r.sol.change)}`, r.sol.url)}
+    ${line('SOL', `${fmtUsd(r.sol.price, { compact: false })}  ${fmtPct(r.sol.change)}`, r.sol.url, '', logo(r.sol.image, 'S'))}
     ${line('CRYPTO MARKET CAP', `${fmtUsd(r.mood.mcap)}  ${fmtPct(r.mood.mcapChange)}`)}
     ${r.mood.fng ? line('FEAR & GREED', `${r.mood.fng.value} ${r.mood.fng.label.toUpperCase()}`) + `<p class="sub meter">${meter(r.mood.fng.value)}</p>` : ''}
     ${rule()}
@@ -93,15 +97,15 @@ function renderReceipt(r) {
     ${line('DEAD OR DRAINED', String(L.dead))}
     ${line('MEDIAN SINCE OPENING', fmtPct(L.medianChange))}
     ${line('OLDEST LAUNCH', `${fmtAge(L.windowMs)} AGO`)}
-    ${L.best && L.best.ch.h24 > 0 ? line(`BEST: $${L.best.symbol}`, fmtPct(L.best.ch.h24), L.best.url) : ''}
+    ${L.best && L.best.ch.h24 > 0 ? line(`$${L.best.symbol}`, fmtPct(L.best.ch.h24), L.best.url, '', 'BEST: ' + logo(L.best.image, L.best.symbol)) : ''}
     ${rule()}
     ${sec('MOVERS', 'SOLANA · MCAP > $25M')}
-    ${r.gainers.map(c => line(`+ $${c.symbol}`, fmtPct(c.change), c.url)).join('')}
-    ${r.losers.map(c => line(`− $${c.symbol}`, fmtPct(c.change), c.url)).join('')}
+    ${r.gainers.map(c => line(`$${c.symbol}`, fmtPct(c.change), c.url, '', '<span class="sign">+</span>' + logo(c.image, c.symbol))).join('')}
+    ${r.losers.map(c => line(`$${c.symbol}`, fmtPct(c.change), c.url, '', '<span class="sign">−</span>' + logo(c.image, c.symbol))).join('')}
     ${rule()}
     ${sec('TRENDING ON-CHAIN', '24H')}
-    ${r.trending.map((p, i) => line(`${i + 1} $${p.symbol}`, fmtPct(p.ch.h24), p.url) + `<p class="sub">${fmtUsd(p.volume)} volume · ${fmtUsd(p.liquidity)} liquidity · ${esc(p.dex)}</p>`).join('')}
-    ${r.stocks.length ? rule() + sec('WALL STREET ON SOLANA', 'TOKENIZED') + r.stocks.map(s => line(s.symbol, `${fmtUsd(s.price, { compact: false })}  ${fmtPct(s.change)}`, s.url)).join('') : ''}
+    ${r.trending.map((p, i) => line(`$${p.symbol}`, fmtPct(p.ch.h24), p.url, '', `<span class="sign">${i + 1}</span>` + logo(p.image, p.symbol)) + `<p class="sub">${fmtUsd(p.volume)} volume · ${fmtUsd(p.liquidity)} liquidity · ${esc(p.dex)}</p>`).join('')}
+    ${r.stocks.length ? rule() + sec('WALL STREET ON SOLANA', 'TOKENIZED') + r.stocks.map(s => line(s.symbol, `${fmtUsd(s.price, { compact: false })}  ${fmtPct(s.change)}`, s.url, '', logo(s.image, s.symbol))).join('') : ''}
     ${rule()}
     ${tot('COINS TRACKED', String(r.breadth.total))}
     ${tot('UP · DOWN', `${r.breadth.up} · ${r.breadth.down}`)}
@@ -135,7 +139,7 @@ function renderBag(b) {
     const exit = x.flags.includes('THIN') ? ` · ≈ −${Math.round(x.impact * 100)}% to sell` : '';
     const note = x.flags.filter(f => FLAG_NOTE[f]).map(f => ' · ' + FLAG_NOTE[f]).join('');
     return `<div class="item${x.flags.length ? ' flag' : ''}">
-      ${line(`${x.symbol} ${fmtAmt(x.amount)}`, usd2(x.value), x.url)}
+      ${line(`${x.symbol} ${fmtAmt(x.amount)}`, usd2(x.value), x.url, '', logo(x.image, x.symbol))}
       <p class="sub">${x.change == null ? 'no 24h change' : fmtPct(x.change) + ' today'}${liq}${exit}${note}</p>
       ${x.flags.length ? `<span class="stamp" style="right:${96 + (i * 19) % 30}px">${x.flags[0]}</span>` : ''}
     </div>`;
@@ -179,7 +183,6 @@ $('phantom').onclick = async () => {
   try { const { publicKey } = await phantom().connect(); $('wallet').value = publicKey.toString(); printBag($('wallet').value); }
   catch (_) { $('bagOut').innerHTML = '<p class="bag-err">Phantom did not connect.</p>'; }
 };
-if (isDemo()) $('sample').hidden = false;
 $('sample').onclick = () => recap && renderBag(sampleBag(recap));
 
 // --- thread -----------------------------------------------------------------
@@ -210,14 +213,28 @@ async function load() {
   $('refresh').disabled = true;
   try {
     setStatus('Loading…');
-    recap = buildRecap(await loadAll(step => setStatus(step + '…')));
+    try {
+      recap = buildRecap(await loadAll(step => setStatus(step + '…')));
+    } catch (e) {
+      if (isDemo()) throw e;
+      console.warn('Live data unavailable, showing the saved snapshot:', e.message);
+      useSnapshot();
+      recap = buildRecap(await loadAll());
+    }
     renderAll();
-    setStatus(isDemo() ? 'Snapshot' : `Live · ${recap.timeLabel}`, isDemo() ? 'demo' : 'live');
+    setStatus(isDemo() ? 'Snapshot · 10 Dec' : `Live · ${recap.timeLabel}`, isDemo() ? 'demo' : 'live');
+    $('sample').hidden = !isDemo();
   } catch (e) {
     setStatus('Data error', 'err');
-    $('receipt').innerHTML = `<p class="r-center r-big">PAPER JAM</p><p class="r-center">${esc(e.message)}.</p><p class="r-center r-dim">Check the CoinGecko API key (see README) or open <a href="?demo=1">the saved snapshot</a>.</p>`;
+    $('receipt').innerHTML = `<p class="r-center r-big">PAPER JAM</p><p class="r-center">${esc(e.message)}.</p><p class="r-center r-dim">Check the CoinGecko API key (see README).</p>`;
   } finally { $('refresh').disabled = false; }
 }
+
+// --- tool tabs (video / thread) ---------------------------------------------
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  document.querySelectorAll('[data-pane]').forEach(p => (p.hidden = p.dataset.pane !== b.dataset.tab));
+});
 
 // --- video controls ---------------------------------------------------------
 $('play').onclick = () => {

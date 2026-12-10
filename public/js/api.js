@@ -2,7 +2,7 @@
 // Function that adds the CoinGecko API key on the server (the key never reaches the browser).
 // ?demo=1 loads a saved snapshot from /fixtures instead, so the app also runs with no key.
 
-const DEMO = new URLSearchParams(location.search).has('demo');
+let DEMO = new URLSearchParams(location.search).has('demo');
 // When the demo snapshot was taken, so ages and times match the saved data.
 const DEMO_TIME = '2026-12-10T08:45:00Z';
 
@@ -16,6 +16,8 @@ const FIXTURES = {
 };
 
 export const isDemo = () => DEMO;
+// Falls back to the saved snapshot when live data can't be reached (no key yet, or a preview with no server).
+export const useSnapshot = () => { DEMO = true; };
 
 export async function cg(path, params = {}) {
   if (DEMO) {
@@ -123,7 +125,7 @@ export async function tokenInfo(addresses) {
     const j = await cg(`onchain/networks/solana/tokens/multi/${chunk.join(',')}`);
     for (const t of j?.data || []) {
       const a = t.attributes || {};
-      out[a.address] = { symbol: a.symbol, name: a.name, liquidity: a.total_reserve_in_usd == null ? null : Number(a.total_reserve_in_usd), coinId: a.coingecko_coin_id || null };
+      out[a.address] = { symbol: a.symbol, name: a.name, image: a.image_url && !/missing/.test(a.image_url) ? a.image_url : null, liquidity: a.total_reserve_in_usd == null ? null : Number(a.total_reserve_in_usd), coinId: a.coingecko_coin_id || null };
     }
   }
   return out;

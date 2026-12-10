@@ -2,6 +2,20 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 10 Dec 2026 (evening): desktop fit and logos
+
+**Added**
+
+- On desktop the whole app fits the window: the receipt feeds out of a printer slot and scrolls inside its own column, the market weather and the tools stay in view.
+- Token logos before every token name (pools, movers, trending, stocks, your wallet), with the first letter when a token has no logo.
+- If live data can't be reached, the page falls back to the saved snapshot and says so in the status chip, instead of an error page.
+- Cloudflare Workers deploy (`wrangler.jsonc` + `worker.js`) next to the Pages Functions.
+
+**Dropped**
+
+- Two separate cards for the video and the thread: one tabbed panel gives the video preview the full height of the screen.
+- Scrolling the whole page on desktop.
+
 ## 10 Dec 2026 (late): wallet mode
 
 **Added**

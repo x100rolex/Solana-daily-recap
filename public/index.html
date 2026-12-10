@@ -36,6 +36,8 @@
   </aside>
 
   <section class="paper-wrap">
+    <div class="slot" aria-hidden="true"><span></span></div>
+    <div class="paper-stack">
     <article class="receipt" id="receipt">
       <p class="r-center r-big">Printing…</p>
     </article>
@@ -51,25 +53,32 @@
       <p class="r-dim tiny">Read-only. Public balances only, nothing to sign.</p>
       <div id="bagOut"></div>
     </article>
+    </div>
   </section>
 
   <aside class="tools">
-    <section class="glass">
-      <div class="glass-head"><h2>Print the video</h2><span id="vdur"></span></div>
-      <div class="screen"><canvas id="canvas" aria-label="Video preview"></canvas></div>
-      <div class="row">
-        <button id="play" class="pill">Preview</button>
-        <button id="record" class="pill solid">Record MP4</button>
-        <button id="cover" class="pill">Cover</button>
+    <section class="glass panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="video" aria-selected="true">Video</button>
+        <button role="tab" data-tab="thread" aria-selected="false">X thread</button>
+        <span class="tab-meta" id="vdur"></span>
       </div>
-      <div class="progress" id="progress" hidden><div></div></div>
-      <p class="hint" id="vnote">Records in real time with its own soundtrack. Keep this tab in front.</p>
-      <div id="vout" class="vout"></div>
-    </section>
-    <section class="glass">
-      <div class="glass-head"><h2>X thread</h2><button id="copyAll" class="pill small">Copy all</button></div>
-      <ol id="tweets" class="stubs"></ol>
-      <a id="openX" class="pill solid wide" target="_blank" rel="noopener">Post 1 on X</a>
+      <div class="pane" data-pane="video">
+        <div class="screen"><canvas id="canvas" aria-label="Video preview"></canvas></div>
+        <div class="row">
+          <button id="play" class="pill">Preview</button>
+          <button id="record" class="pill solid">Record MP4</button>
+          <button id="cover" class="pill">Cover</button>
+        </div>
+        <div class="progress" id="progress" hidden><div></div></div>
+        <p class="hint" id="vnote">Records in real time with its own soundtrack. Keep this tab in front.</p>
+        <div id="vout" class="vout"></div>
+      </div>
+      <div class="pane" data-pane="thread" hidden>
+        <div class="pane-head"><span class="hint">7 posts, counted the way X counts.</span><button id="copyAll" class="pill small">Copy all</button></div>
+        <ol id="tweets" class="stubs"></ol>
+        <a id="openX" class="pill solid wide" target="_blank" rel="noopener">Post 1 on X</a>
+      </div>
     </section>
   </aside>
 </main>

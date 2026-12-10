@@ -64,7 +64,7 @@ function parsePools(res, now) {
       symbol: tok.symbol || (a.name || '').split(' / ')[0],
       tokenName: tok.name || '',
       tokenAddress: tok.address || (baseId || '').replace(/^solana_/, ''),
-      image: tok.image_url || null,
+      image: tok.image_url && !/missing/.test(tok.image_url) ? tok.image_url : null,
       dex: p.relationships?.dex?.data?.id || '',
       price: num(a.base_token_price_usd),
       fdv: num(a.fdv_usd),
@@ -103,7 +103,7 @@ export function buildRecap(raw) {
   const g = raw.global?.data || {};
   const markets = Array.isArray(raw.markets) ? raw.markets : [];
 
-  const sol = { price: num(sp.usd), change: num(sp.usd_24h_change), volume: num(sp.usd_24h_vol), mcap: num(sp.usd_market_cap), url: coinUrl('solana') };
+  const sol = { price: num(sp.usd), change: num(sp.usd_24h_change), volume: num(sp.usd_24h_vol), mcap: num(sp.usd_market_cap), url: coinUrl('solana'), image: markets.find(c => c.id === 'solana')?.image || null };
   const mood = {
     mcap: num(g.total_market_cap?.usd), mcapChange: num(g.market_cap_change_percentage_24h_usd),
     volume: num(g.total_volume?.usd), solDominance: num(g.market_cap_percentage?.sol),
@@ -119,7 +119,7 @@ export function buildRecap(raw) {
 
   const stocks = markets.filter(c => /xstock/i.test(c.id) || /xstock/i.test(c.name))
     .sort((a, b) => (b.total_volume || 0) - (a.total_volume || 0)).slice(0, 4)
-    .map(c => ({ id: c.id, symbol: (c.symbol || '').toUpperCase().replace(/X$/, 'x'), name: c.name.replace(/\s*xStock$/i, ''), price: c.current_price, change: c.price_change_percentage_24h, volume: c.total_volume, url: coinUrl(c.id) }));
+    .map(c => ({ id: c.id, symbol: (c.symbol || '').toUpperCase().replace(/X$/, 'x'), name: c.name.replace(/\s*xStock$/i, ''), image: c.image || null, price: c.current_price, change: c.price_change_percentage_24h, volume: c.total_volume, url: coinUrl(c.id) }));
 
   const trending = parsePools(raw.trending, now).slice(0, 5);
 
