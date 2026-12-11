@@ -2,6 +2,7 @@
 // The same handlers also run as Pages Functions from functions/, so the repo deploys either way.
 import { onRequestGet as coingecko } from './functions/api/cg/[[path]].js';
 import { onRequestPost as solanaRpc } from './functions/api/rpc.js';
+import { onRequestGet as tokenImage } from './functions/api/img.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -11,6 +12,7 @@ export default {
       const path = pathname.slice('/api/cg/'.length).split('/').map(decodeURIComponent);
       return coingecko({ request, env, params: { path }, waitUntil: p => ctx.waitUntil(p) });
     }
+    if (pathname === '/api/img') return tokenImage({ request });
     if (pathname === '/api/rpc') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
       return solanaRpc({ request, env });
