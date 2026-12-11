@@ -2,6 +2,21 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 11 Dec 2026: one brand across everything
+
+**Added**
+
+- A mark: a receipt with three lines, the last one voided. Used in the header, printed at the top of every receipt, on the printer and in the intro and outro of the video, as the favicon and app icon.
+- A tagline, *The Solana day, itemized.*, and an issue number: every receipt is **No. N**, days since Solana mainnet beta. The thread and the video carry it too.
+- A share image for X and other apps (`og:image`, `twitter:card`). The Worker makes its URL absolute so link cards work on any domain.
+- BRAND.md and a brand board: colours, type, voice.
+- Thread voice: one emoji (🧾) instead of five, VOID lines in the volume post, gross / void / real in one line, and a sign-off that points to tomorrow's receipt.
+
+**Dropped**
+
+- 🧵 👇 🟢 🔴 in the thread.
+- The duplicated day count on the receipt header.
+
 ## 10 Dec 2026 (night): a quieter, more interactive look
 
 **Added**

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand artboards</title>
+<!-- Artboards for the share image, the app icon, the brand board and build-log cards.
+     Rendered to PNG by tools/render-brand.mjs. Pick one with ?a=og|icon|board|post -->
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url(../public/fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url(../public/fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"IBM Plex Sans";src:url(../public/fonts/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(../public/fonts/ibm-plex-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Newsreader";src:url(../public/fonts/newsreader-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Newsreader";src:url(../public/fonts/newsreader-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Newsreader";src:url(../public/fonts/newsreader-latin-400-italic.woff2);font-weight:400;font-style:italic}
+:root{--night:#0B0F1A;--night2:#17223A;--paper:#FAF8F3;--ink:#1B1B1F;--dim:#6E6C72;--stamp:#B8322A;--mark:#F4E3A1;--accent:#8EA8FF;
+  --on:#F3F0E8;--on-dim:rgba(243,240,232,.64);--on-faint:rgba(243,240,232,.4);--hair:rgba(243,240,232,.14);
+  --serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0}
+body{background:#000;-webkit-font-smoothing:antialiased}
+.art{position:relative;overflow:hidden;color:var(--on);font-family:var(--sans);
+  background:radial-gradient(700px 520px at 82% 8%,rgba(142,168,255,.16),transparent 70%),linear-gradient(160deg,var(--night),var(--night2))}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 90% at 45% 40%,transparent 55%,rgba(0,0,0,.4));pointer-events:none}
+.lockup{display:flex;align-items:center;gap:14px;font:600 30px/1 var(--serif)}
+.lockup small{font:500 15px var(--mono);color:var(--on-faint);letter-spacing:.06em;margin-left:4px}
+.kicker{font:500 15px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-faint)}
+em{font-style:italic;font-weight:400;color:var(--accent)}
+
+/* receipt fragment */
+.printer{position:absolute;z-index:2;border-radius:0 0 16px 16px;background:linear-gradient(#1D1D22,#121216);box-shadow:0 18px 34px rgba(0,0,0,.5)}
+.printer::after{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:5px;border-radius:5px;background:#050507}
+.printer i{position:absolute;right:24px;top:18px;width:8px;height:8px;border-radius:50%;background:#79D9A3;box-shadow:0 0 10px #79D9A3}
+.receipt{position:absolute;background:var(--paper);color:var(--ink);font:500 17px/1.7 var(--mono);padding:34px 32px 44px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100% repeat-x}
+.sec{display:flex;justify-content:space-between;font:600 14px var(--mono);letter-spacing:.14em;margin-bottom:8px}
+.sec span{font-weight:500;color:var(--dim);letter-spacing:.08em}
+.ln{display:flex;align-items:baseline;gap:8px;position:relative}
+.ln .l{white-space:nowrap}
+.ln .d{flex:1;border-bottom:1.5px dotted #BDB9AE;transform:translateY(-5px)}
+.ln.void .l,.ln.void .v{text-decoration:line-through;text-decoration-thickness:1.5px}
+.stamp{position:absolute;right:112px;top:2px;font:600 14px/1 var(--mono);letter-spacing:.16em;color:var(--stamp);border:2px solid var(--stamp);border-radius:4px;padding:4px 7px 3px;background:var(--paper);transform:rotate(-7deg)}
+.rule{border-top:1.5px dashed #C2BEB3;margin:16px 0}
+.rule.solid{border-top:2px solid var(--ink)}
+.tot{display:flex;justify-content:space-between;font-weight:600}
+.tot.red{color:var(--stamp)}
+.tot.big{font:600 27px/1.4 var(--serif);align-items:baseline}
+.tot.big span:last-child{font:600 23px var(--mono)}
+
+/* og 1200×630 */
+#og{width:1200px;height:630px}
+#og .left{position:absolute;left:76px;top:70px;width:560px;z-index:1}
+#og h1{font:500 84px/.98 var(--serif);letter-spacing:-.025em;margin:58px 0 26px}
+#og p{font:400 21px/1.5 var(--sans);color:var(--on-dim);max-width:30em}
+#og .tags{position:absolute;left:76px;bottom:56px;z-index:1}
+#og .printer{left:700px;width:460px;top:0;height:46px}
+#og .receipt{left:722px;width:416px;top:34px}
+
+/* icon 180×180 */
+#icon{width:180px;height:180px;display:grid;place-items:center;background:var(--night)}
+#icon::after{display:none}
+
+/* board 1600×1000 */
+#board{width:1600px;height:780px;padding:72px 80px}
+#board h1{font:500 74px/1 var(--serif);letter-spacing:-.025em;margin:34px 0 0}
+#board .grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:56px;margin-top:64px;position:relative;z-index:1}
+#board h3{font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-faint);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.marks{display:flex;gap:22px;align-items:flex-end}
+.tile{width:112px;height:112px;border-radius:24px;display:grid;place-items:center}
+.tile.n{background:var(--night);border:1px solid var(--hair)}
+.tile.p{background:var(--paper)}
+.tile.f{width:56px;height:56px;border-radius:14px;background:var(--night);border:1px solid var(--hair)}
+.caption{font:500 12px var(--mono);color:var(--on-faint);margin-top:10px;letter-spacing:.06em}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sw div{height:74px;border-radius:12px;border:1px solid var(--hair);display:flex;align-items:flex-end;padding:8px;font:500 11px var(--mono);letter-spacing:.04em}
+.moods{display:flex;gap:6px;margin-top:14px}
+.moods span{flex:1;height:30px;border-radius:8px;border:1px solid var(--hair)}
+.moodcap{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--on-faint);margin-top:6px}
+.type p{margin-bottom:16px}
+.t1{font:500 44px/1 var(--serif);letter-spacing:-.02em}
+.t2{font:500 24px var(--mono)}
+.t3{font:400 19px var(--sans);color:var(--on-dim)}
+.voice{font:400 18px/1.55 var(--sans);color:var(--on-dim)}
+.voice b{font:500 15px var(--mono);color:var(--on);letter-spacing:.04em}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.words span{font:500 14px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--on)}
+
+/* build-log post 1600×900 */
+#post{width:1600px;height:900px}
+#post .left{position:absolute;left:80px;top:76px;bottom:76px;width:470px;z-index:1;display:flex;flex-direction:column}
+#post h1{font:500 58px/1.04 var(--serif);letter-spacing:-.02em;margin-top:56px}
+#post .foot{margin-top:auto;font:500 15px var(--mono);color:var(--on-faint);letter-spacing:.06em;line-height:1.7}
+#post .shot{position:absolute;left:610px;right:64px;top:64px;bottom:64px;display:grid;place-items:center;z-index:1}
+#post .shot img{max-width:100%;max-height:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { markSVG, COLORS, BRAND } from '../public/js/brand.js';
+import { MOODS } from '../public/js/mood.js';
+const q = new URLSearchParams(location.search), a = q.get('a') || 'og';
+const lock = (s = 44, extra = '') => `<div class="lockup">${markSVG({ size: s })}<span>${BRAND.name}</span>${extra}</div>`;
+const receipt = `
+  <div class="sec">VOLUME CHECK<span>TOP 8 POOLS · 24H</span></div>
+  <div class="ln"><span class="l">SOL / USDC</span><span class="d"></span><span class="v">$85.8M</span></div>
+  <div class="ln void"><span class="l">STRN / SOL</span><span class="d"></span><span class="v">$47.6M</span><span class="stamp">VOID</span></div>
+  <div class="ln void"><span class="l">ACR / SOL</span><span class="d"></span><span class="v">$38.0M</span><span class="stamp" style="right:96px">VOID</span></div>
+  <div class="ln void"><span class="l">GTA 7 VII / SOL</span><span class="d"></span><span class="v">$32.6M</span><span class="stamp" style="right:120px">VOID</span></div>
+  <div class="rule solid"></div>
+  <div class="tot"><span>GROSS VOLUME</span><span>$303.1M</span></div>
+  <div class="tot red"><span>VOID</span><span>−$194.4M</span></div>
+  <div class="rule"></div>
+  <div class="tot big"><span>Real volume</span><span>$108.7M</span></div>`;
+const boards = {
+  og: () => `<div class="art" id="og">
+    <div class="left">${lock(44)}<h1>The Solana day,<br><em>itemized.</em></h1>
+    <p>Market moves, hollow volume and launch survival, printed every day from CoinGecko's on-chain data. With a vertical video and an X thread.</p></div>
+    <div class="kicker tags">Receipt · Video · X thread · Your wallet</div>
+    <div class="printer"><i></i></div><div class="receipt">${receipt}</div></div>`,
+  icon: () => `<div class="art" id="icon">${markSVG({ size: 132 })}</div>`,
+  board: () => `<div class="art" id="board">
+    ${lock(56, '<small>No. 2,461</small>')}
+    <h1>${BRAND.tagline.replace('itemized.', '<em>itemized.</em>')}</h1>
+    <div class="grid">
+      <div><h3>Mark</h3><div class="marks">
+        <div><div class="tile n">${markSVG({ size: 72 })}</div><div class="caption">On night</div></div>
+        <div><div class="tile p">${markSVG({ size: 72, printed: true })}</div><div class="caption">Printed</div></div>
+        <div><div class="tile f">${markSVG({ size: 34 })}</div><div class="caption">Favicon</div></div></div>
+        <p class="voice" style="margin-top:22px">A receipt with three printed lines. The last one is voided: the product in one glyph.</p></div>
+      <div><h3>Colour</h3><div class="sw">
+        <div style="background:${COLORS.night}">NIGHT</div><div style="background:${COLORS.paper};color:${COLORS.ink}">PAPER</div>
+        <div style="background:${COLORS.ink}">INK</div><div style="background:${COLORS.stamp}">STAMP</div><div style="background:${COLORS.mark};color:${COLORS.ink}">MARKER</div></div>
+        <div class="moods">${MOODS.map(m => `<span style="background:linear-gradient(135deg,${m.bg[1]} 40%,${m.accent})"></span>`).join('')}</div>
+        <div class="moodcap"><span>MOOD: EXTREME FEAR</span><span>EXTREME GREED</span></div>
+        <p class="voice" style="margin-top:18px">Paper, ink and one red stamp never change. Only the room's tint and accent follow Fear &amp; Greed.</p></div>
+      <div class="type"><h3>Type &amp; voice</h3>
+        <p class="t1">Newsreader <em>for the voice</em></p>
+        <p class="t2">IBM Plex Mono $194.4M −82.13%</p>
+        <p class="t3">IBM Plex Sans for the interface</p>
+        <div class="words"><span>Print</span><span>Reprint</span><span>Void</span><span>Itemized</span><span>Customer copy</span></div>
+        <p class="voice">Numbers first, no hype, every figure sourced. One emoji, the receipt.</p></div>
+    </div></div>`,
+  post: () => `<div class="art" id="post">
+    <div class="left">${lock(40)}<div class="kicker" style="margin-top:42px">${q.get('k') || 'Build log'}</div><h1>${q.get('t') || ''}</h1>
+    <div class="foot">${q.get('f') || '@x100rolex<br>Long Tail hackathon · @coingecko_api × @superteam'}</div></div>
+    <div class="shot"><img src="${q.get('img')}"></div></div>`,
+};
+document.getElementById('root').innerHTML = boards[a]();
+await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

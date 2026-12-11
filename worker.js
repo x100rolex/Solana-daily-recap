@@ -15,6 +15,14 @@ export default {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
       return solanaRpc({ request, env });
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+    const origin = new URL(request.url).origin;
+    const abs = { element(el) { const v = el.getAttribute('content'); if (v && !/^https?:/.test(v)) el.setAttribute('content', `${origin}/${v.replace(/^\//, '')}`); } };
+    return new HTMLRewriter()
+      .on('meta[property="og:image"]', abs)
+      .on('meta[name="twitter:image"]', abs)
+      .on('head', { element(el) { el.append(`<meta property="og:url" content="${origin}/">`, { html: true }); } })
+      .transform(res);
   },
 };

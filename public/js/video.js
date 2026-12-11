@@ -3,6 +3,7 @@
 // in the browser with MediaRecorder, with a soundtrack generated in Web Audio.
 import { fmtUsd, fmtPct, fmtAge } from './recap.js';
 import { moodFor, dayNo } from './mood.js';
+import { BRAND, issue, drawMark } from './brand.js';
 
 export const W = 1080, H = 1920;
 const MONO = '"IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace';
@@ -56,8 +57,10 @@ function buildBlocks(r, handle) {
 
   const v = r.volume, L = r.launch, day = dayNo(r.date);
   gap(40);
-  center('Solana Daily Recap', { size: 70, weight: 600, color: INK, fam: SERIF, h: 104 });
-  center(`RECEIPT #${day} · DAY ${day.toLocaleString('en-US')} OF MAINNET`);
+  add(112, (ctx, y) => drawMark(ctx, (IN0 + IN1) / 2 - 42, y - 96, 84, { printed: true }), { feed: 0.4 });
+  center(BRAND.name, { size: 70, weight: 600, color: INK, fam: SERIF, h: 100 });
+  center(BRAND.tagline, { size: 40, weight: 'italic 400', color: INK, fam: SERIF, h: 66 });
+  center(`RECEIPT ${issue(day).toUpperCase()}`);
   center(`${r.dateLabel.toUpperCase()} · ${r.timeLabel}`);
   center('CASHIER: COINGECKO API');
   rule();
@@ -235,8 +238,9 @@ export class RecapVideo {
     const busy = this.plan.blocks.some(b => b.kind !== 'gap' && t >= b.t0 && t < b.t1);
     ctx.fillStyle = busy ? '#7CFFB2' : '#2E5A43'; ctx.beginPath(); ctx.arc(W - 120, y + 110, 12, 0, Math.PI * 2); ctx.fill();
     if (busy) { ctx.fillStyle = 'rgba(124,255,178,.25)'; ctx.beginPath(); ctx.arc(W - 120, y + 110, 26, 0, Math.PI * 2); ctx.fill(); }
-    txt(ctx, 'SOLANA DAILY RECAP', 120, y + 122, { size: 30, weight: 700, color: '#8E909B', fam: MONO });
-    txt(ctx, 'DATA: COINGECKO API', 120, y + 170, { size: 24, weight: 500, color: '#5E606B', fam: MONO });
+    drawMark(ctx, 112, y + 78, 72);
+    txt(ctx, 'SOLANA DAILY RECAP', 206, y + 122, { size: 30, weight: 700, color: '#8E909B', fam: MONO });
+    txt(ctx, `${issue(dayNo(this.recap.date)).toUpperCase()} · DATA: COINGECKO API`, 206, y + 166, { size: 24, weight: 500, color: '#5E606B', fam: MONO });
   }
 
   paper(ctx, t, lift = 0, tilt = 0) {
@@ -287,10 +291,12 @@ export class RecapVideo {
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
     const dark = LIGHT;
-    txt(ctx, `${r.dateLabel.toUpperCase()} · SOLANA`, 90, 360, { size: 34, weight: 500, color: dark, fam: MONO });
+    drawMark(ctx, 90, 250, 76);
+    txt(ctx, BRAND.name, 184, 306, { size: 50, weight: 600, color: dark, fam: SERIF });
+    txt(ctx, `${issue(dayNo(r.date)).toUpperCase()} · ${r.dateLabel.toUpperCase()}`, 90, 398, { size: 30, weight: 500, color: 'rgba(243,240,232,.6)', fam: MONO });
     const lines = v.count ? [`${v.count} of the ${v.total}`, 'biggest Solana', 'pools are hollow.'] : ['Every big Solana', 'pool is real', 'today.'];
-    lines.forEach((l, i) => txt(ctx, l, 90, 520 + i * 128, { size: 124, weight: 600, color: dark, fam: SERIF }));
-    txt(ctx, "Here's the receipt.", 90, 520 + 3 * 128 + 40, { size: 64, weight: 'italic 400', color: dark, fam: SERIF });
+    lines.forEach((l, i) => txt(ctx, l, 90, 590 + i * 128, { size: 124, weight: 600, color: dark, fam: SERIF }));
+    txt(ctx, "Here's the receipt.", 90, 590 + 3 * 128 + 40, { size: 64, weight: 'italic 400', color: this.mood.accent, fam: SERIF });
     ctx.restore();
   }
 
@@ -298,13 +304,13 @@ export class RecapVideo {
     const a = ease((lt - 0.3) / 0.6), r = this.recap, dark = LIGHT;
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a;
-    txt(ctx, "That's the", 90, 640, { size: 128, weight: 600, color: dark, fam: SERIF });
-    txt(ctx, 'Solana day.', 90, 770, { size: 128, weight: 600, color: dark, fam: SERIF });
-    if (this.handle) {
-      txt(ctx, "Tomorrow's receipt:", 90, 920, { size: 48, weight: 500, color: dark, fam: SERIF });
-      txt(ctx, this.handle, 90, 1010, { size: 76, weight: 600, color: dark, fam: MONO });
-    }
-    txt(ctx, `Data: CoinGecko API · ${r.timeLabel} · Not financial advice`, 90, 1130, { size: 30, weight: 500, color: dark, fam: MONO });
+    drawMark(ctx, 90, 300, 120);
+    txt(ctx, "That's the", 90, 600, { size: 120, weight: 600, color: dark, fam: SERIF });
+    txt(ctx, 'Solana day,', 90, 728, { size: 120, weight: 600, color: dark, fam: SERIF });
+    txt(ctx, 'itemized.', 90, 856, { size: 128, weight: 'italic 400', color: this.mood.accent, fam: SERIF });
+    txt(ctx, `Tomorrow: receipt ${issue(dayNo(r.date) + 1)}`, 90, 1010, { size: 48, weight: 500, color: dark, fam: SERIF });
+    if (this.handle) txt(ctx, this.handle, 90, 1100, { size: 72, weight: 600, color: dark, fam: MONO });
+    txt(ctx, `Data: CoinGecko API · ${r.timeLabel} · Not financial advice`, 90, this.handle ? 1210 : 1110, { size: 30, weight: 500, color: 'rgba(243,240,232,.6)', fam: MONO });
     ctx.restore();
   }
 

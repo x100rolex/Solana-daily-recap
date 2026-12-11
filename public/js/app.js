@@ -5,6 +5,7 @@ import { RecapVideo } from './video.js';
 import { moodFor, dayNo } from './mood.js';
 import { loadBag, sampleBag, isAddress } from './wallet.js';
 import { PagePrinter } from './printer.js';
+import { BRAND, issue, markSVG } from './brand.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,8 +75,10 @@ function renderReceipt(r) {
   const dots = L.pools.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="${isDead(p) ? 'd' : 'a'}" title="$${esc(p.symbol)} · ${fmtPct(p.ch.h24)} · ${fmtAge(p.ageMs)} old · ${fmtUsd(p.liquidity)} liquidity">${isDead(p) ? '✕' : '●'}</a>`).join('');
 
   $('receipt').innerHTML = `
-    <p class="r-center r-big">Solana Daily Recap</p>
-    <p class="r-center r-dim">RECEIPT NO. ${day} · DAY ${day.toLocaleString('en-US')} OF MAINNET</p>
+    <p class="r-mark">${markSVG({ size: 40, printed: true })}</p>
+    <p class="r-center r-big">${BRAND.name}</p>
+    <p class="r-center r-tag">${BRAND.tagline}</p>
+    <p class="r-center r-dim">RECEIPT ${issue(day).toUpperCase()}</p>
     <p class="r-center r-dim">${esc(r.dateLabel.toUpperCase())} · ${esc(r.timeLabel)}${r.demo ? ' · SNAPSHOT' : ''}</p>
     <p class="r-center r-dim">CASHIER: COINGECKO API</p>
     ${rule()}
@@ -117,7 +120,7 @@ function renderReceipt(r) {
     ${rule()}
     ${barcode(r.dateLabel + v.count + L.dead)}
     <p class="r-center r-dim">${day}${String(v.count).padStart(2, '0')}${String(L.dead).padStart(3, '0')}${r.date.getUTCHours()}</p>
-    <p class="thanks">THANK YOU FOR TRADING ON SOLANA</p>
+    <p class="thanks">Thank you for trading on Solana.</p>
     <p class="r-center r-dim">Not financial advice · Data: CoinGecko API</p>`;
 }
 
@@ -212,7 +215,7 @@ function renderAll() {
   $('slip').classList.add('waiting');
   $('paper').scrollTop = 0;
   printer.print($('receipt'), { done: () => $('slip').classList.remove('waiting') });
-  $('dayno').textContent = `#${dayNo(recap.date)}`;
+  $('dayno').textContent = issue(dayNo(recap.date));
   if (!video) { video = new RecapVideo($('canvas'), recap, handle()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
   $('vdur').textContent = `${Math.round(video.duration)} s · 1080×1920`;
   $('scrub').max = video.duration.toFixed(2); showTime(video.t, video.duration);

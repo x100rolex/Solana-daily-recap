@@ -1,4 +1,6 @@
 import { fmtUsd, fmtPct, fmtAge } from './recap.js';
+import { BRAND, issue } from './brand.js';
+import { dayNo } from './mood.js';
 
 // X counts every character as 1 except emoji (2) and links (23).
 export function xLength(text) {
@@ -14,20 +16,21 @@ export function buildThread(r, handle = '') {
   const tw = [];
   const fng = r.mood.fng ? ` · Fear & Greed ${r.mood.fng.value} (${r.mood.fng.label})` : '';
   tw.push(
-`Solana Daily Recap · ${r.dateLabel} 🧵
+`${BRAND.name} · ${issue(dayNo(r.date))} ${BRAND.emoji}
+${r.dateLabel}
 
 SOL ${fmtUsd(r.sol.price)} (${fmtPct(r.sol.change)})
 Total crypto market cap ${fmtPct(r.mood.mcapChange)} in 24h${fng}
 
-The number that matters today: ${r.volume.count} of the ${r.volume.total} biggest Solana pools by volume look hollow 👇`);
+Today's lead: ${r.volume.count} of the ${r.volume.total} biggest Solana pools by volume look hollow.`);
 
   const row = c => `${sym(c.symbol)} ${fmtPct(c.change)}`;
   tw.push(
-`Solana ecosystem movers (24h, market cap over $25M):
+`Movers, Solana ecosystem (24h, market cap over $25M):
 
-🟢 ${r.gainers.map(row).join('\n🟢 ') || 'none'}
+${r.gainers.map(row).join('\n') || 'none up'}
 
-🔴 ${r.losers.map(row).join('\n🔴 ') || 'none'}
+${r.losers.map(row).join('\n') || 'none down'}
 
 ${r.breadth.up} coins up, ${r.breadth.down} down.`);
 
@@ -36,16 +39,16 @@ ${r.breadth.up} coins up, ${r.breadth.down} down.`);
 
 ${r.trending.map((p, i) => `${i + 1}. ${sym(p.symbol)} ${fmtPct(p.ch.h24)} · ${fmtUsd(p.volume)} vol · ${p.dex}`).join('\n')}`);
 
-  const h = r.volume.hollow.slice(0, 3).map(p => `${sym(p.symbol)}: ${p.reasons[0]}`).join('\n');
+  const h = r.volume.hollow.slice(0, 3).map(p => `VOID ${sym(p.symbol)}: ${p.reasons[0]}`).join('\n');
   tw.push(r.volume.count
-    ? `Volume reality check:
+    ? `Volume check:
 
 ${fmtUsd(r.volume.hollowVolume)} of the top ${r.volume.total} pools' volume (${Math.round(r.volume.share * 100)}%) sat in pools with almost no liquidity or traders:
 
 ${h}
 
-Big volume ≠ real demand.`
-    : `Volume reality check: all ${r.volume.total} of the biggest Solana pools had real liquidity behind their volume today. Healthy sign.`);
+Gross ${fmtUsd(r.volume.topVolumeSum)}, void ${fmtUsd(r.volume.hollowVolume)}, real ${fmtUsd(r.volume.topVolumeSum - r.volume.hollowVolume)}.`
+    : `Volume check: all ${r.volume.total} of the biggest Solana pools had real liquidity behind their volume today. Healthy sign.`);
 
   const L = r.launch;
   if (L.count) tw.push(
@@ -61,9 +64,11 @@ Median launch: ${fmtPct(L.medianChange)} since it opened.${L.best && L.best.ch.h
 ${r.stocks.map(s => `${sym(s.symbol)} ${fmtUsd(s.price)} (${fmtPct(s.change)})`).join('\n')}`);
 
   tw.push(
-`That's the Solana day in data.
+`That's the Solana day, itemized.
 
-Every number comes from @coingecko API (prices, on-chain pools and launches) at ${r.timeLabel}.${handle ? `\n\nFollow ${handle} for tomorrow's recap.` : ''}
+Every number comes from @coingecko API (prices, on-chain pools and launches) at ${r.timeLabel}.
+
+Tomorrow: receipt ${issue(dayNo(r.date) + 1)}.${handle ? ` Follow ${handle}.` : ''}
 
 Not financial advice.`);
 

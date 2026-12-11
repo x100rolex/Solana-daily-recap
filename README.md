@@ -1,6 +1,8 @@
 # Solana Daily Recap
 
-**The Solana day, printed as a receipt.** One click turns CoinGecko market and on-chain data into a receipt you can read in a minute, a vertical video of a printer printing it, and an X thread. Hollow volume gets stamped VOID; every line links back to CoinGecko.
+![Solana Daily Recap: the Solana day, itemized.](public/brand/og.png)
+
+**The Solana day, itemized.** One click turns CoinGecko market and on-chain data into a receipt you can read in a minute, a vertical video of a printer printing it, and an X thread. Hollow volume gets stamped VOID; every line links back to CoinGecko.
 
 Built for the Long Tail hackathon (CoinGecko API × Superteam), track **Analytics, Data & Media**.
 
@@ -106,6 +108,7 @@ public/
   js/api.js       data layer (live via /api/cg, or the demo snapshot)
   js/recap.js     analysis: hollow volume, launch survival, movers, formatting
   js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
+  js/brand.js     name, tagline, colours and the mark (SVG and canvas)
   js/mood.js      market mood palette and the mainnet day count
   js/printer.js   prints the receipt on the page: speed, pause, skip
   js/thread.js    X thread writer with X's character counting
@@ -114,7 +117,9 @@ public/
   fixtures/       real CoinGecko snapshot for demo mode
 functions/api/cg/[[path]].js   Cloudflare Pages Function: key, allowlist, cache
 functions/api/rpc.js           read-only Solana RPC proxy for wallet mode
-worker.js, wrangler.jsonc      Workers entry: static assets plus the same two API handlers
+worker.js, wrangler.jsonc      Workers entry: static assets, the two API handlers, absolute share-image URLs
+public/brand/                  mark, favicon, app icon, share image
+tools/                         brand artboards and the script that renders them
 BUILDLOG.md                    what was added and dropped, and why
 ```
 
@@ -123,6 +128,10 @@ Plain ES modules, no build step, no runtime dependencies.
 ## Built during the hackathon
 
 All code was written from 10 Dec 2026, inside the hackathon window (from 1 Dec). See [BUILDLOG.md](BUILDLOG.md).
+
+## Brand
+
+One mark, one tagline, one set of colours and type across the page, the receipt, the video, the thread and the share image. See [BRAND.md](BRAND.md). The share image, app icon and brand board are rendered from `tools/brand.html` with `tools/render-brand.mjs`.
 
 ## Attribution
 
