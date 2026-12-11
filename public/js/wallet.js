@@ -55,7 +55,7 @@ export function buildBag({ owner, holdings, prices, info, recap, sample = false 
 // Live: read the wallet, price everything in one pass, fetch names and liquidity only for what matters.
 export async function loadBag(owner, recap, onStep = () => {}) {
   onStep('Reading wallet');
-  const { sol, tokens } = await walletHoldings(owner);
+  const { sol, tokens, source } = await walletHoldings(owner);
   const list = tokens.slice(0, MAX_TOKENS);
   onStep('Pricing tokens');
   const prices = list.length ? await tokenPrices(list.map(t => t.mint)) : {};
@@ -67,6 +67,7 @@ export async function loadBag(owner, recap, onStep = () => {}) {
   const holdings = [...(sol > 0 ? [{ mint: WSOL, amount: sol }] : []), ...list];
   const bag = buildBag({ owner, holdings, prices, info, recap });
   bag.unpriced += tokens.length - list.length;
+  bag.source = source;
   return bag;
 }
 

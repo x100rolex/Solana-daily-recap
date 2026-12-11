@@ -48,7 +48,7 @@ CoinGecko data is the whole product: eight endpoints, about ten calls per refres
 
 The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, unique buyers and sellers, and pool creation times on the Solana network, read through CoinGecko's on-chain API. The two main insights, hollow volume and launch survival, only exist because that data is on chain.
 
-**Wallet mode** reads a Solana wallet directly: paste any address or connect Phantom (read-only, nothing to sign). The app calls Solana JSON-RPC `getBalance` and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs, merges balances by mint, and prices them with CoinGecko's on-chain API. The calls go through `functions/api/rpc.js`, which forwards only those two read-only methods (to `SOLANA_RPC_URL`, or the public mainnet endpoint).
+**Wallet mode** reads a Solana wallet directly: paste any address or connect Phantom (read-only, nothing to sign). The app calls Solana JSON-RPC `getBalance` and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs, merges balances by mint, and prices them with CoinGecko's on-chain API. The calls go through `functions/api/rpc.js`, which forwards only those two read-only methods to `SOLANA_RPC_URL` (any Solana RPC, for example a free Helius endpoint). Without one, the page reads the same balances from Jupiter's public balances API, because the public mainnet RPC refuses cloud and browser traffic. The slip says which source it used.
 
 ## The receipt
 

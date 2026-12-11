@@ -166,6 +166,7 @@ function renderBag(b) {
     ${rule(true)}
     ${tot('CASH-OUT VALUE', usd2(b.cashOut), 'big')}
     <p class="bag-note">${esc(note)}</p>
+    ${b.source ? `<p class="r-dim tiny">BALANCES: ${esc(b.source.toUpperCase())} · PRICES: COINGECKO</p>` : ''}
     ${b.sample ? '<p class="r-dim tiny">Sample bag: made-up balances, priced with the snapshot\'s real pools.</p>' : ''}`;
   printer.print($('bagOut'));
 }

@@ -74,20 +74,19 @@ export async function loadAll(onStep = () => {}) {
 // --- wallet mode ------------------------------------------------------------
 export const WSOL = 'So11111111111111111111111111111111111111112';
 const TOKEN_PROGRAMS = ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
-const PUBLIC_RPC = 'https://api.mainnet-beta.solana.com';
+const JUPITER = ['https://api.jup.ag/ultra/v1/balances/', 'https://lite-api.jup.ag/ultra/v1/balances/'];
 
 async function rpc(calls) {
   const body = JSON.stringify(calls.map((c, i) => ({ jsonrpc: '2.0', id: i, ...c })));
-  const opts = { method: 'POST', headers: { 'content-type': 'application/json' }, body };
-  let r = await fetch('/api/rpc', opts).catch(() => null);
-  if (!r || !r.ok) r = await fetch(PUBLIC_RPC, opts); // local static server, or the proxy is down
-  if (!r.ok) throw new Error(`Solana RPC failed (${r.status})`);
+  const r = await fetch('/api/rpc', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+  if (!r.ok) throw new Error(`Solana RPC ${r.status}`);
   const out = await r.json();
   return [].concat(out).sort((a, b) => a.id - b.id).map(x => { if (x.error) throw new Error(x.error.message || 'Solana RPC error'); return x.result; });
 }
 
-// SOL balance and every SPL / Token-2022 balance of a wallet, merged by mint. Public data only.
-export async function walletHoldings(owner) {
+// Straight from Solana: SOL balance and every SPL / Token-2022 balance, merged by mint.
+// Needs SOLANA_RPC_URL on the server (public mainnet RPC refuses cloud and browser traffic).
+async function rpcHoldings(owner) {
   const [bal, ...lists] = await rpc([
     { method: 'getBalance', params: [owner] },
     ...TOKEN_PROGRAMS.map(programId => ({ method: 'getTokenAccountsByOwner', params: [owner, { programId }, { encoding: 'jsonParsed' }] })),
@@ -98,7 +97,26 @@ export async function walletHoldings(owner) {
     const amt = Number(info?.tokenAmount?.uiAmountString ?? info?.tokenAmount?.uiAmount ?? 0);
     if (info?.mint && amt > 0) byMint.set(info.mint, (byMint.get(info.mint) || 0) + amt);
   }
-  return { sol: (bal?.value || 0) / 1e9, tokens: [...byMint].map(([mint, amount]) => ({ mint, amount })) };
+  return { sol: (bal?.value || 0) / 1e9, tokens: [...byMint].map(([mint, amount]) => ({ mint, amount })), source: 'Solana RPC' };
+}
+
+// Fallback with no key: Jupiter's public balances endpoint (same on-chain balances, already merged by mint).
+async function jupiterHoldings(owner) {
+  let last;
+  for (const base of JUPITER) {
+    try {
+      const r = await fetch(base + owner);
+      if (!r.ok) { last = new Error(`Jupiter ${r.status}`); continue; }
+      const j = await r.json();
+      const tokens = Object.entries(j).filter(([k, v]) => k !== 'SOL' && Number(v?.uiAmount) > 0).map(([mint, v]) => ({ mint, amount: Number(v.uiAmount) }));
+      return { sol: Number(j.SOL?.uiAmount || 0), tokens, source: 'Jupiter' };
+    } catch (e) { last = e; }
+  }
+  throw last || new Error('Could not read the wallet');
+}
+
+export async function walletHoldings(owner) {
+  try { return await rpcHoldings(owner); } catch (_) { return jupiterHoldings(owner); }
 }
 
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));

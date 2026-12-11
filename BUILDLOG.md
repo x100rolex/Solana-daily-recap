@@ -2,6 +2,17 @@
 
 What went in, what was dropped, and why. Newest first.
 
+## 11 Dec 2026 (later): live
+
+**Added**
+
+- Live on Cloudflare Workers, with real CoinGecko data through the key on the server. First live receipt: No. 2,461.
+- Wallet balances fall back to Jupiter's public balances API when no Solana RPC is configured. The slip says where the balances came from.
+
+**Dropped**
+
+- The public mainnet RPC as the default: it refuses requests from Cloudflare and from browsers (403), so wallet mode failed live. Found on the first live test.
+
 ## 11 Dec 2026: one brand across everything
 
 **Added**
