@@ -21,6 +21,7 @@ if (mode === 'post') {
 } else {
   await shot({ a: 'og' }, { width: 1200, height: 630 }, 'public/brand/og.png');
   await shot({ a: 'icon' }, { width: 180, height: 180 }, 'public/brand/apple-touch-icon.png');
+  await shot({ a: 'banner' }, { width: 1500, height: 500 }, 'docs/x-header.png');
   await shot({ a: 'board' }, { width: 1600, height: 1000 }, 'docs/brand-board.png');
 }
 await browser.close();

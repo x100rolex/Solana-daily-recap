@@ -84,6 +84,16 @@ em{font-style:italic;font-weight:400;color:var(--accent)}
 .words{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
 .words span{font:500 14px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--on)}
 
+/* X header 1500×500: keep the bottom-left clear for the profile photo */
+#banner{width:1500px;height:500px}
+#banner .copy{position:absolute;left:400px;top:130px;z-index:1}
+#banner h1{font:500 56px/1 var(--serif);letter-spacing:-.025em;margin-top:24px}
+#banner .tags{margin-top:26px}
+#banner .printer{left:1090px;width:370px;top:0;height:40px}
+#banner .receipt{left:1108px;width:334px;top:30px;font-size:14px;padding:26px 24px 34px}
+#banner .stamp{font-size:11px;right:78px!important}
+#banner .sec{font-size:12px;letter-spacing:.1em}
+#banner .tot.big{font-size:21px}#banner .tot.big span:last-child{font-size:18px}
 /* build-log post 1600×900 */
 #post{width:1600px;height:900px}
 #post .left{position:absolute;left:80px;top:76px;bottom:76px;width:470px;z-index:1;display:flex;flex-direction:column}
@@ -116,6 +126,9 @@ const boards = {
     <div class="left">${lock(44)}<h1>The Solana day,<br><em>itemized.</em></h1>
     <p>Market moves, hollow volume and launch survival, printed every day from CoinGecko's on-chain data. With a vertical video and an X thread.</p></div>
     <div class="kicker tags">Receipt · Video · X thread · Your wallet</div>
+    <div class="printer"><i></i></div><div class="receipt">${receipt}</div></div>`,
+  banner: () => `<div class="art" id="banner"><div class="copy">${lock(40)}<h1>The Solana day, <em>itemized.</em></h1>
+    <div class="kicker tags">Fake volume · Dead launches · Your wallet's real exit</div></div>
     <div class="printer"><i></i></div><div class="receipt">${receipt}</div></div>`,
   icon: () => `<div class="art" id="icon">${markSVG({ size: 132 })}</div>`,
   board: () => `<div class="art" id="board">
