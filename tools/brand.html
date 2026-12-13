@@ -136,6 +136,34 @@ em{font-style:italic;font-weight:400;color:var(--accent)}
 #ahack .lock{display:flex;justify-content:center;align-items:center;gap:34px;font:600 50px var(--sans)}
 #ahack .lock i{font:400 40px var(--sans);font-style:normal;color:var(--on-faint)}
 
+
+/* shape variants for the article */
+#atotals43{width:1600px;height:1200px}
+#atotals43 .card{left:250px;width:1100px;top:250px;padding:70px 84px 96px}
+#atotals43 .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:44px;margin:18px 0}
+#atotals43 .row.void{color:var(--stamp)}
+#atotals43 .row.real{font:600 80px var(--serif)}#atotals43 .row.real span:last-child{font:600 70px var(--mono)}
+#atotals43 .bigstamp{position:absolute;left:1060px;top:206px;z-index:2;font:600 40px/1 var(--mono);letter-spacing:.16em;color:var(--stamp);border:6px solid var(--stamp);border-radius:9px;padding:12px 20px 8px;transform:rotate(-8deg);background:var(--paper)}
+#atotals43 .head{position:absolute;left:0;right:0;top:96px;text-align:center;font:500 56px var(--serif);letter-spacing:-.02em;z-index:1}
+#arules31{width:1800px;height:600px}
+#arules31 .rule{position:absolute;top:70px;width:520px;height:460px;background:var(--paper);color:var(--ink);border-radius:6px;padding:40px 40px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+#arules31 .rule .n{font:600 16px var(--mono);letter-spacing:.16em;color:var(--dim)}
+#arules31 .rule h3{font:600 44px/1.06 var(--serif);letter-spacing:-.015em;margin:20px 0 18px}
+#arules31 .rule p{font:500 19px/1.55 var(--mono);color:#3b3a40}
+#arules31 .rule .st{position:absolute;right:40px;bottom:40px;font:600 30px/1 var(--mono);letter-spacing:.16em;color:var(--stamp);border:4px solid var(--stamp);border-radius:7px;padding:8px 14px 5px;transform:rotate(-7deg)}
+#alaunch11{width:1200px;height:1200px}
+#alaunch11 .grid{position:absolute;left:190px;top:150px;display:grid;grid-template-columns:repeat(10,1fr);gap:26px 30px;font:600 40px/1 var(--mono)}
+#alaunch11 .grid span{width:52px;text-align:center}
+#alaunch11 .grid .x{color:#E0574B}
+#alaunch11 .nums{position:absolute;left:0;right:0;top:890px;display:flex;justify-content:center;gap:90px;text-align:center;z-index:1}
+#alaunch11 .nums b{display:block;font:500 92px/1 var(--serif);letter-spacing:-.03em}
+#alaunch11 .nums span{font:500 16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-faint)}
+#ahack31{width:1800px;height:600px}
+#ahack31 .copy{position:absolute;left:0;right:0;top:110px;text-align:center;z-index:1}
+#ahack31 h1{font:500 112px/1 var(--serif);letter-spacing:-.03em;margin:18px 0 34px}
+#ahack31 .lock{display:flex;justify-content:center;align-items:center;gap:30px;font:600 46px var(--sans)}
+#ahack31 .lock i{font:400 38px var(--sans);font-style:normal;color:var(--on-faint)}
+
 /* build-log post 1600×900 */
 #post{width:1600px;height:900px}
 #post .left{position:absolute;left:80px;top:76px;bottom:76px;width:470px;z-index:1;display:flex;flex-direction:column}
@@ -219,6 +247,26 @@ const boards = {
   ahack: () => `<div class="art big16" id="ahack"><div class="copy"><div class="kicker">Built for</div><h1>The Long Tail <em>Hackathon</em></h1>
     <div class="lock"><span>CoinGecko API</span><i>×</i><span>Superteam</span></div>
     <div class="kicker" style="margin-top:40px;color:var(--on-dim)">Track · Analytics, Data &amp; Media</div></div></div>`,
+
+  atotals43: () => `<div class="art" id="atotals43"><div class="head">Gross − void = <em>real volume.</em></div><div class="card">
+      <div class="sec" style="font-size:20px">TOP 20 SOLANA POOLS<span>24H VOLUME</span></div>
+      <div class="row" style="margin-top:40px"><span>GROSS VOLUME</span><span>$446.8M</span></div>
+      <div class="row void"><span>VOID</span><span>−$292.7M</span></div>
+      <div class="rule"></div>
+      <div class="row real"><span>Real volume</span><span>$154.1M</span></div></div><div class="bigstamp">15 / 20 VOID</div>
+    <div class="cap">Data: CoinGecko API on-chain pools · 11 Dec 2026, 12:56 UTC</div></div>`,
+  arules31: () => `<div class="art" id="arules31">
+    ${[['01', 'Liquidity under <em style="color:var(--stamp)">$1,000</em>', 'TENEO / SOL traded $40.5M with $0.29 of liquidity.'],
+       ['02', 'Volume over <em style="color:var(--stamp)">1,000×</em> liquidity', 'No pool turns over its depth a thousand times a day on real demand.'],
+       ['03', 'Under <em style="color:var(--stamp)">150 wallets</em>, $500K+ moved', 'Big numbers made by a handful of traders.']]
+      .map(([n, h, p], i) => `<div class="rule" style="left:${75 + i * 562}px"><div class="n">RULE ${n}</div><h3>${h}</h3><p>${p}</p><div class="st">VOID</div></div>`).join('')}</div>`,
+  alaunch11: () => { const pat = '0000100000010100000101111011110011000011110110011110101010100101110001100001010000111111001100010000';
+    return `<div class="art" id="alaunch11"><div class="grid">${[...pat].map(c => c === '1' ? '<span class="x">✕</span>' : '<span>●</span>').join('')}</div>
+    <div class="nums"><div><b>100</b><span>new pools</span></div><div><b>4 min</b><span>to launch them all</span></div><div><b style="color:#E0574B">42</b><span>already dead</span></div></div>
+    <div class="cap" style="bottom:40px">Last 100 Solana launches · CoinGecko on-chain new_pools · 11 Dec 2026</div></div>`; },
+  ahack31: () => `<div class="art" id="ahack31"><div class="copy"><div class="kicker">Built for</div><h1>The Long Tail <em>Hackathon</em></h1>
+    <div class="lock"><span>CoinGecko API</span><i>×</i><span>Superteam</span></div>
+    <div class="kicker" style="margin-top:34px;color:var(--on-dim)">Track · Analytics, Data &amp; Media</div></div></div>`,
   icon: () => `<div class="art" id="icon">${markSVG({ size: 132 })}</div>`,
   board: () => `<div class="art" id="board">
     ${lock(56, '<small>No. 2,461</small>')}
