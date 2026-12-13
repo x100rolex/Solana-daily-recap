@@ -94,6 +94,48 @@ em{font-style:italic;font-weight:400;color:var(--accent)}
 #banner .stamp{font-size:11px;right:78px!important}
 #banner .sec{font-size:12px;letter-spacing:.1em}
 #banner .tot.big{font-size:21px}#banner .tot.big span:last-child{font-size:18px}
+
+/* ---- article visuals (data: CoinGecko API, 11 Dec 2026 12:56 UTC) ---- */
+#acover{width:1500px;height:600px}
+#acover .copy{position:absolute;left:84px;top:96px;width:760px;z-index:1}
+#acover h1{font:500 76px/1 var(--serif);letter-spacing:-.025em;margin:40px 0 26px}
+#acover p{font:400 22px/1.5 var(--sans);color:var(--on-dim)}
+#acover .printer{left:930px;width:500px;top:0;height:46px}
+#acover .receipt{left:954px;width:452px;top:34px}
+.big16{width:1600px;height:900px}
+.cap{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:500 16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-faint);z-index:1}
+.card{position:absolute;background:var(--paper);color:var(--ink);font:500 22px/1.7 var(--mono);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100% repeat-x}
+#atotals .card{left:330px;width:940px;top:140px;padding:58px 70px 80px}
+#atotals .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:38px;margin:14px 0}
+#atotals .row.void{color:var(--stamp)}
+#atotals .row.real{font:600 68px var(--serif)}#atotals .row.real span:last-child{font:600 60px var(--mono)}
+#atotals .bigstamp{position:absolute;left:1040px;top:108px;z-index:2;font:600 34px/1 var(--mono);letter-spacing:.16em;color:var(--stamp);border:5px solid var(--stamp);border-radius:8px;padding:10px 18px 6px;transform:rotate(-8deg);background:var(--paper)}
+#arules .rule{position:absolute;top:170px;width:430px;height:520px;background:var(--paper);color:var(--ink);border-radius:6px;padding:44px 38px;filter:drop-shadow(0 26px 34px rgba(0,0,0,.45))}
+#arules .rule .n{font:600 16px var(--mono);letter-spacing:.16em;color:var(--dim)}
+#arules .rule h3{font:600 40px/1.08 var(--serif);letter-spacing:-.015em;margin:22px 0 22px}
+#arules .rule p{font:500 18px/1.6 var(--mono);color:#3b3a40}
+#arules .rule .st{position:absolute;left:38px;bottom:44px;font:600 30px/1 var(--mono);letter-spacing:.16em;color:var(--stamp);border:4px solid var(--stamp);border-radius:7px;padding:8px 14px 5px;transform:rotate(-7deg)}
+#arules .ttl{position:absolute;left:0;right:0;top:64px;text-align:center;font:500 52px var(--serif);letter-spacing:-.02em}
+#alaunch .grid{position:absolute;left:150px;top:190px;display:grid;grid-template-columns:repeat(10,1fr);gap:22px 28px;font:600 34px/1 var(--mono)}
+#alaunch .grid span{width:40px;text-align:center}
+#alaunch .grid .x{color:#E0574B}
+#alaunch .nums{position:absolute;left:960px;top:190px}
+#alaunch .nums div{margin-bottom:34px}
+#alaunch .nums b{display:block;font:500 96px/1 var(--serif);letter-spacing:-.03em}
+#alaunch .nums span{font:500 18px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-faint)}
+#aarch .box{position:absolute;top:220px;border:1px solid var(--hair);border-radius:22px;background:rgba(255,255,255,.04);padding:34px 36px}
+#aarch .box .k{font:500 15px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--on-faint);margin-bottom:12px}
+#aarch .box h4{font:600 38px var(--serif);letter-spacing:-.01em;margin-bottom:18px}
+#aarch .box li{list-style:none;font:500 20px/1.85 var(--mono);color:var(--on-dim)}
+#aarch .box li b{color:var(--on);font-weight:500}
+#aarch .ttl{position:absolute;left:90px;top:80px;font:500 54px var(--serif);letter-spacing:-.02em}
+#aarch svg{position:absolute;left:0;top:0}
+#ahack .copy{position:absolute;left:0;right:0;top:210px;text-align:center;z-index:1}
+#ahack h1{font:500 120px/1 var(--serif);letter-spacing:-.03em;margin:22px 0 40px}
+#ahack .lock{display:flex;justify-content:center;align-items:center;gap:34px;font:600 50px var(--sans)}
+#ahack .lock i{font:400 40px var(--sans);font-style:normal;color:var(--on-faint)}
+
 /* build-log post 1600×900 */
 #post{width:1600px;height:900px}
 #post .left{position:absolute;left:80px;top:76px;bottom:76px;width:470px;z-index:1;display:flex;flex-direction:column}
@@ -130,6 +172,53 @@ const boards = {
   banner: () => `<div class="art" id="banner"><div class="copy">${lock(40)}<h1>The Solana day, <em>itemized.</em></h1>
     <div class="kicker tags">Fake volume · Dead launches · Your wallet's real exit</div></div>
     <div class="printer"><i></i></div><div class="receipt">${receipt}</div></div>`,
+
+  acover: () => `<div class="art" id="acover"><div class="copy">${lock(44)}<h1>The Solana day, <em>itemized.</em></h1>
+    <p>A daily receipt of Solana's market and on-chain pools. Fake volume gets stamped VOID.</p>
+    <div class="kicker" style="margin-top:46px">Built on the CoinGecko API · Long Tail Hackathon · Superteam</div></div>
+    <div class="printer"><i></i></div><div class="receipt">
+      <div class="sec">VOLUME CHECK<span>TOP 20 POOLS · 24H</span></div>
+      <div class="ln"><span class="l">SOL / USDC</span><span class="d"></span><span class="v">$63.0M</span></div>
+      <div class="ln void"><span class="l">TENEO / SOL</span><span class="d"></span><span class="v">$40.5M</span><span class="stamp">VOID</span></div>
+      <div class="ln"><span class="l">SOL / USDC</span><span class="d"></span><span class="v">$34.8M</span></div>
+      <div class="ln void"><span class="l">DAC / SOL</span><span class="d"></span><span class="v">$31.0M</span><span class="stamp" style="right:100px">VOID</span></div>
+      <div class="ln void"><span class="l">UOF / SOL</span><span class="d"></span><span class="v">$24.2M</span><span class="stamp" style="right:122px">VOID</span></div>
+      <div class="rule solid"></div>
+      <div class="tot"><span>GROSS VOLUME</span><span>$446.8M</span></div>
+      <div class="tot red"><span>VOID</span><span>−$292.7M</span></div>
+      <div class="rule"></div>
+      <div class="tot big"><span>Real volume</span><span>$154.1M</span></div></div></div>`,
+  atotals: () => `<div class="art big16" id="atotals"><div class="card">
+      <div class="sec" style="font-size:18px">TOP 20 SOLANA POOLS<span>24H VOLUME</span></div>
+      <div class="row" style="margin-top:34px"><span>GROSS VOLUME</span><span>$446.8M</span></div>
+      <div class="row void"><span>VOID</span><span>−$292.7M</span></div>
+      <div class="rule"></div>
+      <div class="row real"><span>Real volume</span><span>$154.1M</span></div>
+</div><div class="bigstamp">15 / 20 VOID</div>
+    <div class="cap">Data: CoinGecko API on-chain pools · 11 Dec 2026, 12:56 UTC</div></div>`,
+  arules: () => `<div class="art big16" id="arules"><div class="ttl">Three rules. No black box.</div>
+    ${[['01', 'Liquidity under <em style="color:var(--stamp)">$1,000</em>', 'TENEO / SOL traded $40.5M with $0.29 of liquidity in the pool.'],
+       ['02', 'Volume over <em style="color:var(--stamp)">1,000×</em> liquidity', 'A pool cannot turn over its whole depth a thousand times a day and be real demand.'],
+       ['03', 'Under <em style="color:var(--stamp)">150 wallets</em> moving $500K+', 'Big numbers made by a handful of traders.']]
+      .map(([n, h, p], i) => `<div class="rule" style="left:${120 + i * 470}px"><div class="n">RULE ${n}</div><h3>${h}</h3><p>${p}</p><div class="st">VOID</div></div>`).join('')}
+    <div class="cap">Any one rule stamps a pool VOID · every line links to its pool on GeckoTerminal</div></div>`,
+  alaunch: () => { const pat = '0000100000010100000101111011110011000011110110011110101010100101110001100001010000111111001100010000';
+    return `<div class="art big16" id="alaunch"><div class="grid">${[...pat].map(c => c === '1' ? '<span class="x">✕</span>' : '<span>●</span>').join('')}</div>
+    <div class="nums"><div><b>100</b><span>new Solana pools</span></div><div><b>4 min</b><span>for all of them to launch</span></div><div><b style="color:#E0574B">42</b><span>already down 50% or drained</span></div></div>
+    <div class="cap">Last 100 launches · CoinGecko on-chain new_pools · 11 Dec 2026, 12:56 UTC</div></div>`; },
+  aarch: () => `<div class="art big16" id="aarch"><div class="ttl">Three moving parts. <em>No build step.</em></div>
+    <div class="box" style="left:80px;width:500px"><div class="k">Source</div><h4>CoinGecko API</h4><ul style="padding:0">
+      <li><b>simple/price</b> · <b>global</b></li><li><b>coins/markets</b> solana-ecosystem</li><li>onchain <b>trending_pools</b></li><li>onchain <b>pools</b> by 24h volume</li><li>onchain <b>new_pools</b> × 5</li><li>onchain <b>token_price</b> · <b>tokens/multi</b></li></ul></div>
+    <div class="box" style="left:650px;width:440px;top:250px"><div class="k">Edge</div><h4>Cloudflare Worker</h4><ul style="padding:0">
+      <li>key <b>stays on the server</b></li><li>endpoint <b>allowlist</b></li><li><b>60 s</b> edge cache</li><li>read-only <b>Solana RPC</b></li></ul></div>
+    <div class="box" style="left:1160px;width:360px"><div class="k">Browser</div><h4>The day, printed</h4><ul style="padding:0">
+      <li><b>receipt</b></li><li><b>9:16 video</b> (MP4)</li><li><b>X thread</b></li><li><b>your wallet</b></li><li>Solana + Jupiter</li></ul></div>
+    <svg width="1600" height="900"><path d="M580 440 C 615 440, 615 470, 650 470" stroke="rgba(243,240,232,.5)" stroke-width="2.5" fill="none"/><path d="M1090 470 C 1125 470, 1125 440, 1160 440" stroke="rgba(243,240,232,.5)" stroke-width="2.5" fill="none"/>
+      <circle cx="615" cy="455" r="7" fill="#8EA8FF"/><circle cx="1125" cy="455" r="7" fill="#8EA8FF"/></svg>
+    <div class="cap">Vanilla JS · Cloudflare Workers · MIT · github.com/x100rolex/Solana-daily-recap</div></div>`,
+  ahack: () => `<div class="art big16" id="ahack"><div class="copy"><div class="kicker">Built for</div><h1>The Long Tail <em>Hackathon</em></h1>
+    <div class="lock"><span>CoinGecko API</span><i>×</i><span>Superteam</span></div>
+    <div class="kicker" style="margin-top:40px;color:var(--on-dim)">Track · Analytics, Data &amp; Media</div></div></div>`,
   icon: () => `<div class="art" id="icon">${markSVG({ size: 132 })}</div>`,
   board: () => `<div class="art" id="board">
     ${lock(56, '<small>No. 2,461</small>')}
