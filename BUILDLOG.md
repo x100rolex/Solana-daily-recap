@@ -6,6 +6,7 @@ What went in, what was dropped, and why. Newest first.
 ## 14 Dec 2026: the receipt plays the video's music
 
 - The page receipt printed over the Thermal loop while the video had its own soundtrack. It now uses the video's two tracks: the calm dark-trap beat loops while the receipt prints; when REAL VOLUME prints, the beat stops, one beat of silence, and Drift Phonk comes in on its drop, as in the video. If printing goes on after the phonk ends, the beat comes back; if the receipt finishes during the phonk, the phonk plays out. Pause and the speaker button stop it.
+- Then trimmed to the music alone: the printer clicks, stamps, tear and chime played on top of the tracks and muddied them. The calm beat now loops over five full bars (the whole song had quiet bars in it), and the phonk comes in one beat after the receipt finishes.
 - `js/sound.js` gets one `music()` player for any track; the Thermal `bed()` loop stays for `?score=thermal`.
 
 ## 14 Dec 2026: phones first

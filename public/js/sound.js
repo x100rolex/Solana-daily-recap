@@ -72,3 +72,24 @@ export function music(name, { at, offset = 0, gain = 0.4, fadeIn = 0.8, loop = f
 
 // The Thermal loop (bed.mp3), used by the "thermal" video score: loops seamlessly from `offset` seconds in.
 export const bed = ({ offset = 0, ...o } = {}) => music('bed', { ...o, loop: true, loopStart: LOOP.start, loopEnd: LOOP.start + LOOP.len, offset: LOOP.start + (offset % LOOP.len) });
+
+// A produced track (track-calm / track-hype): loops between two bar lines, or plays once from an
+// offset for `dur` seconds with a fade-out. Returns a handle that stops it.
+export function track(name, { offset = 0, loop = null, gain = 0.5, fadeIn = 0.02, delay = 0, dur, fadeOut = 1.2 } = {}) {
+  if (!buffers || !buffers[name]) return { stop() {} };
+  const c = context(), s = c.createBufferSource(), g = c.createGain(), t = c.currentTime + delay;
+  s.buffer = buffers[name];
+  if (loop) { s.loop = true; s.loopStart = loop[0]; s.loopEnd = loop[1]; }
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + fadeIn);
+  if (dur) { g.gain.setValueAtTime(gain, t + dur - fadeOut); g.gain.linearRampToValueAtTime(0, t + dur); }
+  s.connect(g).connect(c.destination); s.start(t, offset);
+  if (dur) s.stop(t + dur + 0.05);
+  let stopped = false;
+  return {
+    stop(fade = 0.03) {
+      if (stopped) return; stopped = true;
+      const n = c.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(0, n + fade);
+      try { s.stop(n + fade + 0.05); } catch (_) {}
+    },
+  };
+}

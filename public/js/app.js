@@ -6,7 +6,7 @@ import { moodFor, dayNo } from './mood.js';
 import { loadBag, sampleBag, isAddress } from './wallet.js';
 import { PagePrinter } from './printer.js';
 import { BRAND, issue, markSVG } from './brand.js';
-import { ready, isReady, play, printSound, music, context } from './sound.js';
+import { ready, isReady, play, track } from './sound.js';
 import { MUSIC } from './score.js';
 import { createSpring, SPRINGS } from './motion.js';
 const SCORE = new URLSearchParams(location.search).get('score'); // ?score=heist|thermal|foley|none to try another soundtrack
@@ -323,25 +323,14 @@ function showSound() {
   const on = soundOn && isReady(); // locked until the first click: show it as off until then
   for (const id of ['psound', 'vsound']) { $(id).innerHTML = SPEAKER(on); $(id).classList.toggle('off', !on); $(id).setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); }
 }
-// The receipt prints over the video's music: the calm dark-trap beat loops while it prints; when REAL
-// VOLUME prints, the beat stops, one beat of silence, and the phonk comes in on its drop. If printing
-// goes on after the phonk ends, the calm beat comes back.
-const CALM_GAIN = 0.3, HYPE_GAIN = 0.36, CALM_LOOP = MUSIC.downs.length * 4 * MUSIC.beat; // 24 bars
-const calm = (fadeIn = 0.8) => Object.assign(music('track-calm', { gain: CALM_GAIN, fadeIn, loop: true, loopEnd: CALM_LOOP }), { kind: 'calm' });
-function hype() {
-  if (!pageMusic || pageMusic.kind !== 'calm') return;
-  const t = context().currentTime;
-  pageMusic.stop(t, 0.06);
-  const h = music('track-hype', { at: t + MUSIC.beat, offset: MUSIC.hypeDrop, gain: HYPE_GAIN, fadeIn: 0.004,
-    onEnd: () => { if (pageMusic !== h) return; pageMusic = null; pageMusicFor({ printing: printer.printing, paused: printer.paused }); } });
-  pageMusic = Object.assign(h, { kind: 'hype' });
-}
+// The receipt plays the video's music and nothing else: the calm dark-trap beat loops (five full
+// bars, no quiet ones) while it prints; when it's done the music stops on the spot, one beat of
+// silence, then the phonk comes in on its drop. No printer, stamp, tear or chime sounds.
+const CALM_LOOP = [MUSIC.downs[10], MUSIC.downs[15]];
 function pageMusicFor(st) {
-  const on = soundOn && isReady(), want = on && st.printing && !st.paused;
-  if (want && !pageMusic) pageMusic = calm();
-  // the phonk plays out when the receipt finishes during it; pause or sound off still stop it
-  const keep = pageMusic && pageMusic.kind === 'hype' && on && !st.printing;
-  if (!want && pageMusic && !keep) { pageMusic.stop(undefined, st.printing ? 0.3 : 1.2); pageMusic = null; }
+  const want = soundOn && isReady() && st.printing && !st.paused;
+  if (want && !pageMusic) pageMusic = track(MUSIC.calm, { offset: CALM_LOOP[0], loop: CALM_LOOP, gain: 0.45, fadeIn: 0.25 });
+  if (!want && pageMusic) { pageMusic.stop(st.printing ? 0.3 : 0.03); pageMusic = null; }
 }
 async function setSound(on) {
   soundOn = on; store.set('sdr-sound', on ? 'on' : 'off'); showSound();
@@ -355,16 +344,10 @@ addEventListener('pointerdown', () => { if (soundOn) ready().then(() => { showSo
 
 const printer = new PagePrinter({
   scroller: $('paper'),
-  onPrint: (el, rate) => {
-    if (!soundOn || !isReady()) return;
-    const now = performance.now();
-    if (now - lastPrint > 55) { printSound({ gain: 0.22 }); lastPrint = now; }
-    if (el.matches('.item.void, .item.flag')) setTimeout(() => play('stamp', { gain: 0.55 }), Math.max(70, 280 / rate) * 1.2);
-    if (el.matches('.real') || el.querySelector('.real')) hype();
-  },
+  onPrint: () => {}, // no printer or stamp sounds: the music carries it
   onState: st => {
     pageMusicFor(st);
-    if (wasPrinting && !st.printing && soundOn && isReady()) { play('tear', { gain: 0.45 }); setTimeout(() => play('chime', { gain: 0.4 }), 260); }
+    if (wasPrinting && !st.printing && soundOn && isReady()) track(MUSIC.hype, { offset: MUSIC.hypeDrop - 0.004, delay: MUSIC.beat, gain: 0.5, fadeIn: 0.004, dur: 7, fadeOut: 1.5 });
     wasPrinting = st.printing;
     $('pled').className = 'led' + (st.printing && !st.paused ? ' on' : '');
     $('pstat').textContent = st.printing ? (st.paused ? `Paused · ${Math.round(st.progress * 100)}%` : `Printing · ${Math.round(st.progress * 100)}%`) : 'Printed';
