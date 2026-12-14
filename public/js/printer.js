@@ -16,8 +16,8 @@ function cost(el) {
 }
 
 export class PagePrinter {
-  constructor({ scroller, onState = () => {} }) {
-    this.scroller = scroller; this.onState = onState;
+  constructor({ scroller, onState = () => {}, onPrint = () => {} }) {
+    this.scroller = scroller; this.onState = onState; this.onPrint = onPrint;
     this.rate = 1; this.paused = false; this.job = null; this.last = null;
     const stopFollow = () => { if (this.job) this.job.follow = false; };
     scroller.addEventListener('wheel', stopFollow, { passive: true });
@@ -65,6 +65,7 @@ export class PagePrinter {
     el.style.setProperty('--feed', `${Math.round(Math.max(70, 280 / this.rate))}ms`);
     el.classList.add('printing');
     el.addEventListener('animationend', () => el.classList.remove('printing'), { once: true });
+    this.onPrint(el, this.rate);
     if (this.job.follow) this.follow(el);
   }
 

@@ -4,6 +4,7 @@
 import { fmtUsd, fmtPct, fmtAge } from './recap.js';
 import { moodFor, dayNo } from './mood.js';
 import { BRAND, issue, drawMark } from './brand.js';
+import { context, ready, isReady, play, printSound, bed } from './sound.js';
 
 export const W = 1080, H = 1920;
 const MONO = '"IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace';
@@ -141,48 +142,20 @@ function buildBlocks(r, handle) {
 }
 
 // --- soundtrack --------------------------------------------------------------
-function soundtrack(ac, out, plan, dur) {
-  const t0 = ac.currentTime + 0.06;
+// Original audio (tools/sound.py): the "Thermal" loop, a printer feed per line, stamps, the tear
+// and a closing sting. Scheduled sample-accurately for the recording.
+function soundtrack(out, plan, dur, outroAt) {
+  const ac = context(), t0 = ac.currentTime + 0.1;
   const master = ac.createGain(); master.connect(out);
-  master.gain.setValueAtTime(0, t0); master.gain.linearRampToValueAtTime(0.9, t0 + 0.8);
-  master.gain.setValueAtTime(0.9, t0 + dur - 1.6); master.gain.linearRampToValueAtTime(0, t0 + dur);
-  const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const nd = noise.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  const burst = (t, d, f0, gain, q = 1.2) => {
-    const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = noise; bp.type = 'bandpass'; bp.frequency.value = f0; bp.Q.value = q;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.setValueAtTime(gain, t + Math.max(0.02, d - 0.03)); g.gain.linearRampToValueAtTime(0.0001, t + d);
-    s.connect(bp).connect(g).connect(master); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.02);
-  };
-  // music bed: soft kick, hats and a pad, 96 bpm
-  const beat = 60 / 96, bed = ac.createGain(); bed.gain.value = 0.42; bed.connect(master);
-  const chords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66], [164.81, 207.65, 246.94]];
-  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.connect(bed);
-  for (let b = 0; b * beat < dur; b++) {
-    const t = t0 + b * beat;
-    const k = ac.createOscillator(), kg = ac.createGain();
-    k.frequency.setValueAtTime(120, t); k.frequency.exponentialRampToValueAtTime(45, t + 0.16);
-    kg.gain.setValueAtTime(b % 2 ? 0.35 : 0.7, t); kg.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
-    k.connect(kg).connect(bed); k.start(t); k.stop(t + 0.27);
-    if (b % 4 === 0) chords[(b / 4) % 4].forEach(fr => [-5, 5].forEach(det => {
-      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = det;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035, t + 0.5); g.gain.linearRampToValueAtTime(0.0001, t + beat * 4);
-      o.connect(g).connect(lp); o.start(t); o.stop(t + beat * 4 + 0.05);
-    }));
-  }
-  // printer and stamps
+  master.gain.setValueAtTime(1, t0); master.gain.setValueAtTime(1, t0 + dur - 0.9); master.gain.linearRampToValueAtTime(0, t0 + dur);
+  bed({ at: t0, gain: 0.5, fadeIn: 1.2, out: master }).stop(t0 + outroAt - 0.4, 1.4);
+  play('outro', { at: t0 + outroAt - 0.15, gain: 0.75, out: master });
   for (const b of plan.blocks) {
     if (b.kind === 'gap') continue;
-    burst(t0 + b.t0, Math.max(0.06, b.feed), 3200, 0.16, 2.5);
-    if (b.stamp) {
-      const t = t0 + b.t1 + 0.05, o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
-      g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-      o.connect(g).connect(master); o.start(t); o.stop(t + 0.22);
-      burst(t, 0.05, 1800, 0.5, 0.8);
-    }
+    printSound({ at: t0 + b.t0, gain: 0.3, out: master });
+    if (b.stamp) play('stamp', { at: t0 + b.t1 + 0.05, gain: 0.75, out: master });
   }
-  burst(t0 + plan.printEnd + 0.1, 0.45, 5000, 0.4, 0.7); // the tear
+  play('tear', { at: t0 + plan.printEnd + 0.1, gain: 0.7, out: master });
   return t0;
 }
 
@@ -329,32 +302,57 @@ export class RecapVideo {
 
   // Playback for the on-page preview: a clock that can run at any speed, pause, seek and skip.
   get resultTime() { return this.tearAt - 0.05; } // the whole receipt printed, just before the tear
-  stop() { this.playing = false; }
+  stop() { this.playing = false; this.stopMusic(0.25); }
+  get outroAt() { return this.tearAt + 1.0; }
   play(onTime = () => {}) {
     if (this.playing) return;
     this.playing = true; this.onTime = onTime;
     if (!this.started || this.t >= this.duration - 0.01) this.t = 0;
     this.started = true;
-    let last = performance.now();
+    let last = performance.now(), prevT = this.t;
+    this.startMusic();
     const tick = now => {
       if (!this.playing) return;
       this.t += ((now - last) / 1000) * this.rate; last = now;
-      if (this.t >= this.duration) { this.t = this.duration; this.playing = false; }
+      if (this.t >= this.duration) { this.t = this.duration; this.playing = false; this.stopMusic(0.4); }
+      this.sfx(prevT, this.t); prevT = this.t;
       this.draw(Math.min(this.t, this.duration - 0.001)); onTime(this.t, this.duration, this.playing);
       if (this.playing) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
-  seek(t) { this.started = true; this.t = clamp(t, 0, this.duration); this.draw(Math.min(this.t, this.duration - 0.001)); this.onTime?.(this.t, this.duration, this.playing); }
+  // Preview sound: the loop at 1x only (other speeds would bend its pitch), effects at any speed.
+  startMusic() {
+    this.stopMusic(0.05);
+    if (!this.sound || !isReady() || this.rate !== 1 || this.t >= this.outroAt) return;
+    this.music = bed({ offset: this.t, gain: 0.45, fadeIn: this.t > 0.2 ? 0.3 : 1.0 });
+  }
+  stopMusic(fade = 0.3) { if (this.music) { this.music.stop(undefined, fade); this.music = null; } }
+  sfx(a, b) {
+    if (!this.sound || !isReady() || b <= a) return;
+    const crossed = x => x > a && x <= b;
+    let n = 0;
+    for (const blk of this.plan.blocks) {
+      if (blk.kind === 'gap') continue;
+      if (crossed(blk.t0) && n++ < 3) printSound({ gain: 0.3 });
+      if (blk.stamp && crossed(blk.t1 + 0.05)) play('stamp', { gain: 0.75 });
+    }
+    if (crossed(this.plan.printEnd + 0.1)) play('tear', { gain: 0.7 });
+    if (crossed(this.outroAt - 0.4)) this.stopMusic(1.4);
+    if (crossed(this.outroAt - 0.15)) play('outro', { gain: 0.75 });
+  }
+  setSound(on) { this.sound = on; if (!on) this.stopMusic(0.2); else if (this.playing) this.startMusic(); }
+  seek(t) { this.stopMusic(0.15); if (this.playing) setTimeout(() => this.playing && this.startMusic(), 0); this.started = true; this.t = clamp(t, 0, this.duration); this.draw(Math.min(this.t, this.duration - 0.001)); this.onTime?.(this.t, this.duration, this.playing); }
   preview(onTime) { this.play(onTime); }
   async record(onProgress = () => {}) {
     this.stop();
     const mime = pickMime();
     if (!mime || !this.canvas.captureStream) throw new Error('This browser cannot record video. Use Chrome or Edge.');
     const stream = this.canvas.captureStream(30);
-    const ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+    await ready().catch(() => {});
+    const ac = context();
     const dest = ac.createMediaStreamDestination();
-    const t0 = soundtrack(ac, dest, this.plan, this.duration);
+    const t0 = soundtrack(dest, this.plan, this.duration, this.outroAt);
     dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 9_000_000, audioBitsPerSecond: 160_000 });
     const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -369,7 +367,7 @@ export class RecapVideo {
       };
       requestAnimationFrame(tick);
     });
-    rec.stop(); await done; stream.getTracks().forEach(tr => tr.stop()); ac.close();
+    rec.stop(); await done; stream.getTracks().forEach(tr => tr.stop()); dest.disconnect();
     return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.startsWith('video/mp4') ? 'mp4' : 'webm', mime };
   }
   cover() { this.draw(this.coverTime()); return new Promise(res => this.canvas.toBlob(res, 'image/png')); }

@@ -2,6 +2,11 @@
 
 What went in, what was dropped, and why. Newest first.
 
+
+## 14 Dec 2026: sound and wallet
+- New sound design, **Thermal**: an original 88 BPM loop (FM e-piano chords, round bass, soft kick, swung shaker, a receipt-tick and a kalimba motif) and real printer, stamp, tear and chime effects, synthesised by `tools/sound.py`. It replaces the Web Audio beeps in the page, the video preview and the exported MP4. Speaker buttons on the printer and the video turn it on or off; the choice is remembered.
+- **Connect wallet** is now the first thing on the customer copy, in the header ("Your wallet's receipt") and under the market mood. It finds Phantom, Solflare or Backpack, lets you pick when there are several, and on a phone opens the page inside Phantom or Solflare. Pasting an address and the sample bag stay.
+
 ## 11 Dec 2026 (later): live
 
 **Added**

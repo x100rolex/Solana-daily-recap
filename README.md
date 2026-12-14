@@ -48,7 +48,7 @@ CoinGecko data is the whole product: eight endpoints, about ten calls per refres
 
 The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, unique buyers and sellers, and pool creation times on the Solana network, read through CoinGecko's on-chain API. The two main insights, hollow volume and launch survival, only exist because that data is on chain.
 
-**Wallet mode** reads a Solana wallet directly: paste any address or connect Phantom (read-only, nothing to sign). The app calls Solana JSON-RPC `getBalance` and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs, merges balances by mint, and prices them with CoinGecko's on-chain API. The calls go through `functions/api/rpc.js`, which forwards only those two read-only methods to `SOLANA_RPC_URL` (any Solana RPC, for example a free Helius endpoint). Without one, the page reads the same balances from Jupiter's public balances API, because the public mainnet RPC refuses cloud and browser traffic. The slip says which source it used.
+**Wallet mode** reads a Solana wallet directly: press **Connect wallet** (Phantom, Solflare or Backpack; on a phone it opens the page inside the wallet app), paste any address, or print a sample bag (read-only, nothing to sign). The app calls Solana JSON-RPC `getBalance` and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs, merges balances by mint, and prices them with CoinGecko's on-chain API. The calls go through `functions/api/rpc.js`, which forwards only those two read-only methods to `SOLANA_RPC_URL` (any Solana RPC, for example a free Helius endpoint). Without one, the page reads the same balances from Jupiter's public balances API, because the public mainnet RPC refuses cloud and browser traffic. The slip says which source it used.
 
 ## The receipt
 
@@ -62,7 +62,7 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 
 - 1080×1920, about 40 seconds: a hook line, then a thermal printer prints the day's receipt line by line, stamps VOID on hollow volume and tears the receipt off.
 - Recorded in the browser with `MediaRecorder`: MP4 (H.264 + AAC) in Chrome and Edge, WebM elsewhere. No server, no upload, no extra libraries.
-- The soundtrack (printer, stamps, tear and a soft beat) is generated with the Web Audio API, so there is nothing to license.
+- Original sound design, **Thermal**: a warm 88 BPM e-piano loop in D major with a receipt-tick rhythm, plus print, stamp, tear and chime effects. All of it is synthesised by `tools/sound.py` (numpy/scipy → MP3), so there is nothing to license. It plays while the receipt prints, in the video preview and in the exported MP4; one speaker button turns it off.
 - Your X handle goes on the outro and in the last post of the thread.
 - The preview has a timeline you can scrub, a speed slider and **Skip to result**. Recording always runs at 1×.
 
@@ -108,6 +108,7 @@ public/
   js/api.js       data layer (live via /api/cg, or the demo snapshot)
   js/recap.js     analysis: hollow volume, launch survival, movers, formatting
   js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
+  js/sound.js     sound engine: loads public/audio, seamless music loop, effects
   js/brand.js     name, tagline, colours and the mark (SVG and canvas)
   js/mood.js      market mood palette and the mainnet day count
   js/printer.js   prints the receipt on the page: speed, pause, skip
@@ -117,6 +118,7 @@ public/
   fixtures/       real CoinGecko snapshot for demo mode
 functions/api/cg/[[path]].js   Cloudflare Pages Function: key, allowlist, cache
 functions/api/rpc.js           read-only Solana RPC proxy for wallet mode
+tools/sound.py                 generates public/audio/*.mp3 (the Thermal sound design)
 worker.js, wrangler.jsonc      Workers entry: static assets, the two API handlers, absolute share-image URLs
 public/brand/                  mark, favicon, app icon, share image
 tools/                         brand artboards and the script that renders them

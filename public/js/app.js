@@ -6,6 +6,7 @@ import { moodFor, dayNo } from './mood.js';
 import { loadBag, sampleBag, isAddress } from './wallet.js';
 import { PagePrinter } from './printer.js';
 import { BRAND, issue, markSVG } from './brand.js';
+import { ready, isReady, play, printSound, bed } from './sound.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -185,14 +186,52 @@ async function printBag(owner) {
   } finally { btn.disabled = false; btn.textContent = 'Print'; }
 }
 
-const phantom = () => window.phantom?.solana || (window.solana?.isPhantom ? window.solana : null);
+// --- connect a wallet -----------------------------------------------------------
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const wallets = () => [
+  ['Phantom', window.phantom?.solana],
+  ['Solflare', window.solflare?.isSolflare ? window.solflare : null],
+  ['Backpack', window.backpack?.isBackpack ? window.backpack : null],
+  ['Wallet', !window.phantom?.solana && !window.solflare && window.solana ? window.solana : null],
+].filter(([, p]) => p);
+function revealSlip() {
+  if (printer.printing) printer.skip({ scroll: false });
+  $('slip').classList.remove('waiting');
+  $('slip').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('slip').classList.remove('flash'); void $('slip').offsetWidth; $('slip').classList.add('flash');
+}
+async function connectWith(name, p) {
+  $('connect').disabled = true; $('connect').lastChild.textContent = `Connecting ${name}…`;
+  try {
+    const r = await p.connect();
+    const pk = String(r?.publicKey || p.publicKey || '');
+    if (!isAddress(pk)) throw new Error('no address');
+    $('wallet').value = pk; $('walletPick').hidden = true;
+    await printBag(pk);
+  } catch (_) { $('bagOut').innerHTML = `<p class="bag-err">${esc(name)} did not connect. You can paste the address instead.</p>`; }
+  finally { $('connect').disabled = false; $('connect').lastChild.textContent = 'Connect wallet'; }
+}
+function connectWallet() {
+  revealSlip();
+  const list = wallets(), pick = $('walletPick');
+  if (list.length === 1) return connectWith(...list[0]);
+  if (list.length > 1) {
+    pick.innerHTML = list.map(([n], i) => `<button type="button" data-i="${i}">${esc(n)}</button>`).join('');
+    pick.querySelectorAll('button').forEach(b => (b.onclick = () => connectWith(...list[+b.dataset.i])));
+    pick.hidden = false; return;
+  }
+  const here = encodeURIComponent(location.href), ref = encodeURIComponent(location.origin);
+  pick.innerHTML = MOBILE
+    ? `<a href="https://phantom.app/ul/browse/${here}?ref=${ref}">Open in Phantom</a><a href="https://solflare.com/ul/v1/browse/${here}?ref=${ref}">Open in Solflare</a><p>Opens this page inside your wallet app, then tap Connect wallet again.</p>`
+    : `<p>No Solana wallet extension found in this browser. Paste your address below, or install Phantom, Solflare or Backpack and reload.</p>`;
+  pick.hidden = false;
+  if (!MOBILE) $('wallet').focus();
+}
+$('connect').onclick = connectWallet;
+$('walletChip').onclick = connectWallet;
+$('moodCta').onclick = connectWallet;
 $('bagForm').onsubmit = e => { e.preventDefault(); printBag($('wallet').value.trim()); };
 $('wallet').value = store.get('sdr-wallet', '');
-if (phantom()) $('phantom').hidden = false;
-$('phantom').onclick = async () => {
-  try { const { publicKey } = await phantom().connect(); $('wallet').value = publicKey.toString(); printBag($('wallet').value); }
-  catch (_) { $('bagOut').innerHTML = '<p class="bag-err">Phantom did not connect.</p>'; }
-};
 $('sample').onclick = () => recap && renderBag(sampleBag(recap));
 
 // --- thread -----------------------------------------------------------------
@@ -217,7 +256,7 @@ function renderAll() {
   $('paper').scrollTop = 0;
   printer.print($('receipt'), { done: () => $('slip').classList.remove('waiting') });
   $('dayno').textContent = issue(dayNo(recap.date));
-  if (!video) { video = new RecapVideo($('canvas'), recap, handle()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
+  if (!video) { video = new RecapVideo($('canvas'), recap, handle()); video.setSound(soundOn && isReady()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
   $('vdur').textContent = `${Math.round(video.duration)} s · 1080×1920`;
   $('scrub').max = video.duration.toFixed(2); showTime(video.t, video.duration);
   window.__video = video;
@@ -257,9 +296,42 @@ const ICON = {
   again: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 const speedLabel = v => `${Number(v).toFixed(v % 1 ? 2 : 0).replace(/0$/, '')}×`;
+// --- sound ------------------------------------------------------------------------
+let soundOn = store.get('sdr-sound', 'on') === 'on', pageMusic = null, lastPrint = 0, wasPrinting = false;
+const SPEAKER = on => on
+  ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z" fill="currentColor"/><path d="M10.6 5.2a3.6 3.6 0 0 1 0 5.6M12.3 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z" fill="currentColor"/><path d="M10.5 6l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function showSound() {
+  const on = soundOn && isReady(); // locked until the first click: show it as off until then
+  for (const id of ['psound', 'vsound']) { $(id).innerHTML = SPEAKER(on); $(id).classList.toggle('off', !on); $(id).setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); }
+}
+function pageMusicFor(st) {
+  const want = soundOn && isReady() && st.printing && !st.paused;
+  if (want && !pageMusic) pageMusic = bed({ gain: 0.32, fadeIn: 0.8 });
+  if (!want && pageMusic) { pageMusic.stop(undefined, st.printing ? 0.3 : 1.2); pageMusic = null; }
+}
+async function setSound(on) {
+  soundOn = on; store.set('sdr-sound', on ? 'on' : 'off'); showSound();
+  if (on) { try { await ready(); } catch (_) {} play('tick', { gain: 0.5 }); showSound(); }
+  video?.setSound(on && isReady());
+  pageMusicFor({ printing: printer.printing, paused: printer.paused });
+}
+for (const id of ['psound', 'vsound']) $(id).onclick = () => setSound(!(soundOn && isReady()));
+// browsers only start audio after a gesture: the first click anywhere unlocks it
+addEventListener('pointerdown', () => { if (soundOn) ready().then(() => { showSound(); video?.setSound(true); pageMusicFor({ printing: printer.printing, paused: printer.paused }); }).catch(() => {}); }, { once: true, capture: true });
+
 const printer = new PagePrinter({
   scroller: $('paper'),
+  onPrint: (el, rate) => {
+    if (!soundOn || !isReady()) return;
+    const now = performance.now();
+    if (now - lastPrint > 55) { printSound({ gain: 0.22 }); lastPrint = now; }
+    if (el.matches('.item.void, .item.flag')) setTimeout(() => play('stamp', { gain: 0.55 }), Math.max(70, 280 / rate) * 1.2);
+  },
   onState: st => {
+    pageMusicFor(st);
+    if (wasPrinting && !st.printing && soundOn && isReady()) { play('tear', { gain: 0.45 }); setTimeout(() => play('chime', { gain: 0.4 }), 260); }
+    wasPrinting = st.printing;
     $('pled').className = 'led' + (st.printing && !st.paused ? ' on' : '');
     $('pstat').textContent = st.printing ? (st.paused ? `Paused · ${Math.round(st.progress * 100)}%` : `Printing · ${Math.round(st.progress * 100)}%`) : 'Printed';
     $('ppause').innerHTML = st.printing ? (st.paused ? ICON.play : ICON.pause) : ICON.again;
@@ -268,6 +340,7 @@ const printer = new PagePrinter({
     $('pbar').style.transform = `scaleX(${st.progress})`;
   },
 });
+showSound();
 $('ppause').onclick = () => printer.toggle();
 $('pskip').onclick = () => printer.skip();
 $('pspeed').value = store.get('sdr-pspeed', '1');
@@ -290,7 +363,7 @@ $('play').onclick = () => {
 $('scrub').oninput = () => { if (!video) return; video.seek(+$('scrub').value); showTime(video.t, video.duration); };
 $('vskip').onclick = () => { if (!video) return; video.stop(); video.seek(video.resultTime); showTime(video.t, video.duration); setPlayIcon(); };
 $('vspeed').value = store.get('sdr-vspeed', '1');
-const setVSpeed = () => { if (video) video.rate = +$('vspeed').value; $('vspeedv').textContent = speedLabel($('vspeed').value); store.set('sdr-vspeed', $('vspeed').value); };
+const setVSpeed = () => { if (video) { video.rate = +$('vspeed').value; if (video.playing) video.startMusic(); } $('vspeedv').textContent = speedLabel($('vspeed').value); store.set('sdr-vspeed', $('vspeed').value); };
 $('vspeed').oninput = setVSpeed;
 
 $('record').onclick = async () => {
