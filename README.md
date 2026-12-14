@@ -60,11 +60,12 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 
 ## The video
 
-- 1080×1920, about 40 seconds: a hook line, then a thermal printer prints the day's receipt line by line, stamps VOID on hollow volume and tears the receipt off.
-- Recorded in the browser with `MediaRecorder`: MP4 (H.264 + AAC) in Chrome and Edge, WebM elsewhere. No server, no upload, no extra libraries.
-- Original sound design, **Thermal**: a warm 88 BPM e-piano loop in D major with a receipt-tick rhythm, plus print, stamp, tear and chime effects. All of it is synthesised by `tools/sound.py` (numpy/scipy → MP3), so there is nothing to license. It plays while the receipt prints, in the video preview and in the exported MP4; one speaker button turns it off.
+- 1080×1920, about 20 seconds, cut for retention: the hook is on screen from frame 0 ("6 of the 8 biggest Solana pools are hollow", stamped VOID), then the open question *how much of $X was real?* stays pinned at the top with the answer scrambling and a countdown to it while the receipt prints, faster and faster. Half a second of silence, then the real volume lands full screen. The outro is the call to action: print your own wallet's receipt, on the site.
+- Every frame is a pure function of time (`draw(t)`), with spring motion (`js/motion.js`). So the MP4 is **rendered frame by frame**, not recorded: WebCodecs H.264 + AAC at a constant 30 fps, muxed by [mediabunny](https://mediabunny.dev) (MPL-2.0, vendored in `public/js/vendor/`, loaded only on export). Faster than real time, works with the tab in the background, no dropped or frozen frames. Browsers with no AAC encoder (Firefox, Linux) get a WASM one on demand. Browsers with no H.264 encoder fall back to the old real-time recorder.
+- **Soundtrack, "Countdown"** (`js/score.js`): written against the video's own timeline, so it always lands on the result: a heartbeat and a clock that speed up with the printer, a rising drone and riser, silence, then the hit. Normalised to about −14 LUFS with peaks under −1 dBFS. Other scores to compare: `?score=heist`, `thermal`, `foley` or `none`.
+- `video.html` shows the video alone and exposes `window.d3Motion = { duration, fps, width, height, renderAt(t, canvas) }` for frame-exact export on [d3motion.pro](https://d3motion.pro/web) at 60 or 120 fps (`?demo=1`, `?handle=@you`, `?fps=120`).
 - Your X handle goes on the outro and in the last post of the thread.
-- The preview has a timeline you can scrub, a speed slider and **Skip to result**. Recording always runs at 1×.
+- The preview has a timeline you can scrub, a speed slider and **Skip to result**.
 
 ## Run it
 
@@ -107,7 +108,10 @@ public/
   index.html, styles.css, fonts/ (IBM Plex Mono and Sans, Newsreader; OFL)
   js/api.js       data layer (live via /api/cg, or the demo snapshot)
   js/recap.js     analysis: hollow volume, launch survival, movers, formatting
-  js/video.js     the printer video: layout, timing, soundtrack, MediaRecorder export
+  js/video.js     the printer video: layout, timing, frame-by-frame MP4 export, d3Motion hook
+  js/score.js     the video's soundtrack, rendered offline against its timeline
+  js/motion.js    springs (time-driven for the video, interactive for the page)
+  js/vendor/      mediabunny MP4 muxer and its AAC encoder (MPL-2.0), loaded on export only
   js/sound.js     sound engine: loads public/audio, seamless music loop, effects
   js/brand.js     name, tagline, colours and the mark (SVG and canvas)
   js/mood.js      market mood palette and the mainnet day count
@@ -125,7 +129,7 @@ tools/                         brand artboards and the script that renders them
 BUILDLOG.md                    what was added and dropped, and why
 ```
 
-Plain ES modules, no build step, no runtime dependencies.
+Plain ES modules, no build step. The only runtime dependency is mediabunny, vendored and loaded when you export a video.
 
 ## Built during the hackathon
 

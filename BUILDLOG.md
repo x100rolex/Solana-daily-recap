@@ -3,6 +3,38 @@
 What went in, what was dropped, and why. Newest first.
 
 
+## 14 Dec 2026 (later): the video, rebuilt for retention
+
+**Fixed**
+
+- Exported MP4s froze around 10 s while the sound kept playing. The video was recorded in real time with `MediaRecorder`: frames come from `requestAnimationFrame`, which stops or stutters when the tab loses focus or the main thread is busy, while the audio clock keeps going. The export is now rendered frame by frame (`draw(i / 30)`) and encoded with WebCodecs, H.264 + AAC, through mediabunny. Checked: 614 frames at constant 30 fps, video and audio durations equal (20.47 s / 20.48 s), the whole file decodes, ffmpeg `freezedetect` finds no frozen stretch. Renders in about 16 s.
+- The video preview on desktop cropped the bottom of the frame (the printer). It now letterboxes the whole 9:16 frame.
+
+**Changed: the video, for watch time and clicks, not looks**
+
+- 41 s → 20 s. The hook is composed on frame 0 (no fade from black), so a muted autoplay or a thumbnail already reads. The receipt header prints under the hook, so there is no empty screen at 3 s.
+- Open loop: the question and a scrambling answer with a countdown stay pinned while the receipt prints. The printer speeds up from ×1 to ×2.1, and the video edit puts the totals at the bottom (volume check and VOID stamps last), so it builds toward the answer.
+- The result: half a second of dark and silence, then the real volume full screen with a real/void bar. Slow push-ins during holds: nothing sits still for more than half a second.
+- Outro: a call to action card (print your wallet's receipt, the site address), the next issue number and the handle. It overlaps the tear, so no empty frame.
+- Springs (`js/motion.js`, from rest, deterministic) for the stamps, the hook, the counter, the reveal and the outro.
+
+**Sound tests.** Five scores rendered against the same 20 s timeline, normalised to −14 LUFS, then measured: loudness build before the result, brightness, events per second, depth of the silence before the result, and the hit against the build.
+
+| Score | Build (dB/s) | Events/s, 1st → 2nd half | Silence before the result | Hit vs build |
+| --- | --- | --- | --- | --- |
+| none | – | – | – | – |
+| foley (printer + stamps) | +0.54 | 3.0 → 5.2 | full | +9.0 dB |
+| thermal (old loop) | +0.20 | 1.8 → 3.9 | none (0.5 dB) | +5.5 dB |
+| **countdown** | +0.45 | 3.9 → 6.8 | full (60 dB) | +5.7 dB |
+| heist (minor arpeggio) | +0.41 | 5.4 → 7.1 | partial (37 dB) | +6.2 dB |
+
+Picked **countdown**: it speeds up the most, its silence before the result is clean, and a heartbeat with a clock says "wait for it", which matches the countdown on screen. Thermal is flat (it never builds) and foley alone is thin. Without sound, the story still reads from the frames: hook, counter, result, call to action.
+
+**Added (page)**
+
+- Spring easing in CSS (`--ease-settle`, `--ease-pop`, sampled from `motion.js` into `linear()`): buttons give under the finger, VOID stamps land and settle.
+- The Video / X thread pill slides between tabs on two springs (leading edge fast, trailing edge slow), and the room's light follows the pointer on a no-overshoot spring.
+
 ## 14 Dec 2026: sound and wallet
 - New sound design, **Thermal**: an original 88 BPM loop (FM e-piano chords, round bass, soft kick, swung shaker, a receipt-tick and a kalimba motif) and real printer, stamp, tear and chime effects, synthesised by `tools/sound.py`. It replaces the Web Audio beeps in the page, the video preview and the exported MP4. Speaker buttons on the printer and the video turn it on or off; the choice is remembered.
 - **Connect wallet** is now the first thing on the customer copy, in the header ("Your wallet's receipt") and under the market mood. It finds Phantom, Solflare or Backpack, lets you pick when there are several, and on a phone opens the page inside Phantom or Solflare. Pasting an address and the sample bag stay.
@@ -119,3 +151,4 @@ What went in, what was dropped, and why. Newest first.
 
 - Wallet mode: connect a Solana wallet and add a "your bag today" scene, priced with CoinGecko's on-chain token price endpoint.
 - Live run against the Analyst key, then the demo video.
+
