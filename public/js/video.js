@@ -12,7 +12,7 @@ import { fmtUsd, fmtPct } from './recap.js';
 import { moodFor, dayNo } from './mood.js';
 import { BRAND, issue, drawMark, siteLabel } from './brand.js';
 import { context, ready, isReady, play, printSound } from './sound.js';
-import { renderScore, DEFAULT_SCORE } from './score.js';
+import { renderScore, DEFAULT_SCORE, MUSIC } from './score.js';
 import { spring, soft, easeIn, seg, clamp, lerp, hash, SPRINGS } from './motion.js';
 
 export const W = 1080, H = 1920, FPS = 30;
@@ -23,6 +23,7 @@ const PX0 = 76, PX1 = 1004, IN0 = 126, IN1 = 954;    // paper and text column
 const SLOT = 1580;                                    // paper comes out of the printer here
 const HOOK = 3.0, LINE_FEED = 0.36;                   // hook length; seconds per normal line at the start
 const REVEAL_HOLD = 3.1, OUTRO = 5.0;
+export const BPM = MUSIC.bpm; const STEP = 60 / BPM / 4;   // the music's tempo; the print is scheduled on its 16ths
 
 const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 const f = (ctx, size, weight = 500, fam = MONO) => { ctx.font = `${weight} ${size}px ${fam}`; };
@@ -133,15 +134,25 @@ function buildPlan(r, handle) {
   const n = B.length, printStart = 0.35; // the header already prints under the hook: no empty screen at 3 s
   let t = printStart, y = 0;
   B.forEach((b, i) => { const sp = lerp(1, 2.1, Math.pow(i / (n - 1), 1.35)); b.feed /= sp; b.y = y; b.t0 = t; b.t1 = t + b.feed; t = b.t1 + b.hold; y += b.h; });
-  const realBlock = B.find(b => b.real);
-  const revealAt = realBlock.t1 + 0.5, tearAt = revealAt + REVEAL_HOLD, outroAt = tearAt + 0.22; // outro overlaps the tear: no empty frame
+  // stretch or squeeze the print by a few % so the last line ends just before a bar line of the
+  // music: the music stops on that bar line, one beat of silence, then the result
+  const bar = STEP * 16, rb0 = B.find(b => b.real), kBars = Math.max(2, Math.round((rb0.t1 + 0.15) / bar));
+  const sc = (kBars * bar - 0.15 - printStart) / (rb0.t1 - printStart);
+  B.forEach(b => { b.t0 = printStart + (b.t0 - printStart) * sc; b.feed *= sc; });
+  // lock every line to the music's 16th-note grid
+  let k0 = -1;
+  B.forEach(b => { let k = Math.round(b.t0 / STEP); if (k <= k0) k = k0 + 1; k0 = k; b.t0 = k * STEP; });
+  B.forEach((b, i) => { const nx = B[i + 1]; b.t1 = b.t0 + Math.min(b.feed, nx ? nx.t0 - b.t0 : b.feed); b.feed = b.t1 - b.t0; });
+  const realBlock = B.find(b => b.real), beat = STEP * 4;
+  const revealAt = kBars * bar + beat;                                  // the music stops on the bar line; the result lands one beat later
+  const tearAt = revealAt + REVEAL_HOLD, outroAt = tearAt + 0.22;      // outro overlaps the tear: no empty frame
   realBlock.draw = (ctx, yy, tt) => {
     const shownV = tt >= revealAt ? fmtUsd(real) : '$ ? ? ?';
     rowDraw('REAL VOLUME', shownV, { size: 48, weight: 700 })(ctx, yy);
   };
   return {
-    blocks: B, length: y, printStart, hookEnd: HOOK, hookStamp: v.count ? 0.55 : null,
-    dropAt: revealAt - 0.45, revealAt, tearAt, outroAt, duration: outroAt + OUTRO, locks: [],
+    blocks: B, length: y, printStart, hookEnd: HOOK, hookStamp: v.count ? 4 * STEP : null, bpm: BPM,
+    dropAt: revealAt - beat /* one beat of silence before the result */, revealAt, tearAt, outroAt, duration: outroAt + OUTRO, locks: [],
     gross: v.topVolumeSum, hollow: v.hollowVolume, real, count: v.count, total: v.total,
   };
 }
@@ -423,7 +434,6 @@ export class RecapVideo {
     let n = 0;
     for (const blk of p.blocks) {
       if (blk.kind === 'gap') continue;
-      if (crossed(blk.t0) && n++ < 3) printSound({ gain: 0.3 });
       if (blk.stamp && crossed(blk.t1 + 0.05)) play('stamp', { gain: 0.75 });
     }
     if (crossed(p.revealAt)) play('stamp', { gain: 0.9 });

@@ -62,7 +62,7 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 
 - 1080×1920, about 20 seconds, cut for retention: the hook is on screen from frame 0 ("6 of the 8 biggest Solana pools are hollow", stamped VOID), then the open question *how much of $X was real?* stays pinned at the top with the answer scrambling and a countdown to it while the receipt prints, faster and faster. Half a second of silence, then the real volume lands full screen. The outro is the call to action: print your own wallet's receipt, on the site.
 - Every frame is a pure function of time (`draw(t)`), with spring motion (`js/motion.js`). So the MP4 is **rendered frame by frame**, not recorded: WebCodecs H.264 + AAC at a constant 30 fps, muxed by [mediabunny](https://mediabunny.dev) (MPL-2.0, vendored in `public/js/vendor/`, loaded only on export). Faster than real time, works with the tab in the background, no dropped or frozen frames. Browsers with no AAC encoder (Firefox, Linux) get a WASM one on demand. Browsers with no H.264 encoder fall back to the old real-time recorder.
-- **Soundtrack, "Countdown"** (`js/score.js`): written against the video's own timeline, so it always lands on the result: a heartbeat and a clock that speed up with the printer, a rising drone and riser, silence, then the hit. Normalised to about −14 LUFS with peaks under −1 dBFS. Other scores to compare: `?score=heist`, `thermal`, `foley` or `none`.
+- **Soundtrack: a beat switch.** The receipt prints over a calm dark-trap beat (*Dark Trap Beat Atmosphere* by echoes_of_lumen). The print is scheduled on that track's tempo (89 BPM) and squeezed or stretched by a few percent so the music stops exactly on a bar line, picked where the song itself takes a breath. One beat of silence, then *Drift Phonk* by Sub_Clair comes in on its drop when the result appears. Both from Pixabay (Pixabay Content License: free for commercial use, credit not required). About −13.5 LUFS. The synthesised scores are still there to compare: `?score=night`, `terminal`, `paper`, `felt`, `air`, `countdown`, `heist`, `thermal`, `foley` or `none`.
 - `video.html` shows the video alone and exposes `window.d3Motion = { duration, fps, width, height, renderAt(t, canvas) }` for frame-exact export on [d3motion.pro](https://d3motion.pro/web) at 60 or 120 fps (`?demo=1`, `?handle=@you`, `?fps=120`).
 - Your X handle goes on the outro and in the last post of the thread.
 - The preview has a timeline you can scrub, a speed slider and **Skip to result**.
@@ -142,6 +142,8 @@ One mark, one tagline, one set of colours and type across the page, the receipt,
 ## Attribution
 
 Data provided by [CoinGecko](https://www.coingecko.com/en/api). Not financial advice.
+
+Music in the video: [Dark Trap Beat Atmosphere](https://pixabay.com/music/trap-dark-trap-beat-atmosphere-583431/) by echoes_of_lumen and [Drift Phonk](https://pixabay.com/music/phonk-drift-phonk-633149/) by Sub_Clair, both from Pixabay under the Pixabay Content License. Both are registered in YouTube Content ID: a video posted on YouTube can get a claim, which the licence lets you dispute.
 
 Fonts: IBM Plex Mono, IBM Plex Sans and Newsreader, self-hosted under the SIL Open Font License (see `public/fonts/`).
 

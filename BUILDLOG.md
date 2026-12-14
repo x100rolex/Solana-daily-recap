@@ -43,6 +43,22 @@ A design review of the page rendered at 375, 768 and 1440 px, in demo mode.
 
 Picked **countdown**: it speeds up the most, its silence before the result is clean, and a heartbeat with a clock says "wait for it", which matches the countdown on screen. Thermal is flat (it never builds) and foley alone is thin. Without sound, the story still reads from the frames: hook, counter, result, call to action.
 
+**Sound, second round.** Countdown was too much in practice: the printer noise and the heartbeat with the clock wore the listener out. Three softer scores, all with the same idea (a harmony that stays unresolved while the receipt prints and resolves on the result), measured against the first two on what makes sound tiring:
+
+| Score | Sharpness (acum) | Energy at 2–5 kHz | Hard hits/s | Build (dB/s) | Quiet before the result | Result vs build |
+| --- | --- | --- | --- | --- | --- | --- |
+| thermal | 1.38 | 4.6% | 0.1 | +0.18 | none | +4.4 dB |
+| countdown | 1.54 | 8.7% | 2.4 | +0.41 | full | +5.1 dB |
+| **paper** (a bell per printed line) | 0.64 | 0.1% | 0 | +0.30 | 22 dB | +4.3 dB |
+| felt (felt-piano arpeggio) | 0.64 | 0.0% | 0 | +0.40 | 18 dB | +3.0 dB |
+| air (pad and a low pulse) | 0.53 | 0.0% | 0.1 | +0.20 | 22 dB | +2.2 dB |
+
+Paper is the default: half the sharpness of the earlier scores, no hard hits, and it ties the sound to the picture (the receipt plays the music). The print is now scheduled on the music's 16th-note grid and the result lands on a beat.
+
+**Sound, third round.** Paper was the right shape but sounded like a music box, not like crypto. Two scores in D minor with the same structure: **night** (dark plucks per printed line, dark pad, soft 808, half-time trap hats with a roll into the result) and **terminal** (data blips, a pumping pad, a soft kick on the beat). Measured the same way: night 0.96 acum sharpness, 0.1% at 2–5 kHz, 1.3 hard hits/s, +0.35 dB/s build, 39 dB of quiet before the result and the result +7.2 dB over the build (the strongest payoff of every score); terminal 0.99 acum, 1.7 hits/s, +6.6 dB. Night is the default.
+
+**Sound, fourth round: real music.** Every synthesised score still sounded synthesised. The video now uses two produced tracks from Pixabay, picked by people-made (no tracks marked "AI generated"), downloads and likes: a calm dark-trap beat for the print and a phonk track for the result. Measured offline: tempo, beat grid and downbeats, loudness of every bar, and the phonk drop (+4.4 dB at 11.65 s, located on its transient). The print now runs on the calm track's tempo and lands on a bar line, chosen where the song has a quiet bar next, so the stop sounds intended; the phonk's drop meets the result within 5 ms. The clips in `public/audio/track-*.mp3` hold only the bars used.
+
 **Added (page)**
 
 - Spring easing in CSS (`--ease-settle`, `--ease-pop`, sampled from `motion.js` into `linear()`): buttons give under the finger, VOID stamps land and settle.
