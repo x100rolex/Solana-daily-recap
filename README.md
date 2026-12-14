@@ -52,6 +52,7 @@ The recap is built on Solana on-chain data: DEX pools, their liquidity, trades, 
 
 ## The receipt
 
+- The receipt prints over the video's music: the calm dark-trap beat loops while it prints, and when REAL VOLUME prints the beat stops, one beat of silence, then Drift Phonk comes in on its drop. If the receipt is still printing when the phonk ends, the beat comes back. The speaker button on the printer turns it off.
 - Each number is a line item. Hollow pools are struck through and stamped VOID, and the volume section totals up as GROSS VOLUME, VOID and REAL VOLUME.
 - The receipt prints out of a printer on the page, block by block. A speed slider (0.5× to 4×), pause and **Skip** (straight to the finished receipt) sit on the printer.
 - The room around it follows the market's mood: the Fear & Greed index sets the background tint and one accent colour, and a soft light follows the pointer.
