@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Daily Recap · video</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"mediabunny":"./js/vendor/mediabunny.min.mjs"}}</script>
+<style>
+  /* The video alone, for d3motion.pro: 1080×1920, nothing else on the page. */
+  html,body{height:100%;margin:0;overflow:hidden;background:#0B0F1A}
+  #canvas{display:block;height:100vh;width:auto;max-width:100vw;margin:0 auto;object-fit:contain}
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1080" height="1920" aria-label="Solana Daily Recap video"></canvas>
+<script type="module">
+// d3motion.pro export: open this page (add ?demo=1 for the saved snapshot, ?handle=@you for the outro).
+// It sets window.d3Motion = { duration, fps, width, height, renderAt(t, canvas) } once the data is in.
+import { loadAll, isDemo, useSnapshot } from './js/api.js';
+import { buildRecap } from './js/recap.js';
+import { RecapVideo, attachD3Motion } from './js/video.js';
+
+const q = new URLSearchParams(location.search);
+await Promise.all(['500 40px "IBM Plex Mono"', '600 40px "IBM Plex Mono"', '700 40px "IBM Plex Mono"', '600 40px "Newsreader"', 'italic 400 40px "Newsreader"', '500 40px "Newsreader"'].map(x => document.fonts.load(x))).catch(() => {});
+let raw;
+try { raw = await loadAll(); } catch (e) { if (isDemo()) throw e; useSnapshot(); raw = await loadAll(); }
+const handle = (h => h ? (h.startsWith('@') ? h : '@' + h) : '')(q.get('handle') || '');
+const video = new RecapVideo(document.getElementById('canvas'), buildRecap(raw), handle);
+if (q.get('score')) video.setScore(q.get('score'));
+attachD3Motion(video, { fps: Number(q.get('fps')) || 60 });
+video.draw(Number(q.get('t')) || video.coverTime());
+window.__video = video;
+document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>

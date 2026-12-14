@@ -32,10 +32,11 @@ export async function ready() {
 }
 
 export const isReady = () => !!buffers && ac && ac.state === 'running';
+export const isLoaded = () => !!buffers;
 
 export function play(name, { at, gain = 1, rate = 1, out } = {}) {
   if (!buffers || !buffers[name]) return null;
-  const c = context(), s = c.createBufferSource(), g = c.createGain();
+  const c = out ? out.context : context(), s = c.createBufferSource(), g = c.createGain(); // any context: live or offline
   s.buffer = buffers[name]; s.playbackRate.value = rate; g.gain.value = gain;
   s.connect(g).connect(out || c.destination);
   s.start(at ?? c.currentTime);
@@ -49,7 +50,7 @@ export const printSound = opts => play(PRINTS[k++ % 3], { ...opts, rate: (opts &
 // The music: loops seamlessly from `offset` seconds in; returns a handle that fades it out.
 export function bed({ at, offset = 0, gain = 0.4, fadeIn = 0.8, out } = {}) {
   if (!buffers) return { stop() {} };
-  const c = context(), s = c.createBufferSource(), g = c.createGain();
+  const c = out ? out.context : context(), s = c.createBufferSource(), g = c.createGain();
   s.buffer = buffers.bed; s.loop = true; s.loopStart = LOOP.start; s.loopEnd = LOOP.start + LOOP.len;
   const t = at ?? c.currentTime;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + fadeIn);

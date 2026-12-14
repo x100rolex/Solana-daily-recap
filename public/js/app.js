@@ -7,6 +7,8 @@ import { loadBag, sampleBag, isAddress } from './wallet.js';
 import { PagePrinter } from './printer.js';
 import { BRAND, issue, markSVG } from './brand.js';
 import { ready, isReady, play, printSound, bed } from './sound.js';
+import { createSpring, SPRINGS } from './motion.js';
+const SCORE = new URLSearchParams(location.search).get('score'); // ?score=heist|thermal|foley|none to try another soundtrack
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -256,7 +258,7 @@ function renderAll() {
   $('paper').scrollTop = 0;
   printer.print($('receipt'), { done: () => $('slip').classList.remove('waiting') });
   $('dayno').textContent = issue(dayNo(recap.date));
-  if (!video) { video = new RecapVideo($('canvas'), recap, handle()); video.setSound(soundOn && isReady()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
+  if (!video) { video = new RecapVideo($('canvas'), recap, handle()); if (SCORE) video.setScore(SCORE); video.setSound(soundOn && isReady()); setVSpeed(); setPlayIcon(); } else { video.stop(); video.setRecap(recap, handle()); setPlayIcon(); }
   $('vdur').textContent = `${Math.round(video.duration)} s · 1080×1920`;
   $('scrub').max = video.duration.toFixed(2); showTime(video.t, video.duration);
   window.__video = video;
@@ -284,9 +286,24 @@ async function load() {
 }
 
 // --- tool tabs (video / thread) ---------------------------------------------
+// The selected pill slides between tabs on two springs: the leading edge snaps (lead), the trailing
+// edge follows (trail), so it stretches on the way and settles in place.
+const tabs = document.querySelector('.tabs'), ind = tabs.querySelector('.ind');
+const edge = { l: 0, r: 0 };
+const drawInd = () => { ind.style.transform = `translateX(${edge.l}px)`; ind.style.width = `${Math.max(0, edge.r - edge.l)}px`; };
+const sl = createSpring(0, SPRINGS.lead, v => { edge.l = v; drawInd(); }), sr = createSpring(0, SPRINGS.lead, v => { edge.r = v; drawInd(); });
+function moveInd(btn, jump = false) {
+  const l = btn.offsetLeft, r = l + btn.offsetWidth, right = l > edge.l;
+  sl.set(l, { jump, preset: right ? SPRINGS.trail : SPRINGS.lead }); sr.set(r, { jump, preset: right ? SPRINGS.lead : SPRINGS.trail });
+}
+tabs.classList.add('js');
+moveInd(tabs.querySelector('[aria-selected="true"]'), true);
+addEventListener('resize', () => moveInd(tabs.querySelector('[aria-selected="true"]'), true));
+document.fonts.ready.then(() => moveInd(tabs.querySelector('[aria-selected="true"]'), true));
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   document.querySelectorAll('[data-pane]').forEach(p => (p.hidden = p.dataset.pane !== b.dataset.tab));
+  moveInd(b);
 });
 
 // --- printer controls (the receipt on the page) ------------------------------
@@ -369,13 +386,13 @@ $('vspeed').oninput = setVSpeed;
 $('record').onclick = async () => {
   if (!video) return;
   const btn = $('record'), bar = $('progress');
-  video.stop(); setPlayIcon(); btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = true; bar.hidden = false; btn.textContent = 'Recording…';
+  video.stop(); setPlayIcon(); btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = true; bar.hidden = false; btn.textContent = 'Rendering…';
   try {
-    const { blob, ext } = await video.record(p => (bar.firstElementChild.style.width = `${Math.min(100, p * 100).toFixed(1)}%`));
+    const { blob, ext } = await video.record(p => { bar.firstElementChild.style.width = `${Math.min(100, p * 100).toFixed(1)}%`; btn.textContent = `Rendering… ${Math.round(p * 100)}%`; });
     const url = URL.createObjectURL(blob), name = `solana-daily-recap-${recap.date.toISOString().slice(0, 10)}.${ext}`;
     $('vout').innerHTML = `<video src="${url}" controls playsinline></video><div class="row"><a class="pill solid" href="${url}" download="${name}">Download ${ext.toUpperCase()}</a><span class="hint">${(blob.size / 1e6).toFixed(1)} MB</span></div>${ext === 'webm' ? '<p class="hint">This browser can only save WebM, which X does not take. Record in Chrome or Edge for MP4.</p>' : ''}`;
   } catch (e) { $('vout').innerHTML = `<p class="err-box">${esc(e.message)}</p>`; }
-  finally { btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = false; btn.textContent = 'Record MP4'; bar.hidden = true; video.seek(video.t); }
+  finally { btn.disabled = $('play').disabled = $('scrub').disabled = $('vskip').disabled = false; btn.textContent = 'Export MP4'; bar.hidden = true; video.seek(video.t); }
 };
 $('cover').onclick = async () => {
   if (!video) return;
@@ -387,11 +404,11 @@ $('handle').value = store.get('sdr-handle', '');
 $('handle').addEventListener('input', () => { store.set('sdr-handle', $('handle').value.trim()); if (recap) { renderThread(recap); video.setRecap(recap, handle()); } });
 $('refresh').onclick = load;
 
-// a soft light that follows the pointer
-addEventListener('pointermove', e => {
-  document.documentElement.style.setProperty('--mx', `${(e.clientX / innerWidth) * 100}%`);
-  document.documentElement.style.setProperty('--my', `${(e.clientY / innerHeight) * 100}%`);
-}, { passive: true });
+// a soft light that follows the pointer, on a 'follow' spring: no lag, no overshoot
+const rootStyle = document.documentElement.style;
+const lx = createSpring(innerWidth * 0.72, SPRINGS.follow, v => rootStyle.setProperty('--mx', `${v.toFixed(1)}px`));
+const ly = createSpring(innerHeight * 0.14, SPRINGS.follow, v => rootStyle.setProperty('--my', `${v.toFixed(1)}px`));
+addEventListener('pointermove', e => { lx.set(e.clientX); ly.set(e.clientY); }, { passive: true });
 // hovering the legend points at what it explains on the receipt
 document.querySelectorAll('[data-hl]').forEach(el => {
   el.onmouseenter = () => document.body.classList.add('hl-' + el.dataset.hl);

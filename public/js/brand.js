@@ -16,6 +16,13 @@ export const MARK = {
   void: [10.5, 19, 11, 2.2],
 };
 
+// Where the product lives. The video's call to action prints this address.
+export const SITE = 'solana-daily-recap.444davidgomez.workers.dev';
+export const siteLabel = () => {
+  const h = typeof location !== 'undefined' ? location.host : '';
+  return h && !/^(localhost|127\.|\[::1\])/.test(h) && !h.endsWith('.local') ? h : SITE;
+};
+
 // Issue number: days since Solana mainnet beta, set like a newspaper.
 export const issue = n => `No. ${n.toLocaleString('en-US')}`;
 

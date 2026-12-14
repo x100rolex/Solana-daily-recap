@@ -22,6 +22,7 @@
 <link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"mediabunny":"./js/vendor/mediabunny.min.mjs"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
@@ -30,8 +31,7 @@
 <header class="bar">
   <div class="wordmark"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3H23a2 2 0 0 1 2 2V28l-2.25-1.5L20.5 28l-2.25-1.5L16 28l-2.25-1.5L11.5 28l-2.25-1.5L7 28V5a2 2 0 0 1 2-2Z" fill="#FAF8F3"/><rect x="10.5" y="9" width="11" height="2.2" rx="1.1" fill="#1B1B1F"/><rect x="10.5" y="14" width="7.5" height="2.2" rx="1.1" fill="#1B1B1F"/><rect x="10.5" y="19" width="11" height="2.2" rx="1.1" fill="#B8322A"/></svg><span class="wm-name">Solana Daily Recap</span><span id="dayno"></span></div>
   <div class="controls">
-    <span id="status" class="chip">Loading…</span>
-    <label class="chip field"><span>Your X</span><input id="handle" type="text" placeholder="@handle" autocomplete="off" spellcheck="false"></label>
+    <span id="status" class="chip" role="status">Loading…</span>
     <button id="refresh" class="chip btn">Reprint</button>
     <button id="walletChip" class="chip btn cta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H15v3H5.5A2.5 2.5 0 0 1 3 6.5Zm0 0V14a2.5 2.5 0 0 0 2.5 2.5H17V7H5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13.5" cy="11.8" r="1.2" fill="currentColor"/></svg><span>Your wallet's receipt</span></button>
   </div>
@@ -89,7 +89,8 @@
 
   <aside class="tools">
     <section class="glass panel">
-      <div class="tabs" role="tablist">
+      <label class="chip field handle-field" title="Goes on the video outro and the last post of the thread"><span>Your X</span><input id="handle" type="text" placeholder="@handle" autocomplete="off" spellcheck="false" aria-label="Your X handle"></label>
+      <div class="tabs" role="tablist"><span class="ind" aria-hidden="true"></span>
         <button role="tab" data-tab="video" aria-selected="true">Video</button>
         <button role="tab" data-tab="thread" aria-selected="false">X thread</button>
         <span class="tab-meta" id="vdur"></span>
@@ -107,11 +108,11 @@
           <button id="vskip" class="pill small">Skip to result</button>
         </div>
         <div class="row">
-          <button id="record" class="pill solid">Record MP4</button>
+          <button id="record" class="pill solid">Export MP4</button>
           <button id="cover" class="pill">Cover</button>
         </div>
         <div class="progress" id="progress" hidden><div></div></div>
-        <p class="hint" id="vnote">Recording always runs at 1× with its own soundtrack. Keep this tab in front.</p>
+        <p class="hint" id="vnote">Rendered frame by frame at 30 fps with its soundtrack, faster than real time. You can switch tabs while it works.</p>
         <div id="vout" class="vout"></div>
       </div>
       <div class="pane" data-pane="thread" hidden>
