@@ -3,6 +3,19 @@
 What went in, what was dropped, and why. Newest first.
 
 
+## 14 Dec 2026 (evening): phones first
+
+A design review of the page rendered at 375, 768 and 1440 px, in demo mode.
+
+**Fixed**
+
+- On a phone the receipt started on the third screen, under the header, the market mood and the legend: someone opening the link from X saw everything but the product first. The receipt now prints right under the header; the market mood and the legend follow it as context. The "print your wallet" card under the mood is hidden there, because the customer copy is already right under the receipt.
+- The X handle field moved from the header into the Video / X thread panel, next to what it changes (the outro and the last post). The header on a phone is one row shorter.
+- VOID stamps covered the end of the pair name on narrow phones. Under 480 px the stamp sits at the right of the reason line instead.
+- Small grey text (labels, hints, the footer) measured 3.1–3.3:1 against the background. The muted colour is now 4.8:1 or better on every mood tint.
+- Touch screens: every button is at least 44 px high (the printer's sound, reprint and Skip buttons were 28 px). The printer's speed slider is hidden under 480 px, so its status label no longer truncates.
+
+
 ## 14 Dec 2026 (later): the video, rebuilt for retention
 
 **Fixed**
